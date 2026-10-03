@@ -9,7 +9,7 @@ Registro de cada uso significativo de IA en el proyecto, según lo exige la prop
 | 3 | MCP GitHub | Crear repositorio privado y subir el proyecto | Repo `NunezIvan/Proyecto_TCW` con commits iniciales | Sí | `git ls-remote`, revisión en GitHub | 1 (PAT reconfigurado para crear repos) | Ivan Nuñez |
 | 4 | PlantUML MCP | Generar diagramas C4 (contexto y contenedores), ERD y secuencias de login y cambio de estado | Fuentes `.puml` + PNG en `docs/fase-1/arquitectura/` | Sí | Render verificado y revisión de fidelidad al `design.md` | 0 | Ivan Nuñez |
 | 5 | opencode + script SVG | Generar wireframes low-fi (8 pantallas, desktop y móvil) como SVG y rasterizar a PNG 2x | 16 SVG + 16 PNG en `docs/fase-1/assets/wireframes/` | Sí | Revisión visual del equipo (tarea 5.3 pendiente) | 2 (ajustes de layout) | Ivan Nuñez |
-| 6 | MCP office-word | Generar `ENTREGABLE_FASE1_GRUPO4.docx` (TNR 11, portada del Grupo 4) desde el informe | Documento DOCX | Pendiente | Pendiente | — | — |
+| 6 | opencode + script DOCX (docx/marked/yaml), verificado con MCP office-word | Generar `ENTREGABLE_FASE1_GRUPO4.docx` (TNR 11, portada del Grupo 4, índice, 12 secciones, diagramas y wireframes) desde el informe | DOCX de 1.5 MB con 122 párrafos, 5 tablas y 22 imágenes | Sí | Estructura verificada con office-word (outline + info); revisión visual final del equipo pendiente | 0 | Ivan Nuñez |
 | 7 | MCP Chrome DevTools | Capturar evidencia del prototipo navegable | Capturas del flujo | Pendiente | Pendiente | — | — |
 
 **Notas:** las pruebas o artefactos generados con IA se revisan antes de aceptarse; este registro lo valida un integrante distinto al autor de cada fila.

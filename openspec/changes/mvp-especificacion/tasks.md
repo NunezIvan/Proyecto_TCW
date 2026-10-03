@@ -32,9 +32,9 @@
 
 ## 6. Entregable DOCX
 
-- [ ] 6.1 Preparar los estilos del documento en Times New Roman 11 (vía plantilla `reference.docx` para Pandoc o configuración del MCP de Word); verificación: el cuerpo del documento y los títulos usan TNR con tamaños coherentes.
-- [ ] 6.2 Armar la portada con título, "GRUPO 4", los 5 integrantes de `teammates` en `openspec/config.yaml`, curso y fecha; verificación: los nombres coinciden exactamente con el config.
-- [ ] 6.3 Generar `ENTREGABLE_FASE1_GRUPO4.docx` desde `informe.md` (Pandoc u office-word MCP) incluyendo diagramas y wireframes; verificación: índice, numeración de páginas y figuras correctas, tildes sin errores.
+- [x] 6.1 Preparar los estilos del documento en Times New Roman 11 (vía plantilla `reference.docx` para Pandoc o configuración del MCP de Word); verificación: el cuerpo del documento y los títulos usan TNR con tamaños coherentes.
+- [x] 6.2 Armar la portada con título, "GRUPO 4", los 5 integrantes de `teammates` en `openspec/config.yaml`, curso y fecha; verificación: los nombres coinciden exactamente con el config.
+- [x] 6.3 Generar `ENTREGABLE_FASE1_GRUPO4.docx` desde `informe.md` (Pandoc u office-word MCP) incluyendo diagramas y wireframes; verificación: índice, numeración de páginas y figuras correctas, tildes sin errores.
 - [ ] 6.4 Exportar a PDF si el aula lo exige; verificación: el PDF abre sin errores y coincide con el DOCX.
 
 ## 7. Validación y cierre

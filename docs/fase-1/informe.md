@@ -237,6 +237,7 @@ Change `prototipo-navegable` (OpenSpec): prototipo HTML/CSS/JS vanilla en `proto
 - [x] Jira: 5 épicas, 20 historias con Gherkin, 7 tareas de entrega y 24 subtasks.
 - [x] Diagramas de arquitectura (fuentes + PNG).
 - [x] Wireframes exportados (SVG + PNG, desktop y móvil); revisión de usabilidad pendiente del equipo.
+- [x] `ENTREGABLE_FASE1_GRUPO4.docx` generado (TNR 11, portada con integrantes, índice, diagramas y wireframes).
 - [ ] Prototipo navegable y capturas del flujo.
 - [x] Registro de uso de IA (`docs/fase-1/registro-ia.md`).
 - [ ] Revisión final del equipo y entrega en classroom.
