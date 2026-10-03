@@ -1,0 +1,128 @@
+schema: spec-driven
+
+context: |
+  Proyecto: "Sistema Web Inteligente para la Gestión Integral de Servicios Universitarios".
+  Aplicación web full-stack para registrar, gestionar, priorizar, atender y monitorear
+  solicitudes de servicio universitarias (mantenimiento, incidencias de infraestructura,
+  soporte informático, solicitudes administrativas y reservas de ambientes) de estudiantes,
+  docentes y personal administrativo.
+
+  Problema: las solicitudes se gestionan por correos, formularios, llamadas o sistemas
+  independientes, causando pérdida/duplicación, falta de seguimiento y trazabilidad,
+  dificultad para conocer responsables, tiempos de atención y calidad del servicio.
+  Objetivo: plataforma única que garantice usabilidad, seguridad, calidad, rendimiento y
+  disponibilidad, con indicadores para la toma de decisiones.
+
+  Objetivo del curso: demostrar el ciclo completo Especificar -> Diseñar -> Construir ->
+  Integrar -> Probar -> Asegurar -> Desplegar -> Monitorear -> Mejorar. No basta con que la
+  aplicación funcione; cada entrega debe evidenciar especificación, pruebas, seguridad,
+  despliegue y observabilidad.
+
+  Alcance funcional mínimo (módulos):
+  1. Autenticación: inicio de sesión, registro, JWT o sesión, recuperación/cambio de
+     contraseña (si el grupo tiene capacidad), gestión de roles.
+  2. Registro de solicitudes. Campos: código, usuario, categoría, descripción, ubicación,
+     prioridad, fecha, estado, responsable, evidencias y comentarios.
+  3. Gestión de solicitudes con flujo de estados:
+     Registrada -> En evaluación -> Asignada -> En atención -> Resuelta -> Cerrada.
+  4. Dashboard: solicitudes registradas, pendientes y atendidas; por categoría, prioridad y
+     responsable; tiempo promedio de atención; porcentaje de resueltas; vencidas.
+  5. Administración: usuarios, roles, categorías, prioridades, estados y áreas responsables.
+
+  Roles: Estudiante (registra consultas y solicitudes), Técnico (atiende solicitudes
+  asignadas), Supervisor (asigna, prioriza y supervisa), Administrador (gestiona usuarios,
+  categorías y configuración).
+
+  Stack y arquitectura obligatorios:
+  - Frontend: React con JavaScript moderno (componentes, props, state, eventos, listas,
+    renderizado condicional, componentes reutilizables), HTML/CSS responsive, usabilidad/UX.
+  - Backend: Spring Boot por capas (controladores, servicios, DTO, validaciones) expuesto
+    como API REST sobre HTTPS.
+  - Base de datos: MySQL (CRUD y relaciones).
+  - Integración end-to-end: React <-> REST API <-> Spring Boot <-> MySQL.
+  - DevOps y nube: Git con ramas, Docker, ambientes desarrollo/prueba/producción, CI/CD y
+    despliegue en plataforma cloud; la aplicación debe quedar desplegada y accesible.
+
+  Seguridad: autenticación y autorización por roles, JWT o sesión, validación de entradas,
+  protección de secretos con variables de entorno, prevención de hardcode y principios OWASP.
+
+  Calidad y pruebas: pruebas unitarias, de integración, de API, funcionales, de aceptación,
+  de usuario, de seguridad (SAST/DAST), de carga y de estrés; se debe generar un informe de
+  pruebas. Las pruebas generadas con IA deben revisarse.
+
+  Observabilidad: logs, métricas, trazas, monitoreo, alertas, identificación de incidentes y
+  depuración; se puede usar OpenTelemetry.
+
+  Flujo SDD obligatorio: cada entrega se especifica como un change de OpenSpec
+  (proposal -> specs -> design -> tasks) antes de implementar. Las specs deben incluir
+  épicas, historias de usuario ("Como <rol>, quiero <acción> para <beneficio>"), tareas y
+  criterios de aceptación en Gherkin (Dado/Cuando/Entonces/Y), con trazabilidad
+  historia -> criterios -> requisitos -> tareas. No marcar tareas completas sin evidencia
+  verificable (pruebas, despliegue, métricas).
+
+  Documentación obligatoria: documento del proyecto (problema, objetivos, actores, alcance,
+  arquitectura), manual de usuario, manual técnico, documentación de API, informe de pruebas
+  y "Registro de uso de IA". Se actualiza por fase. Convenciones sugeridas (no documentadas):
+  Markdown en docs/, diagramas Mermaid/PlantUML y API en OpenAPI/Swagger.
+
+  Uso de IA: mantener un "Registro de uso de IA" por cada uso significativo (herramienta,
+  prompt, resultado generado, si se utilizó, validación realizada, número de modificaciones,
+  responsable). La IA es herramienta de ingeniería; toda salida debe validarse.
+
+  Idioma (obligatorio): OpenSpec trabaja en español. Todos los artefactos (proposal, specs,
+  design, tasks), los changes, las guías de apply/archive y la documentación se redactan en
+  español. Mantener en inglés términos técnicos (API, REST, GraphQL, JWT, endpoint, commit,
+  pull request, Docker, CI/CD) y el código, identificadores, rutas y ejemplos. Archivos,
+  carpetas, ramas y comandos conservan las convenciones de la herramienta (inglés).
+
+  Cronograma (16 semanas, según indicación del usuario):
+  Semana 8: Fase I - análisis, especificación (épicas, historias, criterios de aceptación,
+  specs), arquitectura preliminar, wireframes/mockups y prototipo.
+  Semana 12: Fase II - construcción full stack y MVP funcional end-to-end (login -> registrar
+  solicitud -> guardar en MySQL -> consultar -> cambiar estado).
+  Semana 16: Fase III - APIs, nube, CI/CD, seguridad, testing, performance, observabilidad,
+  release final, manuales y sustentación.
+
+rules:
+  proposal:
+    - "Describir problema, justificación, usuarios/actores, alcance y fuera de alcance, y la fase del cronograma a la que aporta."
+    - 'Referenciar la épica e historias de usuario involucradas ("Como <rol>, quiero <acción> para <beneficio>").'
+    - "Indicar si aporta al MVP full-stack (Semana 12)."
+    - "No incluir detalles de implementación; eso corresponde al design."
+  specs:
+    - "Mapear cada spec a un módulo del alcance (autenticación, registro, gestión, dashboard o administración) con requisitos claros y testeables."
+    - "Incluir épicas/historias de usuario y al menos un escenario Gherkin en español (Dado/Cuando/Entonces/Y) por requisito, cubriendo camino feliz y error/validación."
+    - "Definir el propósito de cada spec de forma breve y verificable."
+    - "Mantener trazabilidad historia -> criterios -> requisitos, y cubrir autorización por roles, validación de entradas y observabilidad cuando apliquen."
+  design:
+    - "Respetar el stack y la arquitectura obligatorios (React, Spring Boot por capas, MySQL, API REST, JWT o sesión, HTTPS); justificar cualquier desviación."
+    - "Definir contratos de API (rutas, métodos, DTO, códigos HTTP) y modelo de datos con relaciones."
+    - "Incluir seguridad OWASP, validación de entradas, secretos por variables de entorno y cero hardcode."
+    - "Describir la estrategia de pruebas, observabilidad y despliegue (Docker/CI-CD) aplicable."
+  tasks:
+    - "Tareas atómicas y verificables agrupadas por historia de usuario, siguiendo la división de historias de la propuesta."
+    - "Cada tarea declara su evidencia de verificación (prueba, comando o despliegue) antes de marcarse completada."
+    - "Incluir tareas de documentación, pruebas, seguridad y CI/CD cuando el change las afecte."
+    - "Redactar tareas y artefactos en español."
+
+operations:
+  apply:
+    guidance:
+      - "Actualizar en el mismo change la documentación afectada (manual, API, informe) y registrar el uso significativo de IA."
+  archive:
+    guidance:
+      - "Verificar antes de archivar que la documentación y el registro de uso de IA quedaron actualizados."
+
+teammates:
+  - name: "Guevara Chávez Luis Rodrigo"
+    role: team leader
+  - name: "Nuñez Cardenas Ivan Joaquin "
+    role: None
+  - name: "Joshua Nicolas Chavez Cerna"
+    role: None
+  - name: "Montes Ramos Carol"
+    role: None
+  - name: "Toro Vargas Karlo Andrés"
+    role: None
+
+  

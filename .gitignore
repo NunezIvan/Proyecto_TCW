@@ -1,0 +1,25 @@
+# Node
+node_modules/
+*.log
+npm-debug.log*
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Java / Spring Boot
+target/
+*.class
+
+# Builds
+dist/
+build/
+coverage/
+
+# Editores / SO
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
