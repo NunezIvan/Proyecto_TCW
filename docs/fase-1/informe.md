@@ -216,7 +216,11 @@ Wireframes low-fi en **SVG** (desktop 1280x800 y móvil 390x780), generados de f
 
 Change `prototipo-navegable` (OpenSpec): prototipo HTML/CSS/JS vanilla en `prototype/` con formularios, validaciones, manipulación del DOM y `fetch` contra una API simulada (`json-server`). Demuestra el flujo login → registrar solicitud → consultar → cambiar estado sin backend real.
 
-> Estado: pendiente de implementación (`/opsx-apply prototipo-navegable`). Las capturas irán a `docs/fase-1/assets/evidencia-prototype/`.
+- **Estructura:** `index.html`, `css/styles.css`, `js/api.js`, `js/app.js`, `mock/db.json`, `README.md`.
+- **Usuarios demo:** estudiante@tcw.edu / tecnico@tcw.edu / supervisor@tcw.edu / admin@tcw.edu (password `12345678`).
+- **Ejecución:** `npx json-server --watch prototype/mock/db.json --port 3001` + `npx serve prototype -l 8080`.
+- **Implementado:** login y registro con validaciones, sesión en `localStorage`, menú por rol, registro de solicitudes con código `SOL-2026-XXXX`, listado con filtros, detalle con timeline/comentarios/evidencias, transiciones de estado válidas (bloquea saltos inválidos), asignación, cierre, dashboard y administración simplificada.
+- **Evidencia:** capturas del flujo en `docs/fase-1/assets/evidencia-prototype/` (generadas con `scripts/capture-evidence.mjs`).
 
 ## 12. Evidencia del primer desarrollo
 
