@@ -220,7 +220,7 @@ Change `prototipo-navegable` (OpenSpec): prototipo HTML/CSS/JS vanilla en `proto
 - **Usuarios demo:** estudiante@tcw.edu / tecnico@tcw.edu / supervisor@tcw.edu / admin@tcw.edu (password `12345678`).
 - **Ejecución:** `npx json-server --watch prototype/mock/db.json --port 3001` + `npx serve prototype -l 8080`.
 - **Implementado:** login y registro con validaciones, sesión en `localStorage`, menú por rol, registro de solicitudes con código `SOL-2026-XXXX`, listado con filtros, detalle con timeline/comentarios/evidencias, transiciones de estado válidas (bloquea saltos inválidos), asignación, cierre, dashboard y administración simplificada.
-- **Evidencia:** capturas del flujo en `docs/fase-1/assets/evidencia-prototype/` (generadas con `scripts/capture-evidence.mjs`).
+- **Evidencia:** 9 capturas del flujo en `docs/fase-1/assets/evidencia-prototype/` (login, listado, filtro aplicado, formulario, solicitud registrada, detalle con timeline, dashboard, acciones de supervisor, catálogos y usuarios), generadas con `scripts/capture-evidence.mjs` (navegador headless).
 
 ## 12. Evidencia del primer desarrollo
 
@@ -242,6 +242,6 @@ Change `prototipo-navegable` (OpenSpec): prototipo HTML/CSS/JS vanilla en `proto
 - [x] Diagramas de arquitectura (fuentes + PNG).
 - [x] Wireframes exportados (SVG + PNG, desktop y móvil); revisión de usabilidad pendiente del equipo.
 - [x] `ENTREGABLE_FASE1_GRUPO4.docx` generado (TNR 11, portada con integrantes, índice, diagramas y wireframes).
-- [ ] Prototipo navegable y capturas del flujo.
+- [x] Prototipo navegable y capturas del flujo (`docs/fase-1/assets/evidencia-prototype/`, 9 capturas).
 - [x] Registro de uso de IA (`docs/fase-1/registro-ia.md`).
 - [ ] Revisión final del equipo y entrega en classroom.
