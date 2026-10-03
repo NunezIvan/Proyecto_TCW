@@ -5,10 +5,11 @@ Registro de cada uso significativo de IA en el proyecto, según lo exige la prop
 | # | Herramienta | Prompt | Resultado generado | ¿Se utilizó? | Validación realizada | Modificaciones | Responsable |
 |---|---|---|---|---|---|---|---|
 | 1 | opencode + OpenSpec | Capturar el change `mvp-especificacion`: proposal, specs con Gherkin, design y tasks a partir de la propuesta del curso | 4 artefactos SDD (proposal, 5 specs, design, tasks) | Sí | Revisión del equipo sobre los artefactos + `openspec validate --strict` | 1 (cronograma corregido a 8/12/16) | Ivan Nuñez |
-| 2 | MCP Jira (mcp-atlassian) | Crear épicas, historias con Gherkin y subtasks desde las specs | 5 épicas, 20 historias, 7 tareas, 24 subtasks (KAN-4 a KAN-59) | Sí | Verificación en el tablero Jira (proyecto KAN) | 0 | Ivan Nuñez |
+| 2 | MCP Jira (mcp-atlassian) | Crear épicas, historias con Gherkin y subtasks desde las specs | 5 épicas, 20 historias, 7 tareas, 24 subtasks (G4TCW-4 a G4TCW-59) | Sí | Verificación en el tablero Jira (proyecto G4TCW) | 0 | Ivan Nuñez |
 | 3 | MCP GitHub | Crear repositorio privado y subir el proyecto | Repo `NunezIvan/Proyecto_TCW` con commits iniciales | Sí | `git ls-remote`, revisión en GitHub | 1 (PAT reconfigurado para crear repos) | Ivan Nuñez |
 | 4 | PlantUML MCP | Generar diagramas C4 (contexto y contenedores), ERD y secuencias de login y cambio de estado | Fuentes `.puml` + PNG en `docs/fase-1/arquitectura/` | Sí | Render verificado y revisión de fidelidad al `design.md` | 0 | Ivan Nuñez |
-| 5 | MCP office-word | Generar `ENTREGABLE_FASE1_GRUPO4.docx` (TNR 11, portada del Grupo 4) desde el informe | Documento DOCX | Pendiente | Pendiente | — | — |
-| 6 | MCP Chrome DevTools | Capturar evidencia del prototipo navegable | Capturas del flujo | Pendiente | Pendiente | — | — |
+| 5 | opencode + script SVG | Generar wireframes low-fi (8 pantallas, desktop y móvil) como SVG y rasterizar a PNG 2x | 16 SVG + 16 PNG en `docs/fase-1/assets/wireframes/` | Sí | Revisión visual del equipo (tarea 5.3 pendiente) | 2 (ajustes de layout) | Ivan Nuñez |
+| 6 | MCP office-word | Generar `ENTREGABLE_FASE1_GRUPO4.docx` (TNR 11, portada del Grupo 4) desde el informe | Documento DOCX | Pendiente | Pendiente | — | — |
+| 7 | MCP Chrome DevTools | Capturar evidencia del prototipo navegable | Capturas del flujo | Pendiente | Pendiente | — | — |
 
 **Notas:** las pruebas o artefactos generados con IA se revisan antes de aceptarse; este registro lo valida un integrante distinto al autor de cada fila.

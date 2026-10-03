@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="1.5"/>
+<rect x="440" y="160" width="400" height="420" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="600" y="190" width="80" height="80" rx="18" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.5"/><text x="640" y="238" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">TCW</text>
+<text x="640" y="300" font-size="20" fill="#0F172A" font-weight="700" text-anchor="middle">Iniciar sesión</text>
+<text x="640" y="322" font-size="12" fill="#64748B" font-weight="400" text-anchor="middle">Sistema de Servicios Universitarios</text>
+<text x="480" y="350" font-size="12" fill="#64748B" font-weight="600" text-anchor="start">Correo institucional</text><rect x="480" y="356" width="320" height="38" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><text x="490" y="379" font-size="12" fill="#64748B" font-weight="400" text-anchor="start">usuario@universidad.edu.pe</text>
+<text x="480" y="422" font-size="12" fill="#64748B" font-weight="600" text-anchor="start">Contraseña</text><rect x="480" y="428" width="320" height="38" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><text x="490" y="451" font-size="12" fill="#64748B" font-weight="400" text-anchor="start">••••••••</text>
+<rect x="480" y="490" width="320" height="40" rx="8" fill="#2563EB" stroke="#2563EB" stroke-width="1.5"/><text x="640" y="515" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Ingresar</text>
+<text x="640" y="556" font-size="12.5" fill="#2563EB" font-weight="600" text-anchor="middle">¿No tienes cuenta? Regístrate</text>
+<text x="900" y="240" font-size="11.5" fill="#F59E0B" font-weight="600" text-anchor="start">* Validación de campos obligatorios</text>
+<text x="900" y="264" font-size="11.5" fill="#F59E0B" font-weight="600" text-anchor="start">* Credenciales inválidas → mensaje genérico</text>
+<text x="900" y="288" font-size="11.5" fill="#F59E0B" font-weight="600" text-anchor="start">* Sesión expirada → reingreso</text>
+<text x="900" y="312" font-size="11.5" fill="#F59E0B" font-weight="600" text-anchor="start">* Redirección según rol</text>
+</svg>

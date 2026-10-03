@@ -43,6 +43,6 @@ Esta propuesta especifica el MVP completo antes de construir nada: es el product
 
 - **OpenSpec:** 5 specs nuevas, `design.md` (arquitectura, modelo de datos, contrato de API, paleta) y `tasks.md` (documento Fase I, diagramas, wireframes, espejo en Jira, registro de uso de IA).
 - **Documentación:** `docs/fase-1/` (informe y assets) y `ENTREGABLE_FASE1_GRUPO4.docx` en Times New Roman 11, con portada de integrantes del Grupo 4.
-- **Jira:** épicas e historias espejo en el proyecto `KAN`, con labels por fase y trazabilidad a los escenarios.
+- **Jira:** épicas e historias espejo en el proyecto `G4TCW`, con labels por fase y trazabilidad a los escenarios.
 - **Código:** este change no modifica código; la línea base habilita el change `prototipo-navegable` (prototipo HTML/CSS/JS con API simulada) y la construcción full-stack de la Fase II.
 - **Cronograma:** Fase I (Semana 8); habilita el MVP end-to-end de la Semana 12.

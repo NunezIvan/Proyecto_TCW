@@ -9,7 +9,7 @@ Aplicación web full-stack para registrar, gestionar, priorizar, atender y monit
 - **Curso:** Taller de Construcción de Software (TCW) — Ciclo 6
 - **Grupo:** 4
 - **Metodología:** Spec-Driven Development (SDD) con OpenSpec
-- **Jira:** proyecto `KAN` (GRUPO4_TCW)
+- **Jira:** proyecto `G4TCW` (GRUPO4_TCW)
 - **Cronograma:** Fase I semana 8 · Fase II semana 12 (MVP full-stack) · Fase III semana 16 (release final)
 
 ## Estructura del monorepo

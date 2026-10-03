@@ -2,7 +2,7 @@
 
 ## Context
 
-Proyecto greenfield: solo existen `docs/propuesta-proyecto_taller.md`, la configuración de OpenSpec y los MCPs (Jira `KAN`, GitHub `Proyecto_TCW`). No hay código aún. El stack, el alcance y las restricciones vienen de la propuesta y del `context` del proyecto; ver `proposal.md` para la motivación.
+Proyecto greenfield: solo existen `docs/propuesta-proyecto_taller.md`, la configuración de OpenSpec y los MCPs (Jira `G4TCW`, GitHub `Proyecto_TCW`). No hay código aún. El stack, el alcance y las restricciones vienen de la propuesta y del `context` del proyecto; ver `proposal.md` para la motivación.
 
 Este diseño fija la **arquitectura preliminar**, el **modelo de datos**, el **contrato inicial de la API**, la **paleta/UI** y la **estrategia de seguridad, pruebas y observabilidad** que servirán de línea base para el change `prototipo-navegable` y para la Fase II (React + Spring Boot + MySQL).
 

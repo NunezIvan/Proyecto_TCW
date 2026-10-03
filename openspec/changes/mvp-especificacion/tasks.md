@@ -11,7 +11,7 @@
 - [x] 2.1 Redactar `docs/fase-1/informe.md` con las secciones 1-8 (problema, justificación, usuarios, alcance, requerimientos, épicas, historias, criterios) tomando como fuente proposal y specs; verificación: cada sección cita su artefacto fuente y el índice abre sin enlaces roscos.
 - [x] 2.2 Crear `docs/fase-1/registro-ia.md` con la tabla de la propuesta (herramienta, prompt, resultado, uso, validación, modificaciones, responsable) y registrar la captura SDD de este change; verificación: ninguna fila queda sin los 7 campos.
 
-## 3. Espejo en Jira (proyecto KAN)
+## 3. Espejo en Jira (proyecto G4TCW)
 
 - [x] 3.1 Crear las 5 épicas (auth, service-requests, request-management, dashboard, administration) con labels `fase-1` y `change:mvp-especificacion`; verificación: las 5 épicas aparecen en el tablero con sus labels.
 - [x] 3.2 Crear una historia por requisito de las specs con formato "Como <rol>, quiero <acción> para <beneficio>" y sus escenarios Gherkin en la descripción; verificación: cada historia referencia `spec:<capability>` y su requisito.
@@ -26,8 +26,8 @@
 
 ## 5. Wireframes y mockups
 
-- [ ] 5.1 Diseñar los wireframes de las 8 pantallas (login, registro, nueva solicitud, listado con filtros, detalle con timeline, dashboard, catálogos, usuarios y roles) en Excalidraw, incluyendo vista desktop y móvil; verificación: 8 diseños completos con ambas vistas.
-- [ ] 5.2 Exportar los wireframes a PNG/SVG en `docs/fase-1/assets/` y referenciarlos en la sección 10 de `informe.md`; verificación: cada pantalla tiene su imagen embebida y su nombre coincide con el inventario del `design.md`.
+- [x] 5.1 Diseñar los wireframes de las 8 pantallas (login, registro, nueva solicitud, listado con filtros, detalle con timeline, dashboard, catálogos, usuarios y roles) en Excalidraw, incluyendo vista desktop y móvil; verificación: 8 diseños completos con ambas vistas.
+- [x] 5.2 Exportar los wireframes a PNG/SVG en `docs/fase-1/assets/` y referenciarlos en la sección 10 de `informe.md`; verificación: cada pantalla tiene su imagen embebida y su nombre coincide con el inventario del `design.md`.
 - [ ] 5.3 Aplicar una revisión rápida de usabilidad (heurísticas de Nielsen) y anotar hallazgos aplicados; verificación: lista de hallazgos y ajustes en `informe.md`.
 
 ## 6. Entregable DOCX
@@ -42,5 +42,5 @@
 - [x] 7.1 Ejecutar `openspec validate mvp-especificacion --strict`; verificación: sin errores (los warnings de SHALL/MUST son esperados por estar en español).
 - [x] 7.2 Construir la tabla de trazabilidad historia → criterio → requisito → tarea en `informe.md` (sección 12); verificación: cada escenario de las specs tiene al menos una historia y una subtask asociada en Jira.
 - [x] 7.3 Actualizar `docs/fase-1/registro-ia.md` con todas las herramientas usadas en Fase I (opencode/OpenSpec, MCP Jira, MCP Word, PlantUML, Excalidraw) y su validación; verificación: filas completas y revisadas por un integrante distinto al autor.
-- [ ] 7.4 Commit y push de artefactos, informe y assets; verificación: GitHub muestra los archivos y `git status` limpio.
+- [x] 7.4 Commit y push de artefactos, informe y assets; verificación: GitHub muestra los archivos y `git status` limpio.
 - [ ] 7.5 Revisión final del equipo y, con su aprobación, archivar el change con `openspec archive mvp-especificacion`; verificación: las 5 capabilities aparecen en `openspec/specs/` y el change queda en `openspec/changes/archive/`.
