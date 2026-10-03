@@ -1,0 +1,21 @@
+@startuml c4-contexto
+skinparam componentStyle rectangle
+skinparam shadowing false
+title C4-1 Contexto - Sistema de Gestión de Servicios Universitarios
+
+actor "Estudiante" as Estudiante
+actor "Docente / Administrativo" as Docente
+actor "Técnico" as Técnico
+actor "Supervisor" as Supervisor
+actor "Administrador" as Administrador
+
+package "Sistema Web de Gestión de Servicios Universitarios" {
+  [Plataforma de solicitudes] as Plataforma
+}
+
+Estudiante --> Plataforma : registra y consulta solicitudes
+Docente --> Plataforma : registra y consulta solicitudes
+Técnico --> Plataforma : atiende solicitudes asignadas
+Supervisor --> Plataforma : asigna, prioriza y supervisa
+Administrador --> Plataforma : administra usuarios y catálogos
+@enduml

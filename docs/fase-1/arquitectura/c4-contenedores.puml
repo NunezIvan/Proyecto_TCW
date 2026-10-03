@@ -1,0 +1,17 @@
+@startuml c4-contenedores
+skinparam componentStyle rectangle
+skinparam shadowing false
+title C4-2 Contenedores
+
+actor "Usuario" as Usuario
+
+package "Sistema" {
+  component "React SPA\n(JavaScript)" as FE
+  component "API REST\n(Spring Boot por capas)" as BE
+  database "MySQL" as DB
+}
+
+Usuario --> FE : HTTPS
+FE --> BE : JSON / HTTPS
+BE --> DB : JDBC
+@enduml

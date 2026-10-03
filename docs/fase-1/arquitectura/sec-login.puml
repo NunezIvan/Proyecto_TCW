@@ -1,0 +1,17 @@
+@startuml sec-login
+skinparam shadowing false
+title Secuencia - Inicio de sesión
+
+actor Usuario
+participant "React SPA" as FE
+participant "API REST (Spring Boot)" as BE
+database "MySQL" as DB
+
+Usuario -> FE : ingresa credenciales
+FE -> BE : POST /api/auth/login
+BE -> DB : buscar usuario por email
+DB --> BE : usuario + password_hash
+BE -> BE : validar hash y firmar JWT
+BE --> FE : 200 { token, rol }
+FE --> Usuario : redirige según rol
+@enduml
