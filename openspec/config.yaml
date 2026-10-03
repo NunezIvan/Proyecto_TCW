@@ -76,12 +76,14 @@ context: |
   carpetas, ramas y comandos conservan las convenciones de la herramienta (inglés).
 
   Cronograma (16 semanas, según indicación del usuario):
-  Semana 8: Fase I - análisis, especificación (épicas, historias, criterios de aceptación,
-  specs), arquitectura preliminar, wireframes/mockups y prototipo.
-  Semana 12: Fase II - construcción full stack y MVP funcional end-to-end (login -> registrar
-  solicitud -> guardar en MySQL -> consultar -> cambiar estado).
-  Semana 16: Fase III - APIs, nube, CI/CD, seguridad, testing, performance, observabilidad,
-  release final, manuales y sustentación.
+  Inicio del desarrollo: 19 de septiembre de 2026.
+  Semana 8 (Fase I): entrega 17 de octubre de 2026 (4 semanas desde el inicio) - análisis,
+  especificación (épicas, historias, criterios de aceptación, specs), arquitectura preliminar,
+  wireframes/mockups y prototipo.
+  Semana 12 (Fase II): ~14 de noviembre de 2026 - construcción full stack y MVP funcional
+  end-to-end (login -> registrar solicitud -> guardar en MySQL -> consultar -> cambiar estado).
+  Semana 16 (Fase III): ~12 de diciembre de 2026 - APIs, nube, CI/CD, seguridad, testing,
+  performance, observabilidad, release final, manuales y sustentación.
 
 rules:
   proposal:
