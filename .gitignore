@@ -29,4 +29,5 @@ Thumbs.db
 
 # Local (no versionado)
 .opencode/
-informes/
+informes/*
+!informes/ENTREGABLE_FASE1_GRUPO4.pdf
