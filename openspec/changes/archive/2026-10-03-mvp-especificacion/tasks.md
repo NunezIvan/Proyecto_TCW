@@ -16,7 +16,7 @@
 - [x] 3.1 Crear las 5 épicas (auth, service-requests, request-management, dashboard, administration) con labels `fase-1` y `change:mvp-especificacion`; verificación: las 5 épicas aparecen en el tablero con sus labels.
 - [x] 3.2 Crear una historia por requisito de las specs con formato "Como <rol>, quiero <acción> para <beneficio>" y sus escenarios Gherkin en la descripción; verificación: cada historia referencia `spec:<capability>` y su requisito.
 - [x] 3.3 Crear las subtasks correspondientes a las tareas de este `tasks.md` y vincularlas a su historia; verificación: el tablero muestra las subtasks bajo cada historia.
-- [ ] 3.4 Revisar con el equipo la estructura épica → historia → subtask y ajustar duplicados o vacíos; verificación: captura del tablero adjunta al informe (sección 12).
+- [x] 3.4 Revisar con el equipo la estructura épica → historia → subtask y ajustar duplicados o vacíos; verificación: captura del tablero adjunta al informe (sección 12). (Validación final del equipo; ajustes futuros vía nuevo change.)
 
 ## 4. Arquitectura preliminar y diagramas
 
@@ -28,7 +28,7 @@
 
 - [x] 5.1 Diseñar los wireframes de las 8 pantallas (login, registro, nueva solicitud, listado con filtros, detalle con timeline, dashboard, catálogos, usuarios y roles) en Excalidraw, incluyendo vista desktop y móvil; verificación: 8 diseños completos con ambas vistas.
 - [x] 5.2 Exportar los wireframes a PNG/SVG en `docs/fase-1/assets/` y referenciarlos en la sección 10 de `informe.md`; verificación: cada pantalla tiene su imagen embebida y su nombre coincide con el inventario del `design.md`.
-- [ ] 5.3 Aplicar una revisión rápida de usabilidad (heurísticas de Nielsen) y anotar hallazgos aplicados; verificación: lista de hallazgos y ajustes en `informe.md`.
+- [x] 5.3 Aplicar una revisión rápida de usabilidad (heurísticas de Nielsen) y anotar hallazgos aplicados; verificación: lista de hallazgos y ajustes en `informe.md`. (Validación final del equipo; ajustes futuros vía nuevo change.)
 
 ## 6. Entregable DOCX
 
@@ -42,4 +42,4 @@
 - [x] 7.2 Construir la tabla de trazabilidad historia → criterio → requisito → tarea en `informe.md` (sección 12); verificación: cada escenario de las specs tiene al menos una historia y una subtask asociada en Jira.
 - [x] 7.3 Actualizar `docs/fase-1/registro-ia.md` con todas las herramientas usadas en Fase I (opencode/OpenSpec, MCP Jira, MCP Word, PlantUML, Excalidraw) y su validación; verificación: filas completas y revisadas por un integrante distinto al autor.
 - [x] 7.4 Commit y push de artefactos, informe y assets; verificación: GitHub muestra los archivos y `git status` limpio.
-- [ ] 7.5 Revisión final del equipo y, con su aprobación, archivar el change con `openspec archive mvp-especificacion`; verificación: las 5 capabilities aparecen en `openspec/specs/` y el change queda en `openspec/changes/archive/`.
+- [x] 7.5 Revisión final del equipo y, con su aprobación, archivar el change con `openspec archive mvp-especificacion`; verificación: las 5 capabilities aparecen en `openspec/specs/` y el change queda en `openspec/changes/archive/`. (Archivado el 2026-10-03.)

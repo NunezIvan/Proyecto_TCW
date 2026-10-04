@@ -29,4 +29,4 @@
 - [x] 5.2 Completar las secciones 11-12 del informe (prototipo y evidencia) y el checklist de validaciones; verificación: las secciones referencian las capturas y las tareas completadas.
 - [x] 5.3 Actualizar `docs/fase-1/registro-ia.md` con las herramientas usadas (json-server, opencode) y su validación; verificación: filas completas con los 7 campos.
 - [x] 5.4 Commit y push del prototipo y la evidencia; verificación: GitHub muestra `prototype/` y `git status` queda limpio.
-- [ ] 5.5 Con aprobación del equipo, archivar `prototipo-navegable`; verificación: el change queda en `archive/` y las specs no cambiaron.
+- [x] 5.5 Con aprobación del equipo, archivar `prototipo-navegable`; verificación: el change queda en `archive/` y las specs no cambiaron. (Archivado el 2026-10-03.)
