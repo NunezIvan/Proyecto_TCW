@@ -4,26 +4,20 @@ Sistema Web Inteligente para la Gestión Integral de Servicios Universitarios.
 
 ## Descripción
 
-Aplicación web full-stack para registrar, gestionar, priorizar, atender y monitorear solicitudes de servicio universitarias (mantenimiento, incidencias de infraestructura, soporte informático, solicitudes administrativas y reservas de ambientes).
+Aplicación web full-stack para registrar, gestionar, priorizar, atender y monitorear solicitudes de servicio universitarias (mantenimiento, incidencias de infraestructura, soporte informático, solicitudes administrativas y reservas de ambientes), con seguimiento de requerimientos, asignación de responsables, estados y prioridades, notificaciones e indicadores de atención.
 
 - **Curso:** Taller de Construcción de Software (TCW) — Ciclo 6
 - **Grupo:** 4
-- **Metodología:** Spec-Driven Development (SDD) con OpenSpec
 - **Jira:** proyecto `G4TCW` (GRUPO4_TCW)
-- **Cronograma:** Fase I semana 8 · Fase II semana 12 (MVP full-stack) · Fase III semana 16 (release final)
+- **Cronograma (4 fases):** Fase I diseño y prototipo · Fase II MVP full-stack · Fase III APIs, nube, DevOps, seguridad y testing · Fase IV calidad, performance, observabilidad y entrega
 
-## Estructura del monorepo
+## Estructura del repositorio
 
 ```text
 Proyecto_TCW/
-  openspec/        # SDD: specs, changes y configuración
-  docs/            # propuesta, informe Fase I y assets
-    fase-1/
-      informe.md             # fuente del entregable
-      registro-ia.md         # registro de uso de IA
-      arquitectura/          # fuentes y PNG de diagramas
-      assets/                # wireframes y evidencia del prototipo
-  prototype/       # Fase I: prototipo HTML/CSS/JS con API simulada
+  informes/        # entregables en PDF (carpeta local, no versionada)
+  openspec/        # especificación y cambios del proyecto
+  prototype/       # Fase I: prototipo funcional HTML/CSS/JS con API simulada
   frontend/        # Fase II: React (pendiente)
   backend/         # Fase II: Spring Boot (pendiente)
 ```
@@ -35,19 +29,20 @@ Proyecto_TCW/
 - **Base de datos:** MySQL
 - **Seguridad:** JWT, autorización por roles, OWASP, secretos por variables de entorno
 - **DevOps:** Git, Docker, CI/CD, cloud (Fase III)
-- **Observabilidad:** logs, métricas, trazas (OpenTelemetry en Fase III)
+- **Observabilidad:** logs, métricas, trazas (OpenTelemetry en Fase IV)
 
-## Cómo trabajar con OpenSpec
+## Prototipo funcional (Fase I)
 
 ```bash
-openspec list                 # changes activos
-openspec status --change mvp-especificacion
-openspec validate mvp-especificacion --strict
-openspec instructions apply --change mvp-especificacion --json
+npx json-server --watch prototype/mock/db.json --port 3001
+npx serve prototype -l 8080
 ```
 
-Los changes se capturan con `/opsx-propose`, se implementan con `/opsx-apply` y se cierran con `/opsx-archive`.
+Usuarios demo (password `12345678`): estudiante@tcw.edu · tecnico@tcw.edu · supervisor@tcw.edu · admin@tcw.edu
 
-## Entregable Fase I
+## Entregables
 
-`ENTREGABLE_FASE1_GRUPO4.docx` (Times New Roman 11) generado desde `docs/fase-1/informe.md`, con portada de los integrantes del Grupo 4.
+En `informes/` (local, no versionada por ahora):
+
+- `ENTREGABLE_FASE1_GRUPO4.pdf` — informe de Fase I en Times New Roman 11, con portada de los integrantes del Grupo 4.
+- `PROPUESTA_PROYECTO_TALLER.pdf` — propuesta del proyecto del curso.

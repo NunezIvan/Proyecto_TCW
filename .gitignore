@@ -26,3 +26,7 @@ Thumbs.db
 
 # Temporales de Office
 ~$*
+
+# Local (no versionado)
+.opencode/
+informes/
