@@ -6,7 +6,7 @@
 - **Curso:** Taller de Construcción de Software (TCW) — Ciclo 6
 - **Metodología:** Spec-Driven Development (SDD) con OpenSpec
 - **Fecha:** octubre 2026
-- **Fuente:** este informe se genera a partir de los artefactos OpenSpec del change `mvp-especificacion` (proposal, specs, design, tasks) y se exporta a `ENTREGABLE_FASE1_GRUPO4.docx` en Times New Roman 11.
+- **Fuente:** este informe se genera a partir de la especificación línea base (`openspec/specs/`) y los artefactos del change `mvp-especificacion` (archivado) y se exporta a `ENTREGABLE_FASE1_GRUPO4.docx` en Times New Roman 11.
 
 ---
 
@@ -27,7 +27,7 @@ Actualmente, muchas solicitudes universitarias (mantenimiento, incidencias de in
 
 Se requiere una plataforma web única que permita registrar, gestionar, priorizar, atender y monitorear solicitudes de servicio, garantizando usabilidad, seguridad, calidad, rendimiento y disponibilidad, con indicadores que apoyen la toma de decisiones. El proyecto demuestra el ciclo completo de construcción de software: **especificar → diseñar → construir → integrar → probar → asegurar → desplegar → monitorear → mejorar**.
 
-Esta Fase I entrega el análisis, la especificación, la arquitectura preliminar y los wireframes que serán la línea base del MVP full-stack de la Semana 12.
+Esta Fase I entrega el análisis, la especificación, la arquitectura preliminar y los wireframes que serán la línea base del MVP full-stack de la Fase II.
 
 *Fuente: `docs/propuesta-proyecto_taller.md` (secciones 2, 3 y 6) y `proposal.md`.*
 
@@ -41,7 +41,7 @@ Esta Fase I entrega el análisis, la especificación, la arquitectura preliminar
 | Supervisor | Asigna, prioriza y supervisa; visualiza indicadores. |
 | Administrador | Gestiona usuarios, roles, categorías, prioridades, estados y áreas. |
 
-*Fuente: `docs/propuesta-proyecto_taller.md` (Módulo 1) y `openspec/changes/mvp-especificacion/specs/auth/spec.md`.*
+*Fuente: `docs/propuesta-proyecto_taller.md` (Módulo 1) y `openspec/specs/auth/spec.md`.*
 
 ## 4. Alcance
 
@@ -53,13 +53,13 @@ Esta Fase I entrega el análisis, la especificación, la arquitectura preliminar
 4. Dashboard de indicadores (conteos, tiempos, porcentajes, vencidas).
 5. Administración de usuarios, roles y catálogos (categorías, prioridades, estados, áreas).
 
-**Fuera del alcance del MVP:** notificaciones, reserva de ambientes con calendario, recuperación de contraseña, GraphQL/gRPC/webhooks, aplicación móvil y reportes exportables.
+**Fuera del alcance del MVP:** notificaciones y reserva de ambientes con calendario (previstas como extensiones para Fase III), GraphQL/gRPC/webhooks, aplicación móvil y reportes exportables. La recuperación de contraseña queda como opcional.
 
 *Fuente: `docs/propuesta-proyecto_taller.md` (sección 4) y `proposal.md` (What Changes).*
 
 ## 5. Requerimientos
 
-Los requerimientos viven como specs verificables en `openspec/changes/mvp-especificacion/specs/` (20 requisitos con escenarios Gherkin):
+Los requerimientos viven como specs verificables en la línea base `openspec/specs/` (20 requisitos con escenarios Gherkin, capturados en el change `mvp-especificacion` y archivados):
 
 | Capability | Requisitos |
 |---|---|
@@ -69,17 +69,17 @@ Los requerimientos viven como specs verificables en `openspec/changes/mvp-especi
 | `dashboard` | Indicadores de solicitudes · Indicadores de tiempo y cumplimiento · Actualización de indicadores |
 | `administration` | Gestión de usuarios y roles · Catálogo de categorías · Catálogo de prioridades y estados · Áreas responsables |
 
-Validación de la especificación: `openspec validate mvp-especificacion --strict` (sin errores).
+Validación de la especificación: `openspec validate --strict` sin errores antes de archivar el change.
 
 ## 6. Épicas
 
 | Épica | Jira | Spec |
 |---|---|---|
-| Autenticación y autorización | G4TCW-4 | `specs/auth/spec.md` |
-| Registro de solicitudes | G4TCW-5 | `specs/service-requests/spec.md` |
-| Gestión y flujo de solicitudes | G4TCW-6 | `specs/request-management/spec.md` |
-| Dashboard de indicadores | G4TCW-7 | `specs/dashboard/spec.md` |
-| Administración de usuarios y catálogos | G4TCW-8 | `specs/administration/spec.md` |
+| Fase II — Autenticación | G4TCW-80 | `specs/auth/spec.md` |
+| Fase II — Registro de solicitudes | G4TCW-5 | `specs/service-requests/spec.md` |
+| Fase II — Gestión de solicitudes | G4TCW-6 | `specs/request-management/spec.md` |
+| Fase II — Dashboard | G4TCW-7 | `specs/dashboard/spec.md` |
+| Fase II — Administración | G4TCW-8 | `specs/administration/spec.md` |
 
 ## 7. Historias de usuario
 
@@ -89,8 +89,7 @@ Validación de la especificación: `openspec validate mvp-especificacion --stric
 | G4TCW-10 | Como usuario registrado, quiero iniciar sesión para acceder a mis funciones según mi rol. |
 | G4TCW-11 | Como administrador, quiero controlar permisos por rol para proteger la información. |
 | G4TCW-12 | Como administrador, quiero una bitácora de accesos para detectar incidentes. |
-| G4TCW-13 | Como estudiante, quiero registrar una solicitud para informar un problema de mi facultad. |
-| G4TCW-14 | Como estudiante, quiero que mi solicitud tenga un código único para identificarla. |
+| G4TCW-13 | Como estudiante, quiero registrar una solicitud para informar un problema de mi facultad (incluye código único). |
 | G4TCW-15 | Como estudiante, quiero consultar el estado de mis solicitudes para saber cómo avanza. |
 | G4TCW-16 | Como estudiante, quiero adjuntar evidencias para respaldar mi solicitud. |
 | G4TCW-17 | Como supervisor, quiero que el flujo de estados sea controlado para asegurar trazabilidad. |
@@ -110,8 +109,8 @@ Validación de la especificación: `openspec validate mvp-especificacion --stric
 
 Cada historia tiene sus escenarios en formato Gherkin (Dado/Cuando/Entonces/Y), con camino feliz y casos de error/validación, en dos lugares sincronizados:
 
-- **Fuente de verdad:** `openspec/changes/mvp-especificacion/specs/<capability>/spec.md`.
-- **Espejo de gestión:** descripción de cada historia en Jira (G4TCW-9 a G4TCW-28).
+- **Fuente de verdad:** `openspec/specs/<capability>/spec.md` (línea base).
+- **Espejo de gestión:** descripción de cada historia en Jira (G4TCW-9 a G4TCW-28; 19 historias).
 
 Ejemplo (historia G4TCW-13, spec `service-requests`):
 
@@ -214,7 +213,7 @@ Wireframes low-fi en **SVG** (desktop 1280x800 y móvil 390x780), generados de f
 
 ## 11. Prototipo
 
-Change `prototipo-navegable` (OpenSpec): prototipo HTML/CSS/JS vanilla en `prototype/` con formularios, validaciones, manipulación del DOM y `fetch` contra una API simulada (`json-server`). Demuestra el flujo login → registrar solicitud → consultar → cambiar estado sin backend real.
+Change `prototipo-navegable` (archivado): prototipo funcional HTML/CSS/JS vanilla en `prototype/` con formularios, validaciones, manipulación del DOM y `fetch` contra una API simulada (`json-server`). Demuestra el flujo login → registrar solicitud → consultar → cambiar estado sin backend real.
 
 - **Estructura:** `index.html`, `css/styles.css`, `js/api.js`, `js/app.js`, `mock/db.json`, `README.md`.
 - **Usuarios demo:** estudiante@tcw.edu / tecnico@tcw.edu / supervisor@tcw.edu / admin@tcw.edu (password `12345678`).
@@ -224,24 +223,24 @@ Change `prototipo-navegable` (OpenSpec): prototipo HTML/CSS/JS vanilla en `proto
 
 ## 12. Evidencia del primer desarrollo
 
-**Trazabilidad** (historia → requisito/spec → tarea de entrega):
+**Trazabilidad** (épica → historias → spec línea base):
 
-| Capability | Historias (Jira) | Spec | Tareas de entrega (Jira) |
+| Capability | Épica (Jira) | Historias (Jira) | Spec (línea base) |
 |---|---|---|---|
-| `auth` | G4TCW-9 a G4TCW-12 | `specs/auth/spec.md` | G4TCW-30, G4TCW-31, G4TCW-35 |
-| `service-requests` | G4TCW-13 a G4TCW-16 | `specs/service-requests/spec.md` | G4TCW-32, G4TCW-33, G4TCW-34 |
-| `request-management` | G4TCW-17 a G4TCW-21 | `specs/request-management/spec.md` | G4TCW-32, G4TCW-35 |
-| `dashboard` | G4TCW-22 a G4TCW-24 | `specs/dashboard/spec.md` | G4TCW-32, G4TCW-35 |
-| `administration` | G4TCW-25 a G4TCW-28 | `specs/administration/spec.md` | G4TCW-32, G4TCW-35 |
+| `auth` | G4TCW-80 | G4TCW-9 a G4TCW-12 | `openspec/specs/auth/spec.md` |
+| `service-requests` | G4TCW-5 | G4TCW-13, G4TCW-15, G4TCW-16 | `openspec/specs/service-requests/spec.md` |
+| `request-management` | G4TCW-6 | G4TCW-17 a G4TCW-21 | `openspec/specs/request-management/spec.md` |
+| `dashboard` | G4TCW-7 | G4TCW-22 a G4TCW-24 | `openspec/specs/dashboard/spec.md` |
+| `administration` | G4TCW-8 | G4TCW-25 a G4TCW-28 | `openspec/specs/administration/spec.md` |
 
 **Checklist de evidencia:**
 
-- [x] Change OpenSpec `mvp-especificacion` completo (proposal, specs, design, tasks) y validado.
+- [x] Change OpenSpec `mvp-especificacion` completo, validado y archivado; 5 capabilities en la línea base (`openspec/specs/`).
 - [x] Repositorio GitHub `Proyecto_TCW` con commits de la especificación.
-- [x] Jira: 5 épicas, 20 historias con Gherkin, 7 tareas de entrega y 24 subtasks.
+- [x] Jira: backlog por fases (18 épicas, 19 historias con Gherkin, tareas de implementación Backend/Frontend y extensiones futuras).
 - [x] Diagramas de arquitectura (fuentes + PNG).
 - [x] Wireframes exportados (SVG + PNG, desktop y móvil); revisión de usabilidad pendiente del equipo.
 - [x] `ENTREGABLE_FASE1_GRUPO4.docx` generado (TNR 11, portada con integrantes, índice, diagramas y wireframes).
-- [x] Prototipo navegable y capturas del flujo (`docs/fase-1/assets/evidencia-prototype/`, 9 capturas).
+- [x] Prototipo funcional y capturas del flujo (`docs/fase-1/assets/evidencia-prototype/`, 9 capturas).
 - [x] Registro de uso de IA (`docs/fase-1/registro-ia.md`).
 - [ ] Revisión final del equipo y entrega en classroom.
