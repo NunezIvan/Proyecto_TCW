@@ -41,7 +41,3 @@ Abrir `http://localhost:8080`.
 ## Fuera de alcance
 
 Backend real (Spring Boot), React, MySQL, JWT real y despliegue (Fases II-III).
-
-## Evidencia
-
-Capturas del flujo en `docs/fase-1/assets/evidencia-prototype/`.
