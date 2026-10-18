@@ -1,47 +1,67 @@
 schema: spec-driven
 
 context: |
-  Proyecto: "Sistema Web Inteligente para la Gestión Integral de Servicios Universitarios".
-  Aplicación web full-stack para registrar, gestionar, priorizar, atender y monitorear
-  solicitudes de servicio universitarias (mantenimiento, incidencias de infraestructura,
-  soporte informático, solicitudes administrativas y reservas de ambientes) de estudiantes,
-  docentes y personal administrativo.
+  Proyecto: "Ecosistema SaYana - Plataforma Unificada de Gestión y Servicios UNMSM".
+  Aplicación web full-stack con acceso dual (comunidad sanmarquina y público externo) que
+  unifica en un solo ecosistema los pagos, los trámites documentarios y la gestión de
+  espacios e incidencias de la Universidad Nacional Mayor de San Marcos.
 
-  Problema: las solicitudes se gestionan por correos, formularios, llamadas o sistemas
-  independientes, causando pérdida/duplicación, falta de seguimiento y trazabilidad,
-  dificultad para conocer responsables, tiempos de atención y calidad del servicio.
-  Objetivo: plataforma única que garantice usabilidad, seguridad, calidad, rendimiento y
-  disponibilidad, con indicadores para la toma de decisiones.
+  Problema: los procesos están fragmentados (pagar en San Market y subir el comprobante al
+  MAT, trámites presenciales o portales dispersos para usuarios externos, y ausencia de un
+  sistema unificado para reservar ambientes o reportar incidencias), lo que genera demoras,
+  falta de trazabilidad y mala experiencia. Objetivo: un ecosistema centralizado que conecte
+  pagos, trámites, espacios e incidencias en tiempo real, con indicadores para la gestión.
 
   Objetivo del curso: demostrar el ciclo completo Especificar -> Diseñar -> Construir ->
   Integrar -> Probar -> Asegurar -> Desplegar -> Monitorear -> Mejorar. No basta con que la
   aplicación funcione; cada entrega debe evidenciar especificación, pruebas, seguridad,
   despliegue y observabilidad.
 
-  Alcance funcional mínimo (módulos):
-  1. Autenticación: inicio de sesión, registro, JWT o sesión, recuperación/cambio de
-     contraseña (si el grupo tiene capacidad), gestión de roles.
-  2. Registro de solicitudes. Campos: código, usuario, categoría, descripción, ubicación,
-     prioridad, fecha, estado, responsable, evidencias y comentarios.
-  3. Gestión de solicitudes con flujo de estados:
-     Registrada -> En evaluación -> Asignada -> En atención -> Resuelta -> Cerrada.
-  4. Dashboard: solicitudes registradas, pendientes y atendidas; por categoría, prioridad y
-     responsable; tiempo promedio de atención; porcentaje de resueltas; vencidas.
-  5. Administración: usuarios, roles, categorías, prioridades, estados y áreas responsables.
+  Ecosistema (hub + 3 módulos):
+  1. SaYana Hub: identidad única (SSO interno + registro externo DNI/RUC), landing pública
+     con ruteo por audiencia, app switcher animado, bandeja de notificaciones y wallet de
+     comprobantes. Administración de usuarios, roles y catálogos; dashboard de indicadores.
+  2. SaYana Katu (pagos, tasas y comercio): tarifario TUPA, catálogo, carrito, órdenes,
+     pasarela de pago simulada, comprobantes (boleta/factura).
+  3. SaYana Kipu (trámites y mesa de partes): expedientes, requisitos, estados y seguimiento,
+     firma digital simulada y verificador público por QR.
+  4. SaYana Kancha (espacios e incidencias): reserva/alquiler de recintos con disponibilidad
+     y cotización; tickets de incidencias geolocalizados con foto y estados
+     (Reportado -> Asignado -> En atención -> Resuelto).
 
-  Roles: Estudiante (registra consultas y solicitudes), Técnico (atiende solicitudes
-  asignadas), Supervisor (asigna, prioriza y supervisa), Administrador (gestiona usuarios,
-  categorías y configuración).
+  Alcance por fase:
+  - Fase II (MVP): Hub e identidad dual + Kancha incidencias + dashboard + administración
+    (equivalen a los módulos mínimos del curso: autenticación, registro y gestión de
+    solicitudes con estados, dashboard y administración).
+  - Fase III: Katu (pagos simulados) y Kipu (trámites), más API, nube, CI/CD, seguridad y
+    testing.
+  - Fase IV: Kancha espacios (reservas), performance, observabilidad y release final.
+
+  Perfiles: comunidad interna con SSO @unmsm.edu.pe (estudiante, docente, investigador,
+  personal administrativo) y usuarios externos validados con DNI (persona natural) o RUC
+  (persona jurídica). Roles operativos: solicitante, técnico de mantenimiento, supervisor y
+  administrador.
 
   Stack y arquitectura obligatorios:
   - Frontend: React con JavaScript moderno (componentes, props, state, eventos, listas,
     renderizado condicional, componentes reutilizables), HTML/CSS responsive, usabilidad/UX.
+    UI con PrimeReact y plantilla Sakai; landing hero propia; transiciones animadas al
+    cambiar de aplicación dentro del ecosistema.
   - Backend: Spring Boot por capas (controladores, servicios, DTO, validaciones) expuesto
-    como API REST sobre HTTPS.
-  - Base de datos: MySQL (CRUD y relaciones).
+    como API REST sobre HTTPS, organizado como monolito modular por dominio
+    (hub-identity, katu, kipu, kancha, shared) con adaptadores para integraciones externas.
+  - Base de datos: MySQL rediseñada por dominios (identidad, pagos, trámites, espacios,
+    incidencias y tablas transversales) con migraciones versionadas.
   - Integración end-to-end: React <-> REST API <-> Spring Boot <-> MySQL.
+  - Integraciones simuladas (con adaptadores): pasarela de pagos (Yape/Plin/tarjeta),
+    validación RENIEC/SUNAT y SSO institucional.
   - DevOps y nube: Git con ramas, Docker, ambientes desarrollo/prueba/producción, CI/CD y
     despliegue en plataforma cloud; la aplicación debe quedar desplegada y accesible.
+
+  Marca y diseño: SaYana (San Marcos + yanapay, "ayudar"; "lugar de apoyo"). Trilogía K:
+  Katu, Kipu y Kancha. Paleta: Guinda #7A1C24 (principal), Dorado #D49B35 (acento),
+  Katu #0D9F6E, Kipu #1D70D6, Kancha #4338CA, fondo #F8FAFC, texto #0F172A. Tipografía:
+  Poppins (títulos) -> Arial -> Times New Roman (documentos). Estilo minimalista con detalle.
 
   Seguridad: autenticación y autorización por roles, JWT o sesión, validación de entradas,
   protección de secretos con variables de entorno, prevención de hardcode y principios OWASP.
@@ -79,11 +99,12 @@ context: |
   Inicio del desarrollo: 19 de septiembre de 2026.
   Fase I (semana 8): 19 sep - 17 oct 2026 - análisis, especificación (épicas, historias,
   criterios de aceptación, specs), arquitectura preliminar, wireframes/mockups y prototipo.
-  Fase II (semana 12): 18 oct - 14 nov 2026 - construcción full stack y MVP funcional
-  end-to-end (login -> registrar solicitud -> guardar en MySQL -> consultar -> cambiar estado).
-  Fase III (semanas 13-14): 15 nov - 28 nov 2026 - API REST, nube, CI/CD y seguridad.
-  Fase IV (semanas 15-16): 29 nov - 12 dic 2026 - testing y performance, observabilidad,
-  release final y sustentación.
+  Fase II (semana 12): 18 oct - 14 nov 2026 - MVP full-stack end-to-end del ecosistema:
+  Hub (identidad dual y landing) + Kancha incidencias + dashboard y administración.
+  Fase III (semanas 13-14): 15 nov - 28 nov 2026 - Katu y Kipu, API REST, nube, CI/CD y
+  seguridad.
+  Fase IV (semanas 15-16): 29 nov - 12 dic 2026 - Kancha espacios (reservas), testing y
+  performance, observabilidad, release final y sustentación.
 
 rules:
   proposal:
