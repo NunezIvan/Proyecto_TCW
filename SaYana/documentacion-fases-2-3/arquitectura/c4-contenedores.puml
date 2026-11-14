@@ -1,0 +1,19 @@
+@startuml c4-contenedores-fases23
+!include <C4/C4_Container>
+skinparam shadowing false
+title C4-2 Contenedores — SaYana Fases II y III
+
+Person(usuario, "Usuario", "Comunidad UNMSM, externo o staff")
+
+System_Boundary(sayana, "Ecosistema SaYana") {
+  Container(spa, "Frontend SPA", "React 19 + Vite + PrimeReact", "Landing, acceso, Hub, Katu, Kipu, Kancha y administración")
+  Container(api, "API REST", "Spring Boot 3.5 + Spring Security", "Controladores, servicios, DTO, validaciones y JWT")
+  ContainerDb(db, "Base de datos", "MySQL 8.4", "Identidad, pagos, trámites, espacios, auditoría y catálogos")
+  Container(files, "Almacenamiento", "Volumen Railway /data/uploads", "Imágenes, requisitos y PDFs")
+}
+
+Rel(usuario, spa, "Usa", "HTTPS")
+Rel(spa, api, "Consume", "JSON / HTTPS")
+Rel(api, db, "Lee y escribe", "JDBC")
+Rel(api, files, "Guarda y sirve", "Sistema de archivos")
+@enduml

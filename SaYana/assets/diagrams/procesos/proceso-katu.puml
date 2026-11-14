@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontSize 15
+title Proceso de Katu — compra y comprobante
+
+|Solicitante|
+start
+:Explorar catálogo, trámites o packs;
+:Agregar al carrito;
+:Generar ticket;
+:Elegir boleta o factura;
+:Elegir medio de pago simulado;
+|Backend|
+:Validar precio, facultad y vigencia;
+:Registrar pago interno;
+:Generar comprobante y PDF;
+:Notificar y agregar a wallet;
+|Solicitante|
+:Ver o descargar comprobante;
+if (¿Trámite asociado?) then (sí)
+  |Kipu|
+  :Habilitar trámite para revisión;
+endif
+
+|Administrador|
+if (¿Mantenimiento?) then (sí)
+  :Editar servicios, packs, categorías y precios;
+endif
+stop
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+title Secuencia — reserva Kancha
+actor Solicitante
+actor Supervisor
+participant "Kancha SPA" as FE
+participant "KanchaService" as KS
+database MySQL as DB
+Solicitante -> FE : elegir espacio, fecha y hora
+FE -> KS : POST /api/kancha/reservas
+KS -> DB : validar disponibilidad
+alt conflicto
+ KS --> FE : 409/400
+else disponible
+ KS -> DB : crear PENDIENTE
+ Supervisor -> FE : abrir bandeja
+ FE -> KS : PATCH /reservas/{id}/estado
+ KS -> DB : APROBADA/RECHAZADA
+ KS --> FE : estado actualizado
+end
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+title Estados del pago de una solicitud Kipu
+[*] --> NO_REQUIERE : trámite sin tasa
+[*] --> PAGO_PENDIENTE : trámite con tasa
+PAGO_PENDIENTE --> PAGADO : pago confirmado en Katu
+PAGADO --> USADO : solicitud aprobada
+PAGADO --> REEMBOLSO_PENDIENTE : solicitud rechazada
+REEMBOLSO_PENDIENTE --> REEMBOLSADO : reembolso procesado
+PAGO_PENDIENTE --> VENCIDO : ticket vencido
+NO_REQUIERE --> [*]
+USADO --> [*]
+REEMBOLSADO --> [*]
+VENCIDO --> [*]
+@enduml

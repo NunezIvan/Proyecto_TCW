@@ -1,0 +1,121 @@
+@startuml
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontSize 10
+title ERD katu — todas las tablas y columnas
+entity "katu carrito" as katu_carrito {
+  id : bigint <<PK>>
+  usuario_id : bigint <<UQ>> <<FK>>
+  actualizado_en : datetime(6)
+}
+entity "katu carrito item" as katu_carrito_item {
+  id : bigint <<PK>>
+  carrito_id : bigint <<IDX>> <<FK>>
+  servicio_id : bigint <<IDX>> <<FK>>
+  pack_id : bigint <<IDX>> <<FK>>
+  cantidad : int
+  precio_unitario : decimal(10,2)
+  agregado_en : datetime(6)
+}
+entity "katu categoria" as katu_categoria {
+  id : bigint <<PK>>
+  slug : varchar(60) <<UQ>>
+  nombre : varchar(120)
+  icono : varchar(60)
+  orden : int
+}
+entity "katu orden" as katu_orden {
+  id : bigint <<PK>>
+  usuario_id : bigint <<IDX>> <<FK>>
+  codigo : varchar(20) <<UQ>>
+  estado : varchar(20)
+  subtotal : decimal(10,2)
+  igv : decimal(10,2)
+  total : decimal(10,2)
+  moneda : varchar(3)
+  tipo_comprobante : varchar(10)
+  doc_tipo : varchar(10)
+  doc_numero : varchar(20)
+  cliente_nombre : varchar(200)
+  razon_social : varchar(200)
+  referencia_tipo : varchar(30) <<IDX>>
+  referencia_id : bigint
+  observacion : varchar(200)
+  expira_en : datetime(6)
+  creado_en : datetime(6)
+  pagado_en : datetime(6)
+  vigente_hasta : datetime(6)
+  usado_en : datetime(6)
+  reembolsado_en : datetime(6)
+  reembolsado_por : bigint <<IDX>> <<FK>>
+  nota_reembolso : varchar(300)
+}
+entity "katu orden item" as katu_orden_item {
+  id : bigint <<PK>>
+  orden_id : bigint <<IDX>> <<FK>>
+  servicio_id : bigint <<IDX>> <<FK>>
+  descripcion : varchar(300)
+  medida : varchar(20)
+  cantidad : int
+  precio_unitario : decimal(10,2)
+  importe : decimal(10,2)
+}
+entity "katu pack" as katu_pack {
+  id : bigint <<PK>>
+  codigo : varchar(30) <<UQ>>
+  nombre : varchar(200)
+  descripcion : varchar(400)
+  imagen : varchar(200)
+  precio : decimal(10,2)
+  activo : tinyint(1)
+}
+entity "katu pack item" as katu_pack_item {
+  id : bigint <<PK>>
+  pack_id : bigint <<IDX>> <<FK>>
+  servicio_id : bigint <<IDX>> <<FK>>
+  cantidad : int
+}
+entity "katu pago" as katu_pago {
+  id : bigint <<PK>>
+  orden_id : bigint <<IDX>> <<FK>>
+  metodo : varchar(20)
+  estado : varchar(20)
+  referencia : varchar(60)
+  pagado_en : datetime(6)
+}
+entity "katu precio" as katu_precio {
+  id : bigint <<PK>>
+  servicio_id : bigint <<IDX>> <<FK>>
+  facultad_codigo : varchar(20) <<IDX>> <<FK>>
+  precio : decimal(10,2)
+}
+entity "katu serie" as katu_serie {
+  id : bigint <<PK>>
+  tipo : varchar(10) <<IDX>>
+  serie : varchar(10)
+  ultimo_numero : int
+}
+entity "katu servicio" as katu_servicio {
+  id : bigint <<PK>>
+  categoria_id : bigint <<IDX>> <<FK>>
+  codigo : varchar(30) <<UQ>>
+  nombre : varchar(200)
+  descripcion : varchar(400)
+  tipo : varchar(20)
+  precio_interno : decimal(10,2)
+  precio_externo : decimal(10,2)
+  incluye_tramites : int
+  imagen : varchar(200)
+  activo : tinyint(1)
+}
+katu_carrito ||--o{ katu_carrito_item : carrito_id
+katu_pack ||--o{ katu_carrito_item : pack_id
+katu_servicio ||--o{ katu_carrito_item : servicio_id
+katu_orden ||--o{ katu_orden_item : orden_id
+katu_servicio ||--o{ katu_orden_item : servicio_id
+katu_pack ||--o{ katu_pack_item : pack_id
+katu_servicio ||--o{ katu_pack_item : servicio_id
+katu_orden ||--o{ katu_pago : orden_id
+katu_servicio ||--o{ katu_precio : servicio_id
+katu_categoria ||--o{ katu_servicio : categoria_id
+@enduml

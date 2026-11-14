@@ -1,0 +1,50 @@
+@startuml
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontSize 10
+title ERD servicios — todas las tablas y columnas
+entity "comprobante" as comprobante {
+  id : bigint <<PK>>
+  usuario_id : bigint <<IDX>> <<FK>>
+  orden_id : bigint
+  tipo : varchar(20)
+  serie : varchar(10)
+  numero : varchar(20)
+  concepto : varchar(200)
+  cliente_nombre : varchar(200)
+  doc_tipo : varchar(10)
+  doc_numero : varchar(20)
+  razon_social : varchar(200)
+  observacion : varchar(200)
+  subtotal : decimal(10,2)
+  igv : decimal(10,2)
+  total : decimal(10,2)
+  unidad : varchar(200)
+  subsistema : varchar(20)
+  monto : decimal(10,2)
+  moneda : varchar(3)
+  estado : varchar(20)
+  emitido_en : datetime(6)
+}
+entity "comprobante item" as comprobante_item {
+  id : bigint <<PK>>
+  comprobante_id : bigint <<IDX>> <<FK>>
+  medida : varchar(20)
+  cantidad : int
+  descripcion : varchar(300)
+  precio_unitario : decimal(10,2)
+  importe : decimal(10,2)
+}
+entity "notificacion" as notificacion {
+  id : bigint <<PK>>
+  usuario_id : bigint <<IDX>> <<FK>>
+  tipo : varchar(40)
+  mensaje : varchar(300)
+  subsistema : varchar(10)
+  referencia_tipo : varchar(30)
+  referencia_id : bigint
+  leida : tinyint(1)
+  creado_en : datetime(6)
+}
+comprobante ||--o{ comprobante_item : comprobante_id
+@enduml

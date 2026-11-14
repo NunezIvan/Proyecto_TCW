@@ -1,0 +1,20 @@
+@startuml
+title Secuencia — compra Katu y comprobante
+actor Usuario
+participant "Katu SPA" as FE
+participant "OrdenController" as OC
+participant "OrdenService" as OS
+database MySQL as DB
+Usuario -> FE : agregar al carrito
+FE -> OC : POST /api/katu/carrito/items
+OC -> OS : validar y guardar
+Usuario -> FE : generar ticket
+FE -> OC : POST /api/katu/ordenes
+OC -> OS : crear orden PENDIENTE
+Usuario -> FE : pagar con Yape/Plin/Tarjeta
+FE -> OC : POST /api/katu/ordenes/{codigo}/pagar
+OC -> OS : validar vigencia y método
+OS -> DB : registrar pago y comprobante
+OS --> FE : orden PAGADA + comprobante
+FE -> FE : consultar PDF y wallet
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+skinparam defaultFontSize 14
+title Katu — comprobante y PDF
+|Usuario|
+start
+:Abrir comprobante;
+|Backend|
+:Verificar usuario y estado de orden;
+:Construir boleta/factura con ítems, totales y QR;
+:Generar PDF con logo y marca de agua;
+|Frontend|
+:Mostrar vista previa;
+|Usuario|
+:Descargar o consultar en wallet;
+stop
+@enduml

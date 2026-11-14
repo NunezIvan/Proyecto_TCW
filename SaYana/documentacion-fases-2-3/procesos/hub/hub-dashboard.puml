@@ -1,0 +1,21 @@
+@startuml
+skinparam defaultFontSize 14
+title Hub — dashboard y analítica
+|Supervisor / Administrador|
+start
+:Abrir Dashboard;
+|Frontend|
+:Seleccionar rango de fechas y facultad;
+|Backend|
+:Validar rol y ámbito;
+if (¿Autorizado?) then (no)
+  :Responder 403;
+  stop
+endif
+:Calcular indicadores y series;
+|Frontend|
+:Mostrar Resumen, Katu, Kipu y Kancha;
+|Usuario|
+:Cambiar filtros y actualizar;
+stop
+@enduml

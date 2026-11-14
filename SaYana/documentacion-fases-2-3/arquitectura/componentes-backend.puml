@@ -1,0 +1,21 @@
+@startuml c4-componentes-backend
+skinparam componentStyle rectangle
+skinparam shadowing false
+title C4-3 Componentes - Backend (API REST)
+
+package "API REST (Spring Boot)" {
+  component "Controllers\n(Auth, Solicitudes, Gestion, Dashboard,\nAdmin, Reservas, Notificaciones)" as C
+  component "Services\n(Autenticacion, Solicitud, Estado,\nDashboard, Reserva, Notificacion)" as S
+  component "Repositories\n(Spring Data JPA)" as R
+  component "Seguridad\n(Filtro JWT, autorizacion por roles)" as SEC
+  component "DTO y validaciones" as DTO
+}
+
+database "MySQL" as DB
+
+SEC --> C : protege endpoints
+C --> S : casos de uso
+C --> DTO : entrada/salida
+S --> R : persistencia
+R --> DB : JPA/SQL
+@enduml

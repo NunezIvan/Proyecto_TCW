@@ -1,0 +1,19 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — requisitos condicionales por perfil
+|Solicitante|
+start
+:Abrir trámite;
+|Backend|
+:Leer perfil institucional y reglas del requisito;
+if (¿Condición aplica?) then (sí)
+  :Exigir requisito y archivo;
+else (no)
+  :Ocultar o marcar no exigible;
+endif
+|Solicitante|
+:Completar solo requisitos aplicables;
+|Técnico|
+:Revisar requisitos efectivos;
+stop
+@enduml

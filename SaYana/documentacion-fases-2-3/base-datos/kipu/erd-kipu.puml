@@ -1,0 +1,155 @@
+@startuml
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontSize 10
+title ERD kipu — todas las tablas y columnas
+entity "kipu dependencia" as kipu_dependencia {
+  id : bigint <<PK>>
+  facultad_codigo : varchar(20) <<IDX>> <<FK>>
+  codigo : varchar(20)
+  nombre : varchar(120)
+  orden : int
+  activo : tinyint(1)
+}
+entity "kipu documento emitido" as kipu_documento_emitido {
+  id : bigint <<PK>>
+  solicitud_id : bigint <<UQ>> <<FK>>
+  nombre : varchar(200)
+  archivo : varchar(255)
+  archivo_nombre : varchar(255)
+  codigo_verificacion : varchar(40) <<UQ>>
+  emitido_en : datetime(6)
+}
+entity "kipu expediente movimiento" as kipu_expediente_movimiento {
+  id : bigint <<PK>>
+  solicitud_id : bigint <<IDX>> <<FK>>
+  origen_dependencia_id : bigint <<IDX>> <<FK>>
+  destino_dependencia_id : bigint <<IDX>> <<FK>>
+  accion : varchar(40)
+  actor_id : bigint
+  nota : varchar(400)
+  publica : tinyint(1)
+  creado_en : datetime(6)
+}
+entity "kipu feriado" as kipu_feriado {
+  id : bigint <<PK>>
+  fecha : date <<UQ>>
+  descripcion : varchar(160)
+}
+entity "kipu solicitud" as kipu_solicitud {
+  id : bigint <<PK>>
+  codigo : varchar(20) <<UQ>>
+  usuario_id : bigint <<IDX>> <<FK>>
+  tramite_id : bigint <<IDX>> <<FK>>
+  facultad_codigo : varchar(20) <<IDX>> <<FK>>
+  dependencia_actual_id : bigint <<IDX>> <<FK>>
+  asignado_a : bigint <<IDX>> <<FK>>
+  fecha_limite : date
+  asunto : varchar(200)
+  estado : varchar(20)
+  observacion : varchar(500)
+  celular : varchar(20)
+  correo : varchar(150)
+  orden_id : bigint <<UQ>> <<FK>>
+  comprobante_id : bigint
+  pago_estado : varchar(20)
+  creado_en : datetime(6)
+  actualizado_en : datetime(6)
+}
+entity "kipu solicitud evento" as kipu_solicitud_evento {
+  id : bigint <<PK>>
+  solicitud_id : bigint <<IDX>> <<FK>>
+  estado : varchar(20)
+  descripcion : varchar(400)
+  actor_id : bigint
+  creado_en : datetime(6)
+}
+entity "kipu solicitud nota" as kipu_solicitud_nota {
+  id : bigint <<PK>>
+  solicitud_id : bigint <<IDX>> <<FK>>
+  actor_id : bigint <<IDX>> <<FK>>
+  texto : varchar(500)
+  creada_en : datetime(6)
+}
+entity "kipu solicitud requisito" as kipu_solicitud_requisito {
+  id : bigint <<PK>>
+  solicitud_id : bigint <<IDX>> <<FK>>
+  requisito_id : bigint
+  dependencia_id : bigint <<IDX>> <<FK>>
+  condicion_perfil : varchar(30)
+  nombre : varchar(160)
+  admite_archivo : tinyint(1)
+  estado : varchar(20)
+  observacion : varchar(500)
+  archivo : varchar(255)
+  archivo_nombre : varchar(255)
+  revisado_por : bigint <<IDX>> <<FK>>
+  revisado_en : datetime(6)
+  orden : int
+}
+entity "kipu solicitud requisito version" as kipu_solicitud_requisito_version {
+  id : bigint <<PK>>
+  requisito_solicitud_id : bigint <<IDX>> <<FK>>
+  archivo : varchar(255)
+  archivo_nombre : varchar(255)
+  subido_por : bigint <<IDX>> <<FK>>
+  creado_en : datetime(6)
+}
+entity "kipu tramite" as kipu_tramite {
+  id : bigint <<PK>>
+  codigo : varchar(20) <<UQ>>
+  nombre : varchar(160)
+  descripcion : varchar(1000)
+  categoria_id : bigint <<IDX>> <<FK>>
+  facultad_codigo : varchar(20) <<IDX>> <<FK>>
+  tipo : varchar(10)
+  katu_servicio_id : bigint <<IDX>> <<FK>>
+  disponible : tinyint(1)
+  cronograma_inicio : date
+  cronograma_fin : date
+  orden : int
+}
+entity "kipu tramite plantilla" as kipu_tramite_plantilla {
+  id : bigint <<PK>>
+  tramite_id : bigint <<IDX>> <<FK>>
+  nombre : varchar(160)
+  descripcion : varchar(400)
+  archivo : varchar(255)
+  archivo_nombre : varchar(255)
+  orden : int
+}
+entity "kipu tramite requisito" as kipu_tramite_requisito {
+  id : bigint <<PK>>
+  tramite_id : bigint <<IDX>> <<FK>>
+  nombre : varchar(160)
+  descripcion : varchar(400)
+  obligatorio : tinyint(1)
+  admite_archivo : tinyint(1)
+  condicion_perfil : varchar(30)
+  dependencia_id : bigint <<IDX>> <<FK>>
+  orden : int
+}
+entity "kipu tramite ruta" as kipu_tramite_ruta {
+  id : bigint <<PK>>
+  tramite_id : bigint <<IDX>> <<FK>>
+  dependencia_id : bigint <<IDX>> <<FK>>
+  orden : int
+  plazo_dias : int
+}
+kipu_solicitud ||--o{ kipu_documento_emitido : solicitud_id
+kipu_dependencia ||--o{ kipu_expediente_movimiento : destino_dependencia_id
+kipu_dependencia ||--o{ kipu_expediente_movimiento : origen_dependencia_id
+kipu_solicitud ||--o{ kipu_expediente_movimiento : solicitud_id
+kipu_dependencia ||--o{ kipu_solicitud : dependencia_actual_id
+kipu_tramite ||--o{ kipu_solicitud : tramite_id
+kipu_solicitud ||--o{ kipu_solicitud_evento : solicitud_id
+kipu_solicitud ||--o{ kipu_solicitud_nota : solicitud_id
+kipu_dependencia ||--o{ kipu_solicitud_requisito : dependencia_id
+kipu_solicitud ||--o{ kipu_solicitud_requisito : solicitud_id
+kipu_solicitud_requisito ||--o{ kipu_solicitud_requisito_version : requisito_solicitud_id
+kipu_tramite ||--o{ kipu_tramite_plantilla : tramite_id
+kipu_dependencia ||--o{ kipu_tramite_requisito : dependencia_id
+kipu_tramite ||--o{ kipu_tramite_requisito : tramite_id
+kipu_dependencia ||--o{ kipu_tramite_ruta : dependencia_id
+kipu_tramite ||--o{ kipu_tramite_ruta : tramite_id
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+skinparam shadowing false
+title Estados de usuario y sesión
+state "Usuario" as U {
+ [*] --> ACTIVO : alta/registro
+ ACTIVO --> INACTIVO : administrador desactiva
+ INACTIVO --> ACTIVO : administrador reactiva
+}
+state "Sesión" as S {
+ [*] --> VIGENTE : login correcto
+ VIGENTE --> EXPIRADA : vence JWT
+ VIGENTE --> REVOCADA : logout o cierre remoto
+ EXPIRADA --> [*]
+ REVOCADA --> [*]
+}
+U --> S : autenticación
+@enduml

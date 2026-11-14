@@ -1,0 +1,29 @@
+@startuml
+skinparam defaultFontSize 14
+title Kancha — reserva y aprobación
+|Solicitante|
+start
+:Elegir espacio y horario;
+:Registrar motivo;
+:Enviar reserva;
+|Backend|
+if (¿Horario disponible y datos válidos?) then (no)
+  :Responder conflicto/validación;
+  stop
+endif
+:Crear reserva PENDIENTE;
+:Notificar al staff;
+|Supervisor|
+:Revisar reserva;
+if (¿Aprobar?) then (sí)
+  :Cambiar a APROBADA;
+else (no)
+  :Cambiar a RECHAZADA con motivo;
+endif
+|Solicitante|
+if (¿Cancelar?) then (sí)
+  :Cambiar a CANCELADA;
+endif
+:Consultar estado;
+stop
+@enduml

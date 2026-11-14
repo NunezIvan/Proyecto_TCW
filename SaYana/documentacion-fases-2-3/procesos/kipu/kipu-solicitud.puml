@@ -1,0 +1,32 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — solicitud paso a paso
+|Solicitante|
+start
+:Abrir trámite;
+:Revisar requisitos, cronograma y plantillas;
+:Iniciar solicitud;
+:Paso 1: datos del remitente;
+:Paso 2: adjuntar requisitos;
+:Paso 3: revisar resumen;
+|Backend|
+:Validar datos, archivos y pertenencia;
+if (¿Datos completos y válidos?) then (no)
+  :Responder 400;
+  |Solicitante|
+  :Corregir;
+  stop
+endif
+if (¿Tasa requerida?) then (sí)
+  :Crear vínculo de pago en Katu;
+  |Solicitante|
+  :Pagar;
+else (no)
+  :Marcar NO_REQUIERE;
+endif
+|Backend|
+:Crear solicitud y código;
+:Enviar a bandeja de la unidad;
+:Notificar al staff;
+stop
+@enduml

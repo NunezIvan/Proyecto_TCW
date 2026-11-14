@@ -1,0 +1,94 @@
+@startuml
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontSize 10
+title ERD kancha — todas las tablas y columnas
+entity "kancha categoria incidencia" as kancha_categoria_incidencia {
+  id : bigint <<PK>>
+  nombre : varchar(120) <<UQ>>
+  icono : varchar(40)
+  activo : tinyint(1)
+  orden : int
+}
+entity "kancha espacio" as kancha_espacio {
+  id : bigint <<PK>>
+  codigo : varchar(20) <<UQ>>
+  nombre : varchar(160)
+  tipo : varchar(30)
+  facultad_codigo : varchar(20) <<IDX>> <<FK>>
+  ubicacion : varchar(200)
+  capacidad : int
+  descripcion : varchar(400)
+  tarifa_hora : decimal(10,2)
+  requiere_aprobacion : tinyint(1)
+  activo : tinyint(1)
+  orden : int
+  creado_en : datetime(6)
+}
+entity "kancha espacio bloqueo" as kancha_espacio_bloqueo {
+  id : bigint <<PK>>
+  espacio_id : bigint <<IDX>> <<FK>>
+  inicio : datetime(6)
+  fin : datetime(6)
+  motivo : varchar(200)
+  creado_en : datetime(6)
+}
+entity "kancha incidencia" as kancha_incidencia {
+  id : bigint <<PK>>
+  codigo : varchar(24) <<UQ>>
+  usuario_id : bigint <<IDX>> <<FK>>
+  espacio_id : bigint <<IDX>> <<FK>>
+  facultad_codigo : varchar(20) <<IDX>> <<FK>>
+  categoria_id : bigint <<IDX>> <<FK>>
+  prioridad : varchar(20)
+  descripcion : varchar(500)
+  ubicacion : varchar(200)
+  latitud : decimal(10,7)
+  longitud : decimal(10,7)
+  foto : varchar(255)
+  foto_nombre : varchar(255)
+  estado : varchar(20)
+  asignado_a : bigint <<IDX>> <<FK>>
+  observacion : varchar(400)
+  fecha_limite : date
+  creado_en : datetime(6)
+  actualizado_en : datetime(6)
+}
+entity "kancha incidencia evento" as kancha_incidencia_evento {
+  id : bigint <<PK>>
+  incidencia_id : bigint <<IDX>> <<FK>>
+  estado : varchar(20)
+  descripcion : varchar(400)
+  actor_id : bigint
+  creado_en : datetime(6)
+}
+entity "kancha reserva" as kancha_reserva {
+  id : bigint <<PK>>
+  codigo : varchar(24) <<UQ>>
+  usuario_id : bigint <<IDX>> <<FK>>
+  espacio_id : bigint <<IDX>> <<FK>>
+  facultad_codigo : varchar(20) <<IDX>> <<FK>>
+  inicio : datetime(6)
+  fin : datetime(6)
+  motivo : varchar(300)
+  estado : varchar(20)
+  observacion : varchar(300)
+  total : decimal(10,2)
+  creado_en : datetime(6)
+  actualizado_en : datetime(6)
+}
+entity "kancha reserva evento" as kancha_reserva_evento {
+  id : bigint <<PK>>
+  reserva_id : bigint <<IDX>> <<FK>>
+  estado : varchar(20)
+  descripcion : varchar(400)
+  actor_id : bigint
+  creado_en : datetime(6)
+}
+kancha_espacio ||--o{ kancha_espacio_bloqueo : espacio_id
+kancha_categoria_incidencia ||--o{ kancha_incidencia : categoria_id
+kancha_espacio ||--o{ kancha_incidencia : espacio_id
+kancha_incidencia ||--o{ kancha_incidencia_evento : incidencia_id
+kancha_espacio ||--o{ kancha_reserva : espacio_id
+kancha_reserva ||--o{ kancha_reserva_evento : reserva_id
+@enduml

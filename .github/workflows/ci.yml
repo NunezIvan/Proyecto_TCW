@@ -1,0 +1,53 @@
+name: CI SaYana
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend (build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Compilar backend
+        working-directory: SaYana/backend
+        run: mvn -B -Dmaven.test.skip=true package
+
+  frontend:
+    name: Frontend (build + lint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: SaYana/frontend/package-lock.json
+      - name: Instalar dependencias
+        working-directory: SaYana/frontend
+        run: npm ci
+      - name: Build
+        working-directory: SaYana/frontend
+        run: npm run build
+      - name: Lint
+        working-directory: SaYana/frontend
+        run: npm run lint
+
+  docker:
+    name: Docker (compose build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar compose
+        run: docker compose -f SaYana/infra/docker-compose.yml config
+      - name: Construir imágenes
+        working-directory: SaYana/infra
+        run: docker compose build
+

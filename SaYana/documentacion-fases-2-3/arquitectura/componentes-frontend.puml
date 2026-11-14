@@ -1,0 +1,21 @@
+@startuml c4-componentes-frontend
+skinparam componentStyle rectangle
+skinparam shadowing false
+title C4-3 Componentes - Frontend (SPA React)
+
+package "SPA React" {
+  component "Paginas\n(Login, Registro, Solicitudes, Detalle,\nDashboard, Administracion)" as P
+  component "Componentes reutilizables\n(tabla, formulario, timeline, badges)" as K
+  component "Servicio API (fetch)" as A
+  component "Sesion y estado (storage)" as E
+  component "Ruteo y vistas por rol" as RT
+}
+
+component "API REST" as API
+
+P --> K : composicion
+P --> RT : navegacion
+P --> A : peticiones
+A --> E : token/sesion
+A --> API : JSON/HTTPS
+@enduml

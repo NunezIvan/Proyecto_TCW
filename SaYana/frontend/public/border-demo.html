@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FrameBorder · demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #faf7f2; color: #2a1a1c; }
+  h1 { font-size: 18px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #7a1c24; margin: 24px 0 8px; }
+  .fila { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .caja { background: #fff; }
+  .guinda { --fb-color: #7A1C24; }
+  .verde  { --fb-color: #0D9F6E; }
+  .azul   { --fb-color: #1D70D6; }
+  .indigo { --fb-color: #4338CA; }
+
+  /* ==== (a) componente FrameBorder ==== */
+  .frame-border {
+    --fb-g: 48px;
+    display: grid;
+    grid-template-columns: var(--fb-g) minmax(0,1fr) var(--fb-g);
+    grid-template-rows: var(--fb-g) minmax(0,1fr) var(--fb-g);
+    grid-template-areas: 'tl t tr' 'l c r' 'bl b br';
+    color: var(--fb-color, inherit);
+  }
+  .frame-border__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .frame-border > svg:not(.frame-border__defs) { display: block; width: 100%; height: 100%; }
+  .frame-border > .fb-tl{grid-area:tl}.frame-border > .fb-t{grid-area:t}.frame-border > .fb-tr{grid-area:tr}
+  .frame-border > .fb-l{grid-area:l}.frame-border > .fb-r{grid-area:r}
+  .frame-border > .fb-bl{grid-area:bl}.frame-border > .fb-b{grid-area:b}.frame-border > .fb-br{grid-area:br}
+  .frame-border__content { grid-area: c; min-width: 0; }
+
+  /* ==== (b) variante CSS con border-image ==== */
+  .frame-border-css {
+    --fb-g: 48px;
+    border: var(--fb-g) solid transparent;
+    border-image: url('/brand/border.svg') 88 / var(--fb-g) stretch;
+  }
+</style>
+</head>
+<body>
+  <h1>Marco de greca (meandro)</h1>
+
+  <h2>(a) Componente FrameBorder — SVG inline, 9 rebanadas, hereda currentColor</h2>
+  <div class="fila" id="host-a"></div>
+
+  <h2>(b) Variante CSS — border-image (slice 88 + stretch)</h2>
+  <div class="fila" id="host-b"></div>
+
+  <script>
+    const V = 600, S = 88;
+    const piezas = [
+      ['tl', `0 0 ${S} ${S}`], ['t', `${S} 0 ${V-2*S} ${S}`], ['tr', `${V-S} 0 ${S} ${S}`],
+      ['l', `0 ${S} ${S} ${V-2*S}`], ['r', `${V-S} ${S} ${S} ${V-2*S}`],
+      ['bl', `0 ${V-S} ${S} ${S}`], ['b', `${S} ${V-S} ${V-2*S} ${S}`], ['br', `${V-S} ${V-S} ${S} ${S}`],
+    ];
+    fetch('/brand/border.svg').then(r => r.text()).then(t => {
+      const d = t.match(/ d="([^"]+)"/)[1];
+      const uid = 'demo';
+      const build = (color, w, h, grosor, txt) => {
+        const el = document.createElement('div');
+        el.className = 'caja frame-border ' + color;
+        el.style.width = w + 'px'; el.style.height = h + 'px';
+        el.style.setProperty('--fb-g', grosor + 'px');
+        el.innerHTML =
+          `<svg width="0" height="0" class="frame-border__defs" aria-hidden="true"><defs><path id="${uid}" d="${d}" fill="currentColor" fill-rule="evenodd"/></defs></svg>` +
+          piezas.map(([k, vb]) => `<svg class="fb-${k}" viewBox="${vb}" preserveAspectRatio="none" aria-hidden="true"><use href="#${uid}"/></svg>`).join('') +
+          `<div class="frame-border__content" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:13px">${txt}</div>`;
+        return el;
+      };
+      const ha = document.getElementById('host-a');
+      ha.appendChild(build('guinda', 300, 300, 48, 'cuadrada · guinda'));
+      ha.appendChild(build('verde', 420, 240, 40, 'rectangular ancha · verde (bordes estirados)'));
+      ha.appendChild(build('azul', 220, 340, 36, 'rectangular alta · azul'));
+
+      const hb = document.getElementById('host-b');
+      [['guinda','guinda'],['indigo','indigo']].forEach(([c]) => {
+        const el = document.createElement('div');
+        el.className = 'caja frame-border-css ' + c;
+        el.style.width = '280px'; el.style.height = '280px';
+        el.style.setProperty('--fb-g', '44px');
+        hb.appendChild(el);
+      });
+    });
+  </script>
+</body>
+</html>

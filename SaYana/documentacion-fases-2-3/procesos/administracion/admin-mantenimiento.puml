@@ -1,0 +1,17 @@
+@startuml
+skinparam defaultFontSize 14
+title Administración — mantenimiento global
+|Administrador|
+start
+:Abrir Mantenimiento;
+:Elegir Katu, Kipu o Kancha;
+|Backend|
+:Validar capacidad y facultad;
+if (¿Edición permitida?) then (sí)
+  :Editar catálogo, precios, trámites, rutas o espacios;
+else (no)
+  :Mostrar solo lectura;
+endif
+:Guardar cambios y auditar;
+stop
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+title Dependencias entre módulos del backend
+package "shared" {
+  component "config"
+  component "security"
+  component "notificaciones"
+  component "error"
+}
+package "hubidentity" {
+  component "auth"
+  component "usuarios"
+  component "perfiles"
+  component "admin"
+  component "dashboard"
+}
+package "katu" {
+  component "catalogo"
+  component "carrito"
+  component "ordenes"
+  component "comprobantes"
+  component "pagos"
+}
+package "kipu" {
+  component "tramites"
+  component "solicitudes"
+  component "expediente"
+  component "documentos"
+  component "pagos Kipu"
+}
+package "kancha" {
+  component "espacios"
+  component "reservas"
+  component "incidencias"
+  component "bandejas"
+}
+hubidentity --> shared
+katu --> shared
+kipu --> shared
+kancha --> shared
+kipu --> katu : tasa
+katu --> hubidentity : usuario/ámbito
+kipu --> hubidentity : usuario/ámbito
+kancha --> hubidentity : usuario/ámbito
+@enduml

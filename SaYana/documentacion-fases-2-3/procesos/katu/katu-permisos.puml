@@ -1,0 +1,26 @@
+@startuml
+skinparam defaultFontSize 14
+title Katu — permisos y ámbitos
+|Usuario|
+start
+:Entrar a Katu;
+|Backend|
+:Resolver roles globales y rol del ámbito;
+if (¿Puede comprar?) then (sí)
+  :Permitir catálogo, carrito y ticket;
+else (no)
+  :Responder 403;
+endif
+if (¿Puede mantener?) then (sí)
+  if (¿Admin global?) then (sí)
+    :Permitir todo el mantenimiento;
+  else (no)
+    :Permitir solo precios de su facultad;
+  endif
+else (no)
+  :Mantenimiento en solo lectura o denegado;
+endif
+|Frontend|
+:Ocultar acciones no permitidas;
+stop
+@enduml

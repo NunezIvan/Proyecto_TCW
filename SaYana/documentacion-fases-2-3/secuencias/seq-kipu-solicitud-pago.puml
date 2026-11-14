@@ -1,0 +1,20 @@
+@startuml
+title Secuencia — solicitud Kipu y pago de tasa
+actor Solicitante
+participant "Kipu SPA" as FE
+participant "KipuController" as KC
+participant "SolicitudKipuService" as KS
+participant "Katu" as K
+database MySQL as DB
+Solicitante -> FE : completar wizard y adjuntos
+FE -> KC : POST /api/kipu/solicitudes
+KC -> KS : validar y crear
+alt requiere tasa
+ KS --> FE : solicitud + vínculo de pago
+ FE -> K : generar y pagar ticket
+ K -> KS : confirmar pago
+ KS -> DB : pagoEstado=PAGADO
+end
+KS -> DB : enviar a bandeja
+KS --> FE : solicitud registrada
+@enduml

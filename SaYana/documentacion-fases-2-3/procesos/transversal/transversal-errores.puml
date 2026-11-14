@@ -1,0 +1,27 @@
+@startuml
+skinparam defaultFontSize 14
+title Transversal — autorización y errores
+|Frontend|
+start
+:Enviar petición con JWT;
+|Backend|
+if (¿Token válido?) then (no)
+  :401 NO_AUTENTICADO;
+  stop
+endif
+:Resolver rol y ámbito;
+if (¿Permiso suficiente?) then (no)
+  :403 SIN_PERMISO;
+  stop
+endif
+if (¿Datos válidos?) then (no)
+  :400 con code/message/details;
+  stop
+endif
+if (¿Recurso existe?) then (no)
+  :404 NO_ENCONTRADO;
+  stop
+endif
+:Procesar y responder;
+stop
+@enduml

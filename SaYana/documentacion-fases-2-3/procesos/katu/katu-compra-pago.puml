@@ -1,0 +1,35 @@
+@startuml
+skinparam defaultFontSize 14
+title Katu — compra, ticket y pago simulado
+|Usuario|
+start
+:Revisar carrito;
+:Generar ticket;
+:Elegir boleta o factura;
+:Ingresar documento y datos;
+|Backend|
+:Validar carrito, total, tipo de comprobante y vigencia;
+if (¿Datos válidos?) then (no)
+  :Responder 400;
+  stop
+endif
+:Crear orden PENDIENTE;
+|Usuario|
+:Elegir Yape, Plin o tarjeta;
+|Backend|
+if (¿Método permitido?) then (no)
+  :Responder 400;
+  stop
+endif
+if (¿Ticket vigente?) then (no)
+  :Marcar VENCIDA;
+  stop
+endif
+:Registrar pago APROBADO;
+:Marcar orden PAGADA;
+:Generar comprobante;
+:Notificar y agregar a wallet;
+|Usuario|
+:Ver comprobante o volver a Kipu;
+stop
+@enduml

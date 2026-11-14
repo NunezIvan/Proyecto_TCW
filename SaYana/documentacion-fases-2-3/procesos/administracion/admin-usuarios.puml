@@ -1,0 +1,28 @@
+@startuml
+skinparam defaultFontSize 14
+title Administración — usuarios y ámbitos
+|Administrador|
+start
+:Abrir Usuarios;
+|Backend|
+:Listar usuarios según ámbito;
+|Administrador|
+if (¿Acción?) then (crear)
+  :Completar datos y rol;
+  |Backend|
+  if (¿Correo/documento duplicado?) then (sí)
+    :Responder 409;
+    stop
+  endif
+  :Crear usuario y asignar ámbito;
+elseif (editar)
+  :Modificar datos, rol o estado;
+  |Backend|
+  :Validar y guardar;
+else (desactivar)
+  :Cambiar estado a inactivo;
+endif
+|Administrador|
+:Ver resultado y auditoría;
+stop
+@enduml

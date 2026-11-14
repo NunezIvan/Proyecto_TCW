@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontSize 15
+title Proceso de administración del ecosistema
+
+|Administrador|
+start
+:Ingresar al Hub;
+|Backend|
+:Resolver rol y facultad activa;
+|Administrador|
+if (¿Qué desea gestionar?) then (usuarios)
+  :Crear, editar o desactivar usuario;
+  :Asignar rol y ámbito;
+elseif (catálogos)
+  :Gestionar tipos de documento, roles y parámetros;
+elseif (facultades)
+  :Crear o editar facultades;
+else (mantenimiento)
+  :Elegir Katu, Kipu o Kancha;
+  :Editar catálogos, precios o rutas;
+endif
+|Backend|
+:Validar capacidad y ámbito;
+:Guardar y auditar;
+|Administrador|
+:Consultar dashboard actualizado;
+stop
+@enduml

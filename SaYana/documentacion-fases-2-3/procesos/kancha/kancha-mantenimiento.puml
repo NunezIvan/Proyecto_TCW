@@ -1,0 +1,17 @@
+@startuml
+skinparam defaultFontSize 14
+title Kancha — mantenimiento de espacios
+|Administrador|
+start
+:Abrir Mantenimiento > Kancha;
+if (¿Rol?) then (global/acotado)
+  :Crear o editar espacio, capacidad y ubicación;
+  :Gestionar categorías de incidencia;
+else (supervisor)
+  :Consultar en solo lectura;
+endif
+|Backend|
+:Validar permisos y datos;
+:Guardar y auditar;
+stop
+@enduml

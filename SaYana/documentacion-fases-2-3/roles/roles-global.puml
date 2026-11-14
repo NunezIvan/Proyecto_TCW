@@ -1,0 +1,19 @@
+@startsalt
+{
+{T
++ Capacidad | Solicitante | Técnico | Supervisor | Admin acotado | Admin global
+Comprar en Katu | Sí | Sí | Sí | Sí | Sí
+Solicitar en Kipu | Sí | Sí | Sí | Sí | Sí
+Revisar Kipu | No | Sí | Sí | Sí | Sí
+Asignar/derivar Kipu | No | No | Sí | Sí | Sí
+Atender Kancha | No | Sí | Sí | Sí | Sí
+Aprobar reservas | No | No | Sí | Sí | Sí
+Mantener Katu | No | No | Lectura | Precios | Total
+Mantener Kipu | No | No | Lectura | Sí | Sí
+Mantener Kancha | No | No | Lectura | Sí | Sí
+Gestionar usuarios | No | No | No | Facultad | Global
+Ver dashboard | No | No | Facultad | Facultad | Global
+Configuración global | No | No | No | No | Sí
+}
+}
+@enduml

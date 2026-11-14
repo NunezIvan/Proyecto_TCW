@@ -1,0 +1,31 @@
+@startuml
+skinparam defaultFontSize 14
+title Identidad — perfil, contraseña y sesiones
+|Usuario|
+start
+:Abrir Mi cuenta;
+|Frontend|
+:Mostrar Datos, Seguridad y Preferencias;
+if (¿Acción?) then (editar datos)
+  :Editar nombres, contacto o ubicación;
+  |Backend|
+  :Validar y guardar perfil;
+elseif (cambiar contraseña)
+  :Ingresar contraseña actual y nueva;
+  |Backend|
+  if (¿Actual correcta y nueva válida?) then (sí)
+    :Actualizar hash BCrypt;
+  else (no)
+    :Responder 400;
+  endif
+else (sesiones)
+  :Listar dispositivos y sesiones;
+  |Backend|
+  if (¿Cerrar una o todas?) then (sí)
+    :Revocar sesión(es);
+  endif
+endif
+|Usuario|
+:Ver confirmación y estado actualizado;
+stop
+@enduml

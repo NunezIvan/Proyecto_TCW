@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontSize 15
+title Proceso de Kipu — solicitud y expediente
+
+|Solicitante|
+start
+:Consultar trámite y requisitos;
+:Completar datos y adjuntar archivos;
+if (¿Tiene tasa?) then (sí)
+  :Pagar en Katu;
+endif
+:Registrar solicitud;
+|Backend|
+:Generar código y enviar a bandeja;
+|Técnico / Supervisor|
+:Tomar y revisar requisitos;
+if (¿Documentos conformes?) then (no)
+  :Observar con detalle;
+  |Solicitante|
+  :Corregir documento;
+  |Técnico / Supervisor|
+  :Revisar corrección;
+else (sí)
+  :Aprobar requisitos;
+endif
+:Asignar y derivar al siguiente paso;
+|Backend|
+:Actualizar timeline y FUT;
+if (¿Último paso?) then (sí)
+  :Emitir documento con QR;
+  |Solicitante|
+  :Descargar y verificar documento;
+else (no)
+  |Técnico / Supervisor|
+  :Continuar atención;
+endif
+stop
+@enduml

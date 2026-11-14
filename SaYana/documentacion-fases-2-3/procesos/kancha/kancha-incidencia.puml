@@ -1,0 +1,25 @@
+@startuml
+skinparam defaultFontSize 14
+title Kancha — incidencia y atención
+|Solicitante|
+start
+:Seleccionar espacio y categoría;
+:Describir problema y adjuntar foto;
+:Registrar incidencia;
+|Backend|
+if (¿Foto y datos válidos?) then (no)
+  :Responder 400;
+  stop
+endif
+:Crear incidencia REPORTADA;
+:Notificar al staff;
+|Técnico|
+:Asignar responsable;
+:Cambiar a ASIGNADA/EN_ATENCION;
+:Resolver y registrar solución;
+|Supervisor|
+:Validar y cerrar;
+|Solicitante|
+:Ver detalle y seguimiento;
+stop
+@enduml

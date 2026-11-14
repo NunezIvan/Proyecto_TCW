@@ -1,0 +1,21 @@
+@startuml c4-contexto-fases23
+!include <C4/C4_Context>
+skinparam shadowing false
+title C4-1 Contexto — SaYana Fases II y III
+
+Person(comunidad, "Comunidad UNMSM", "Estudiantes, docentes y personal administrativo")
+Person(externo, "Público externo", "Personas naturales y empresas")
+Person(staff, "Personal de atención", "Técnicos, supervisores y administradores")
+
+System(sayana, "SaYana", "Ecosistema de pagos, trámites, espacios e incidencias con identidad única")
+
+Rel(comunidad, sayana, "Compra, solicita y reserva")
+Rel(externo, sayana, "Se registra y solicita servicios")
+Rel(staff, sayana, "Atiende, supervisa y administra")
+
+note right of sayana
+  Sin integraciones externas.
+  Validaciones, pagos y notificaciones
+  se resuelven dentro del sistema.
+end note
+@enduml

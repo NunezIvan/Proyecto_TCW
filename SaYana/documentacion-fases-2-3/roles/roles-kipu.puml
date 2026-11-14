@@ -1,0 +1,15 @@
+@startsalt
+{
+{T
++ Acción | Solicitante | Técnico | Supervisor | Admin acotado | Admin global
+Solicitar | Sí | Sí | Sí | Sí | Sí
+Ver propias | Sí | Sí | Sí | Sí | Sí
+Revisar requisitos | No | Sí | Sí | Sí | Sí
+Tomar/asignar | No | Tomar | Sí | Sí | Sí
+Derivar/devolver | No | No | Sí | Sí | Sí
+Ver bandeja | No | Facultad | Facultad | Facultad | Global
+Ver documento | Propio | Facultad | Facultad | Facultad | Global
+Mantener trámites | No | No | Lectura | Facultad | Global
+}
+}
+@enduml

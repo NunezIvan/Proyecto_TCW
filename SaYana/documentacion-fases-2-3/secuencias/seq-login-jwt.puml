@@ -1,0 +1,18 @@
+@startuml
+title Secuencia — login y JWT
+actor Usuario
+participant "React SPA" as FE
+participant "AuthController" as AC
+participant "AuthService" as AS
+database MySQL as DB
+Usuario -> FE : correo + contraseña
+FE -> AC : POST /api/hub/auth/login
+AC -> AS : login(request)
+AS -> DB : buscar usuario
+DB --> AS : usuario + hash
+AS -> AS : BCrypt.matches + estado
+AS -> DB : registrar sesión
+AS --> AC : JWT + usuario + ámbitos
+AC --> FE : 200 AuthResponse
+FE -> FE : guardar sesión y navegar /hub
+@enduml

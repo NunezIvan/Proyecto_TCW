@@ -1,0 +1,18 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — reportes y exportación
+|Supervisor|
+start
+:Abrir bandeja o reporte;
+|Backend|
+:Validar rol y facultad;
+:Filtrar solicitudes por unidad/estado;
+if (¿Formato CSV?) then (sí)
+  :Generar CSV con cabecera;
+else (no)
+  :Mostrar indicadores en pantalla;
+endif
+|Supervisor|
+:Descargar o revisar resultados;
+stop
+@enduml

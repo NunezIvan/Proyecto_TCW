@@ -1,0 +1,21 @@
+@startuml
+skinparam defaultFontSize 14
+title Kancha — bandeja de reservas e incidencias
+|Técnico / Supervisor|
+start
+:Abrir Bandeja Kancha;
+|Backend|
+:Resolver facultad y rol;
+:Listar reservas e incidencias del ámbito;
+|Usuario|
+if (¿Reserva?) then (sí)
+  :Aprobar o rechazar;
+elseif (¿Incidencia?)
+  :Asignar, atender o cerrar;
+else (detalle)
+  :Consultar timeline y foto;
+endif
+|Backend|
+:Validar transición y notificar;
+stop
+@enduml

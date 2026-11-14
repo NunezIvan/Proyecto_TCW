@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: sayana-backend
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 2MB
+  datasource:
+    url: ${SAYANA_DB_URL:jdbc:mysql://127.0.0.1:3306/sayana}
+    username: ${SAYANA_DB_USER:sayana}
+    password: ${SAYANA_DB_PASS:sayana}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+sayana:
+  jwt:
+    secret: ${SAYANA_JWT_SECRET:sayana-dev-secret-cambiar-en-produccion-0123456789}
+    expiracion-minutos: ${SAYANA_JWT_MINUTOS:60}
+  cors:
+    origenes: ${SAYANA_CORS_ORIGENES:http://localhost:5173,http://127.0.0.1:5173}
+  uploads:
+    dir: ${SAYANA_UPLOADS_DIR:uploads}
+  verificacion:
+    url: ${SAYANA_VERIFICACION_URL:http://localhost:5173/kipu/verificar}
+  pago:
+    vigencia-uso-dias: ${SAYANA_PAGO_VIGENCIA_DIAS:30}

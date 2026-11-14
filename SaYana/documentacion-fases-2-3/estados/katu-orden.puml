@@ -1,0 +1,12 @@
+@startuml
+title Estados de la orden Katu
+[*] --> PENDIENTE : ticket generado
+PENDIENTE --> PAGADA : pago simulado aprobado
+PENDIENTE --> VENCIDA : supera vigencia
+PAGADA --> USADA : aplicada a Kipu
+PAGADA --> REEMBOLSO_PENDIENTE : rechazo de trámite
+REEMBOLSO_PENDIENTE --> REEMBOLSADA : reembolso procesado
+VENCIDA --> [*]
+USADA --> [*]
+REEMBOLSADA --> [*]
+@enduml

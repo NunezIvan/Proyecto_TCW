@@ -1,0 +1,30 @@
+@startuml
+skinparam defaultFontSize 14
+title SaYana — flujo general del ecosistema
+|Usuario|
+start
+:Ingresar a SaYana;
+|Frontend|
+:Mostrar landing, acceso o registro;
+|Backend|
+:Autenticar y resolver rol/ámbito;
+|Hub|
+:Mostrar Inicio, aplicaciones y cuenta;
+|Usuario|
+if (¿Qué desea hacer?) then (Katu)
+  |Katu|
+  :Comprar, pagar y obtener comprobante;
+elseif (Kipu)
+  |Kipu|
+  :Solicitar trámite y seguir expediente;
+elseif (Kancha)
+  |Kancha|
+  :Reservar espacio o reportar incidencia;
+else (Administración)
+  |Administrador|
+  :Gestionar usuarios, catálogos, dashboard o mantenimiento;
+endif
+|Hub|
+:Registrar notificación y actualizar wallet;
+stop
+@enduml

@@ -1,0 +1,124 @@
+@startuml
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontSize 10
+title ERD identidad — todas las tablas y columnas
+entity "auditoria" as auditoria {
+  id : bigint <<PK>>
+  usuario_id : bigint <<IDX>>
+  accion : varchar(60)
+  entidad : varchar(60)
+  entidad_id : varchar(60)
+  detalle : varchar(1000)
+  ip : varchar(45)
+  creado_en : datetime(6) <<IDX>>
+}
+entity "facultad" as facultad {
+  id : bigint <<PK>>
+  codigo : varchar(20) <<UQ>>
+  nombre : varchar(160)
+  orden : int
+}
+entity "organizacion" as organizacion {
+  id : bigint <<PK>>
+  persona_juridica_id : bigint <<UQ>> <<FK>>
+  nombre : varchar(200)
+  tipo : varchar(20)
+  activo : tinyint(1)
+  creado_en : datetime(6)
+  actualizado_en : datetime(6)
+}
+entity "persona" as persona {
+  id : bigint <<PK>>
+  tipo : varchar(10)
+  tipo_documento_id : bigint <<IDX>> <<FK>>
+  numero_documento : varchar(150)
+  nombres : varchar(120)
+  apellidos : varchar(120)
+  razon_social : varchar(200)
+  representante_legal : varchar(200)
+  correo : varchar(150)
+  telefono : varchar(20)
+  activo : tinyint(1)
+  creado_en : datetime(6)
+  actualizado_en : datetime(6)
+  apellido_paterno : varchar(120)
+  apellido_materno : varchar(120)
+  correo_personal : varchar(150)
+  celular : varchar(20)
+  telefono_fijo : varchar(20)
+  sexo : varchar(1)
+  estado_civil : varchar(20)
+  fecha_nacimiento : date
+  direccion : varchar(200)
+  distrito : varchar(100)
+  provincia : varchar(100)
+  departamento : varchar(100)
+  referencia : varchar(200)
+}
+entity "rol" as rol {
+  id : bigint <<PK>>
+  codigo : varchar(20) <<UQ>>
+  nombre : varchar(60)
+  descripcion : varchar(200)
+  activo : tinyint(1)
+}
+entity "sesion" as sesion {
+  id : bigint <<PK>>
+  usuario_id : bigint <<IDX>> <<FK>>
+  token_jti : varchar(64) <<UQ>>
+  emitido_en : datetime(6)
+  expira_en : datetime(6)
+  revocado : tinyint(1)
+  user_agent : varchar(300)
+  ip : varchar(45)
+  ultimo_uso : datetime(6)
+}
+entity "tipo documento" as tipo_documento {
+  id : bigint <<PK>>
+  codigo : varchar(10) <<UQ>>
+  nombre : varchar(60)
+  activo : tinyint(1)
+}
+entity "usuario" as usuario {
+  id : bigint <<PK>>
+  persona_id : bigint <<UQ>> <<FK>>
+  correo : varchar(150) <<UQ>>
+  password_hash : varchar(100)
+  perfil_institucional : varchar(30)
+  facultad : varchar(120)
+  unidep_codigo : varchar(20) <<IDX>> <<FK>>
+  organizacion_id : bigint <<IDX>> <<FK>>
+  activo : tinyint(1)
+  ultimo_acceso : datetime(6)
+  creado_en : datetime(6)
+  actualizado_en : datetime(6)
+}
+entity "usuario dependencia" as usuario_dependencia {
+  id : bigint <<PK>>
+  usuario_id : bigint <<IDX>> <<FK>>
+  dependencia_id : bigint <<IDX>> <<FK>>
+}
+entity "usuario facultad rol" as usuario_facultad_rol {
+  id : bigint <<PK>>
+  usuario_id : bigint <<IDX>> <<FK>>
+  facultad_codigo : varchar(20) <<IDX>> <<FK>>
+  rol_id : bigint <<IDX>> <<FK>>
+}
+entity "usuario rol" as usuario_rol {
+  usuario_id : bigint <<PK>> <<FK>>
+  rol_id : bigint <<PK>> <<FK>>
+}
+persona ||--o{ organizacion : persona_juridica_id
+tipo_documento ||--o{ persona : tipo_documento_id
+usuario ||--o{ sesion : usuario_id
+facultad ||--o{ usuario : unidep_codigo
+organizacion ||--o{ usuario : organizacion_id
+persona ||--o{ usuario : persona_id
+usuario ||--o{ usuario_dependencia : usuario_id
+facultad ||--o{ usuario_facultad_rol : facultad_codigo
+rol ||--o{ usuario_facultad_rol : rol_id
+usuario ||--o{ usuario_facultad_rol : usuario_id
+rol ||--o{ usuario_rol : rol_id
+usuario ||--o{ usuario_rol : usuario_id
+@enduml

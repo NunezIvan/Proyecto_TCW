@@ -1,0 +1,23 @@
+@startuml
+skinparam defaultFontSize 14
+title Hub — wallet de comprobantes
+|Usuario|
+start
+:Abrir Mis comprobantes;
+|Backend|
+:Listar comprobantes Katu del usuario;
+if (¿Hay comprobantes?) then (no)
+  |Frontend|
+  :Mostrar wallet vacía;
+  stop
+endif
+|Frontend|
+:Mostrar boletas y facturas;
+|Usuario|
+:Elegir vista previa o descargar;
+|Backend|
+:Verificar propiedad y generar/leer PDF;
+|Usuario|
+:Descargar comprobante;
+stop
+@enduml

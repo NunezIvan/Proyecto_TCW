@@ -1,0 +1,21 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — pago de tasa y bloqueo de bandeja
+|Solicitante|
+start
+:Abrir solicitud con tasa;
+:Pagar en Katu;
+|Katu|
+:Generar ticket y registrar pago simulado;
+|Kipu|
+:Marcar pago PAGADO y vincular comprobante;
+|Backend|
+if (¿Pago confirmado?) then (no)
+  :Mantener fuera de bandeja;
+  :Permitir reintento;
+  stop
+endif
+:Insertar en bandeja de la unidad;
+:Notificar al staff;
+stop
+@enduml

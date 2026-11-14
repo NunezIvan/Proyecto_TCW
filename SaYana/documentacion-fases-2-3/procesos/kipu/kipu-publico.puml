@@ -1,0 +1,18 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — catálogo público TUPA
+|Visitante|
+start
+:Abrir TUPA público;
+|Backend|
+:Listar trámites y categorías sin sesión;
+|Frontend|
+:Mostrar catálogo y búsqueda;
+|Visitante|
+:Abrir detalle;
+|Backend|
+:Entregar requisitos, cronograma y plantillas;
+|Visitante|
+:Descargar plantilla o iniciar sesión para solicitar;
+stop
+@enduml

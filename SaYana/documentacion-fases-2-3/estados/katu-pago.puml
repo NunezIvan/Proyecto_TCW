@@ -1,0 +1,9 @@
+@startuml
+title Estados del pago Katu
+[*] --> APROBADO : pago interno simulado
+APROBADO --> USADO : aplicado a trámite Kipu
+APROBADO --> REEMBOLSO_PENDIENTE : solicitud rechazada
+REEMBOLSO_PENDIENTE --> REEMBOLSADO : administrador procesa
+USADO --> [*]
+REEMBOLSADO --> [*]
+@enduml

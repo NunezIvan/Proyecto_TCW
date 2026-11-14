@@ -1,0 +1,18 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — SLA, días hábiles y alertas
+|Sistema|
+start
+:Tomar fecha de ingreso y ruta;
+:Calcular plazo por paso y feriados;
+:Guardar fecha límite;
+if (¿Fecha límite vencida?) then (sí)
+  :Marcar vencida;
+  :Notificar al responsable y supervisor;
+else (no)
+  :Mantener semáforo normal;
+endif
+|Supervisor|
+:Consultar semáforo y reporte;
+stop
+@enduml

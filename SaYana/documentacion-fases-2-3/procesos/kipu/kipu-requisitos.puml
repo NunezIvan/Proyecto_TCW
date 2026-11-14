@@ -1,0 +1,21 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — requisitos, archivos y versiones
+|Solicitante|
+start
+:Seleccionar requisito;
+if (¿Formato y tamaño válidos?) then (no)
+  :Mostrar error PDF/JPG/PNG ≤2 MB;
+  stop
+endif
+:Subir archivo;
+|Backend|
+:Guardar archivo y registrar versión;
+if (¿Solicitud observada?) then (sí)
+  :Permitir reemplazo del requisito observado;
+  :Registrar nueva versión;
+endif
+|Técnico|
+:Descargar y revisar versión vigente;
+stop
+@enduml

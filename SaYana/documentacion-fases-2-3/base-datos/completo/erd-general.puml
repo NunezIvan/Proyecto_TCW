@@ -1,0 +1,216 @@
+@startuml
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontSize 10
+title ERD general — 47 tablas del ecosistema SaYana
+entity "auditoria" as auditoria {
+  id : bigint <<PK>>
+}
+entity "comprobante" as comprobante {
+  id : bigint <<PK>>
+}
+entity "comprobante item" as comprobante_item {
+  id : bigint <<PK>>
+}
+entity "correo outbox" as correo_outbox {
+  id : bigint <<PK>>
+}
+entity "facultad" as facultad {
+  id : bigint <<PK>>
+}
+entity "flyway schema history" as flyway_schema_history {
+  id : bigint <<PK>>
+}
+entity "kancha categoria incidencia" as kancha_categoria_incidencia {
+  id : bigint <<PK>>
+}
+entity "kancha espacio" as kancha_espacio {
+  id : bigint <<PK>>
+}
+entity "kancha espacio bloqueo" as kancha_espacio_bloqueo {
+  id : bigint <<PK>>
+}
+entity "kancha incidencia" as kancha_incidencia {
+  id : bigint <<PK>>
+}
+entity "kancha incidencia evento" as kancha_incidencia_evento {
+  id : bigint <<PK>>
+}
+entity "kancha reserva" as kancha_reserva {
+  id : bigint <<PK>>
+}
+entity "kancha reserva evento" as kancha_reserva_evento {
+  id : bigint <<PK>>
+}
+entity "katu carrito" as katu_carrito {
+  id : bigint <<PK>>
+}
+entity "katu carrito item" as katu_carrito_item {
+  id : bigint <<PK>>
+}
+entity "katu categoria" as katu_categoria {
+  id : bigint <<PK>>
+}
+entity "katu orden" as katu_orden {
+  id : bigint <<PK>>
+}
+entity "katu orden item" as katu_orden_item {
+  id : bigint <<PK>>
+}
+entity "katu pack" as katu_pack {
+  id : bigint <<PK>>
+}
+entity "katu pack item" as katu_pack_item {
+  id : bigint <<PK>>
+}
+entity "katu pago" as katu_pago {
+  id : bigint <<PK>>
+}
+entity "katu precio" as katu_precio {
+  id : bigint <<PK>>
+}
+entity "katu serie" as katu_serie {
+  id : bigint <<PK>>
+}
+entity "katu servicio" as katu_servicio {
+  id : bigint <<PK>>
+}
+entity "kipu dependencia" as kipu_dependencia {
+  id : bigint <<PK>>
+}
+entity "kipu documento emitido" as kipu_documento_emitido {
+  id : bigint <<PK>>
+}
+entity "kipu expediente movimiento" as kipu_expediente_movimiento {
+  id : bigint <<PK>>
+}
+entity "kipu feriado" as kipu_feriado {
+  id : bigint <<PK>>
+}
+entity "kipu solicitud" as kipu_solicitud {
+  id : bigint <<PK>>
+}
+entity "kipu solicitud evento" as kipu_solicitud_evento {
+  id : bigint <<PK>>
+}
+entity "kipu solicitud nota" as kipu_solicitud_nota {
+  id : bigint <<PK>>
+}
+entity "kipu solicitud requisito" as kipu_solicitud_requisito {
+  id : bigint <<PK>>
+}
+entity "kipu solicitud requisito version" as kipu_solicitud_requisito_version {
+  id : bigint <<PK>>
+}
+entity "kipu tramite" as kipu_tramite {
+  id : bigint <<PK>>
+}
+entity "kipu tramite plantilla" as kipu_tramite_plantilla {
+  id : bigint <<PK>>
+}
+entity "kipu tramite requisito" as kipu_tramite_requisito {
+  id : bigint <<PK>>
+}
+entity "kipu tramite ruta" as kipu_tramite_ruta {
+  id : bigint <<PK>>
+}
+entity "notificacion" as notificacion {
+  id : bigint <<PK>>
+}
+entity "organizacion" as organizacion {
+  id : bigint <<PK>>
+}
+entity "persona" as persona {
+  id : bigint <<PK>>
+}
+entity "rol" as rol {
+  id : bigint <<PK>>
+}
+entity "sesion" as sesion {
+  id : bigint <<PK>>
+}
+entity "tipo documento" as tipo_documento {
+  id : bigint <<PK>>
+}
+entity "usuario" as usuario {
+  id : bigint <<PK>>
+}
+entity "usuario dependencia" as usuario_dependencia {
+  id : bigint <<PK>>
+}
+entity "usuario facultad rol" as usuario_facultad_rol {
+  id : bigint <<PK>>
+}
+entity "usuario rol" as usuario_rol {
+  id : bigint <<PK>>
+}
+usuario ||--o{ comprobante : usuario_id
+comprobante ||--o{ comprobante_item : comprobante_id
+facultad ||--o{ kancha_espacio : facultad_codigo
+kancha_espacio ||--o{ kancha_espacio_bloqueo : espacio_id
+usuario ||--o{ kancha_incidencia : asignado_a
+kancha_categoria_incidencia ||--o{ kancha_incidencia : categoria_id
+kancha_espacio ||--o{ kancha_incidencia : espacio_id
+facultad ||--o{ kancha_incidencia : facultad_codigo
+usuario ||--o{ kancha_incidencia : usuario_id
+kancha_incidencia ||--o{ kancha_incidencia_evento : incidencia_id
+kancha_espacio ||--o{ kancha_reserva : espacio_id
+facultad ||--o{ kancha_reserva : facultad_codigo
+usuario ||--o{ kancha_reserva : usuario_id
+kancha_reserva ||--o{ kancha_reserva_evento : reserva_id
+usuario ||--o{ katu_carrito : usuario_id
+katu_carrito ||--o{ katu_carrito_item : carrito_id
+katu_pack ||--o{ katu_carrito_item : pack_id
+katu_servicio ||--o{ katu_carrito_item : servicio_id
+usuario ||--o{ katu_orden : reembolsado_por
+usuario ||--o{ katu_orden : usuario_id
+katu_orden ||--o{ katu_orden_item : orden_id
+katu_servicio ||--o{ katu_orden_item : servicio_id
+katu_pack ||--o{ katu_pack_item : pack_id
+katu_servicio ||--o{ katu_pack_item : servicio_id
+katu_orden ||--o{ katu_pago : orden_id
+facultad ||--o{ katu_precio : facultad_codigo
+katu_servicio ||--o{ katu_precio : servicio_id
+katu_categoria ||--o{ katu_servicio : categoria_id
+facultad ||--o{ kipu_dependencia : facultad_codigo
+kipu_solicitud ||--o{ kipu_documento_emitido : solicitud_id
+kipu_dependencia ||--o{ kipu_expediente_movimiento : destino_dependencia_id
+kipu_dependencia ||--o{ kipu_expediente_movimiento : origen_dependencia_id
+kipu_solicitud ||--o{ kipu_expediente_movimiento : solicitud_id
+usuario ||--o{ kipu_solicitud : asignado_a
+kipu_dependencia ||--o{ kipu_solicitud : dependencia_actual_id
+facultad ||--o{ kipu_solicitud : facultad_codigo
+katu_orden ||--o{ kipu_solicitud : orden_id
+kipu_tramite ||--o{ kipu_solicitud : tramite_id
+usuario ||--o{ kipu_solicitud : usuario_id
+kipu_solicitud ||--o{ kipu_solicitud_evento : solicitud_id
+usuario ||--o{ kipu_solicitud_nota : actor_id
+kipu_solicitud ||--o{ kipu_solicitud_nota : solicitud_id
+kipu_dependencia ||--o{ kipu_solicitud_requisito : dependencia_id
+usuario ||--o{ kipu_solicitud_requisito : revisado_por
+kipu_solicitud ||--o{ kipu_solicitud_requisito : solicitud_id
+kipu_solicitud_requisito ||--o{ kipu_solicitud_requisito_version : requisito_solicitud_id
+usuario ||--o{ kipu_solicitud_requisito_version : subido_por
+katu_categoria ||--o{ kipu_tramite : categoria_id
+facultad ||--o{ kipu_tramite : facultad_codigo
+katu_servicio ||--o{ kipu_tramite : katu_servicio_id
+kipu_tramite ||--o{ kipu_tramite_plantilla : tramite_id
+kipu_dependencia ||--o{ kipu_tramite_requisito : dependencia_id
+kipu_tramite ||--o{ kipu_tramite_requisito : tramite_id
+kipu_dependencia ||--o{ kipu_tramite_ruta : dependencia_id
+kipu_tramite ||--o{ kipu_tramite_ruta : tramite_id
+usuario ||--o{ notificacion : usuario_id
+persona ||--o{ organizacion : persona_juridica_id
+tipo_documento ||--o{ persona : tipo_documento_id
+usuario ||--o{ sesion : usuario_id
+facultad ||--o{ usuario : unidep_codigo
+organizacion ||--o{ usuario : organizacion_id
+persona ||--o{ usuario : persona_id
+kipu_dependencia ||--o{ usuario_dependencia : dependencia_id
+usuario ||--o{ usuario_dependencia : usuario_id
+facultad ||--o{ usuario_facultad_rol : facultad_codigo
+rol ||--o{ usuario_facultad_rol : rol_id
+usuario ||--o{ usuario_facultad_rol : usuario_id
+rol ||--o{ usuario_rol : rol_id
+usuario ||--o{ usuario_rol : usuario_id
+@enduml

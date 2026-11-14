@@ -1,0 +1,19 @@
+@startuml
+skinparam defaultFontSize 14
+title Administración — facultades y catálogos
+|Administrador global|
+start
+:Abrir Facultades o Catálogos;
+if (¿Facultad?) then (sí)
+  :Crear, editar o desactivar facultad;
+else (catálogo)
+  :Gestionar tipos de documento, roles o parámetros;
+endif
+|Backend|
+if (¿Ítem en uso?) then (sí)
+  :Rechazar eliminación y ofrecer desactivar;
+else (no)
+  :Guardar cambio;
+endif
+stop
+@enduml

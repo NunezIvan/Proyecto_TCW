@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontSize 15
+title Proceso de Kancha — reservas e incidencias
+
+|Solicitante|
+start
+if (¿Reserva o incidencia?) then (reserva)
+  :Buscar espacio y disponibilidad;
+  :Elegir fecha, horario y motivo;
+  :Enviar reserva;
+  |Staff Kancha|
+  :Revisar reserva;
+  if (¿Válida?) then (sí)
+    :Aprobar y notificar;
+  else (no)
+    :Rechazar con motivo;
+  endif
+else (incidencia)
+  :Elegir espacio y categoría;
+  :Describir y adjuntar foto;
+  :Registrar incidencia;
+  |Staff Kancha|
+  :Asignar responsable;
+  :Atender y resolver;
+endif
+|Solicitante|
+:Consultar seguimiento;
+stop
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+title Secuencia — administración de usuarios
+actor Administrador
+participant "Admin SPA" as FE
+participant "AdminUserController" as AC
+participant "AdminUserService" as AS
+database MySQL as DB
+Administrador -> FE : crear/editar usuario
+FE -> AC : POST/PUT /api/hub/admin/users
+AC -> AS : validar capacidad y ámbito
+AS -> DB : verificar duplicados y roles
+alt duplicado
+ AS --> FE : 409
+else válido
+ AS -> DB : guardar usuario y ámbitos
+ AS --> FE : usuario actualizado
+end
+@enduml

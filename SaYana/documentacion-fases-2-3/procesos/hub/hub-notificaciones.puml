@@ -1,0 +1,28 @@
+@startuml
+skinparam defaultFontSize 14
+title Hub — notificaciones internas
+|Usuario|
+start
+:Abrir campana o historial;
+|Backend|
+:Listar notificaciones y contador;
+|Frontend|
+:Mostrar popup o página;
+|Usuario|
+if (¿Acción?) then (marcar leída)
+  |Backend|
+  :Actualizar leida=true;
+elseif (borrar una)
+  |Backend|
+  :Eliminar notificación propia;
+elseif (limpiar todas)
+  |Backend|
+  :Eliminar todas las del usuario;
+else (abrir detalle)
+  |Backend|
+  :Resolver referencia y detalle del módulo;
+endif
+|Frontend|
+:Actualizar contador;
+stop
+@enduml

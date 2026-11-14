@@ -1,0 +1,8 @@
+@startuml
+title Estados de un requisito Kipu
+[*] --> PENDIENTE : requisito creado
+PENDIENTE --> VISTO : revisor conforme
+PENDIENTE --> OBSERVADO : revisor observa
+OBSERVADO --> PENDIENTE : solicitante reemplaza archivo
+VISTO --> [*]
+@enduml

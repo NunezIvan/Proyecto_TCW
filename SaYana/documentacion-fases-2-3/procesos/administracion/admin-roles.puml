@@ -1,0 +1,16 @@
+@startuml
+skinparam defaultFontSize 14
+title Administración — roles y capacidades
+|Administrador global|
+start
+:Abrir Roles y capacidades;
+|Backend|
+:Listar roles y matriz;
+|Administrador global|
+:Consultar capacidades por rol;
+:Asignar roles desde Usuarios;
+|Backend|
+:Validar ámbito y rol;
+:Resolver permisos en cada petición;
+stop
+@enduml

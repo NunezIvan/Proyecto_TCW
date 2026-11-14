@@ -1,0 +1,22 @@
+@startuml
+skinparam defaultFontSize 14
+title Katu — catálogo, búsqueda y precios
+|Usuario|
+start
+:Abrir Katu;
+|Backend|
+:Resolver facultad y perfil;
+:Listar categorías y servicios activos;
+|Frontend|
+:Mostrar Para ti, Trámites o Packs;
+|Usuario|
+:Buscar, filtrar, ordenar o paginar;
+|Backend|
+:Calcular precio por facultad/perfil;
+|Frontend|
+:Mostrar tarjetas y precio;
+if (¿Abre detalle?) then (sí)
+  :Mostrar imagen, descripción, cantidad y acciones;
+endif
+stop
+@enduml

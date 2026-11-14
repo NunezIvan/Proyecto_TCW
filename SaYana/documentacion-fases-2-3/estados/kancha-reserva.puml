@@ -1,0 +1,12 @@
+@startuml
+title Estados de reserva Kancha
+[*] --> PENDIENTE : reserva registrada
+PENDIENTE --> APROBADA : supervisor aprueba
+PENDIENTE --> RECHAZADA : supervisor rechaza
+APROBADA --> CANCELADA : solicitante cancela
+APROBADA --> ATENDIDA : uso del espacio
+APROBADA --> [*]
+RECHAZADA --> [*]
+CANCELADA --> [*]
+ATENDIDA --> [*]
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — mantenimiento de trámites y rutas
+|Administrador|
+start
+:Abrir Mantenimiento > Kipu;
+if (¿Rol?) then (global)
+  :Editar trámites, requisitos, plantillas, rutas, dependencias y personal;
+elseif (acotado)
+  :Editar trámites de su facultad;
+else (supervisor)
+  :Consultar en solo lectura;
+endif
+|Backend|
+if (¿Capacidad válida?) then (no)
+  :Responder 403;
+  stop
+endif
+:Validar catálogo y relaciones;
+:Guardar, activar/desactivar y auditar;
+stop
+@enduml

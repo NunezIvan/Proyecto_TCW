@@ -1,0 +1,29 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — revisión por requisito
+|Técnico / Supervisor|
+start
+:Abrir bandeja de su facultad;
+:Tomar o abrir solicitud;
+:Revisar cada requisito;
+if (¿Todos vistos?) then (no)
+  if (¿Documento observado?) then (sí)
+    :Registrar observación con detalle;
+    :Cambiar requisito a OBSERVADO;
+    |Solicitante|
+    :Recibir notificación y corregir;
+  else (no)
+    :Mantener PENDIENTE;
+  endif
+else (sí)
+  :Cambiar requisitos a VISTO;
+  :Habilitar aprobación;
+endif
+if (¿Aprobar solicitud?) then (sí)
+  :Cambiar a APROBADO;
+  :Emitir constancia;
+else (no)
+  :Rechazar con motivo;
+endif
+stop
+@enduml

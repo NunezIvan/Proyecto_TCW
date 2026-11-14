@@ -1,0 +1,17 @@
+@startuml
+skinparam defaultFontSize 14
+title SaYana — despliegue y operación
+|Desarrollador|
+start
+:Build backend/frontend;
+|Railway|
+:Desplegar backend y MySQL;
+:Montar volumen /data/uploads;
+|Vercel|
+:Desplegar SPA con VITE_API_URL;
+|Operación|
+:Configurar CORS y variables;
+:Verificar /actuator/health;
+:Probar login y lectura de datos;
+stop
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+skinparam defaultFontSize 14
+title Katu — mantenimiento del catálogo
+|Administrador|
+start
+:Abrir Mantenimiento > Katu;
+if (¿Rol?) then (global)
+  :Editar servicios, packs, categorías, precios e imágenes;
+elseif (acotado)
+  :Editar precios de su facultad;
+else (supervisor)
+  :Consultar en solo lectura;
+endif
+|Backend|
+if (¿Capacidad válida?) then (no)
+  :Responder 403;
+  stop
+endif
+:Validar datos e imagen;
+if (¿Datos válidos?) then (no)
+  :Responder 400;
+  stop
+endif
+:Guardar y auditar;
+|Frontend|
+:Actualizar catálogo;
+stop
+@enduml

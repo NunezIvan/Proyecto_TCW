@@ -1,0 +1,23 @@
+@startuml
+title Flujo de seguridad
+actor Usuario
+participant "Frontend" as FE
+participant "JwtAuthFilter" as J
+participant "PermisoService" as P
+participant "Controller" as C
+database MySQL as DB
+Usuario -> FE : credenciales
+FE -> C : POST /login
+C -> DB : validar BCrypt
+C --> FE : JWT
+FE -> J : petición autenticada
+J -> P : validar token
+P -> DB : roles/ámbitos
+alt sin permiso
+ P --> FE : 401/403
+else autorizado
+ P -> C : continuar
+ C -> DB : operación
+ C --> FE : respuesta
+end
+@enduml

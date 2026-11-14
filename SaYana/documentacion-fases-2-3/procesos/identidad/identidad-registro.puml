@@ -1,0 +1,40 @@
+@startuml
+skinparam defaultFontSize 14
+title Identidad — registro natural y jurídico
+|Visitante|
+start
+if (¿Tipo de persona?) then (natural)
+  :Completar DNI, nombres, correo y contraseña;
+  |Backend|
+  :Validar DNI localmente;
+  if (¿DNI válido?) then (no)
+    :Responder 400;
+    |Visitante|
+    :Mostrar error;
+    stop
+  endif
+  if (¿Correo o DNI duplicado?) then (sí)
+    :Responder 409;
+    stop
+  endif
+  :Crear persona y usuario SOLICITANTE;
+else (jurídica)
+  :Completar RUC, razón social, representante, correo y contraseña;
+  |Backend|
+  :Validar RUC y dígito verificador localmente;
+  if (¿RUC válido e inicia con 20?) then (no)
+    :Responder 400;
+    stop
+  endif
+  if (¿Correo o RUC duplicado?) then (sí)
+    :Responder 409;
+    stop
+  endif
+  :Crear persona jurídica, organización y usuario;
+endif
+|Backend|
+:Emitir JWT y registrar sesión;
+|Visitante|
+:Ingresar al Hub;
+stop
+@enduml

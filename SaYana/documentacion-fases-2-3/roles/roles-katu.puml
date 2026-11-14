@@ -1,0 +1,14 @@
+@startsalt
+{
+{T
++ Acción | Solicitante | Técnico | Supervisor | Admin acotado | Admin global
+Ver catálogo | Sí | Sí | Sí | Sí | Sí
+Comprar | Sí | Sí | Sí | Sí | Sí
+Usar carrito | Sí | Sí | Sí | Sí | Sí
+Ver comprobante | Propio | Propio | Propio | Propio | Propio
+Ver mantenimiento | No | No | Lectura | Sí | Sí
+Editar precios | No | No | No | Su facultad | Global
+Editar catálogo | No | No | No | Sí | Sí
+}
+}
+@enduml

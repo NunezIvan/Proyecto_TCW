@@ -1,0 +1,23 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — aprobación, documento y verificación
+|Supervisor / Técnico|
+start
+:Aprobar solicitud con requisitos vistos;
+|Backend|
+:Generar documento final;
+:Asignar código de verificación y QR;
+:Guardar PDF;
+:Notificar al solicitante;
+|Solicitante|
+:Descargar documento;
+|Público|
+:Ingresar código o escanear QR;
+|Backend|
+if (¿Código válido?) then (sí)
+  :Mostrar datos de verificación;
+else (no)
+  :Responder no encontrado;
+endif
+stop
+@enduml

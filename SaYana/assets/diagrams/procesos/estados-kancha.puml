@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+title Estados de reservas e incidencias en Kancha
+
+state "Reserva" as R {
+  [*] --> PENDIENTE
+  PENDIENTE --> APROBADA : supervisor aprueba
+  PENDIENTE --> RECHAZADA : supervisor rechaza
+  APROBADA --> CANCELADA : solicitante cancela
+  APROBADA --> ATENDIDA : se usa el espacio
+  APROBADA --> [*]
+  RECHAZADA --> [*]
+  CANCELADA --> [*]
+}
+
+state "Incidencia" as I {
+  [*] --> REGISTRADA
+  REGISTRADA --> ASIGNADA : técnico asignado
+  ASIGNADA --> EN_PROCESO : inicia atención
+  EN_PROCESO --> RESUELTA : solución registrada
+  RESUELTA --> CERRADA : supervisor valida
+  RESUELTA --> EN_PROCESO : reabrir
+  CERRADA --> [*]
+}
+
+@enduml

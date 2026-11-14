@@ -1,0 +1,19 @@
+@startuml
+title Secuencia — resolución de rol y ámbito
+actor Usuario
+participant Frontend
+participant JwtAuthFilter
+participant PermisoService
+database MySQL as DB
+Usuario -> Frontend : abre módulo
+Frontend -> JwtAuthFilter : petición + Bearer
+JwtAuthFilter -> PermisoService : validar token y usuario
+PermisoService -> DB : roles globales + usuario_facultad_rol
+DB --> PermisoService : roles y ámbitos
+PermisoService -> PermisoService : facultad efectiva
+alt sin permiso
+ PermisoService --> Frontend : 403
+else autorizado
+ PermisoService --> Frontend : recurso filtrado
+end
+@enduml

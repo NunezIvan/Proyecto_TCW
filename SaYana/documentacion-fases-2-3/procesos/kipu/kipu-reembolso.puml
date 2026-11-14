@@ -1,0 +1,22 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — rechazo y reembolso
+|Técnico / Supervisor|
+start
+:Rechazar solicitud pagada;
+|Backend|
+:Marcar RECHAZADO;
+:Marcar pago REEMBOLSO_PENDIENTE;
+:Notificar al solicitante;
+|Administrador|
+:Abrir Pagos en mantenimiento Kipu;
+if (¿Procesar reembolso?) then (sí)
+  :Marcar REEMBOLSADO;
+  :Registrar evento;
+else (no)
+  :Mantener pendiente;
+endif
+|Solicitante|
+:Consultar estado en el ticket;
+stop
+@enduml

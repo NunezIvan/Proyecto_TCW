@@ -1,0 +1,24 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — observación, corrección y reingreso
+|Técnico|
+start
+:Observar requisito;
+:Consolidar resumen de observaciones;
+|Backend|
+:Cambiar solicitud a OBSERVADO;
+:Notificar al solicitante;
+|Solicitante|
+:Ver observación;
+:Reemplazar requisito;
+|Backend|
+if (¿Todos los observados reemplazados?) then (sí)
+  :Cambiar solicitud a CORREGIDO;
+  :Reingresar a revisión;
+else (no)
+  :Bloquear corrección incompleta;
+endif
+|Técnico|
+:Revisar nueva versión;
+stop
+@enduml

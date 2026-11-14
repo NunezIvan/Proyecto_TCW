@@ -29,5 +29,8 @@ Thumbs.db
 
 # Local (no versionado)
 .opencode/
-informes/*
-!informes/ENTREGABLE_FASE1_GRUPO4.pdf
+SaYana/backend/uploads/
+SaYana/informes/*
+!SaYana/informes/ENTREGABLE_FASE1_GRUPO4.pdf
+!SaYana/informes/ENTREGABLE_FASES_2_3_GRUPO4_FINAL.pdf
+!SaYana/informes/ENTREGABLE_FASES_2_3_GRUPO4_FINAL.docx

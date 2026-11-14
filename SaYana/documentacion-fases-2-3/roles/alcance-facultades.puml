@@ -1,0 +1,15 @@
+@startuml
+title Alcance de la vista por facultad
+actor Usuario
+rectangle "Adscripción (unidep_codigo)" as AD
+rectangle "Ámbitos (usuario_facultad_rol)" as AM
+rectangle "Roles globales (usuario_rol)" as RG
+rectangle "Rol efectivo en facultad activa" as RE
+Usuario --> AD : dato personal
+Usuario --> AM : roles por facultad
+Usuario --> RG : roles globales
+AM --> RE
+RG --> RE
+note bottom of AD : No otorga permisos
+note bottom of RE : El backend valida siempre
+@enduml

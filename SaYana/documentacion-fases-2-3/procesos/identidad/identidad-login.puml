@@ -1,0 +1,32 @@
+@startuml
+skinparam defaultFontSize 14
+title Identidad — login interno y externo
+|Usuario|
+start
+:Elegir Comunidad UNMSM o Público externo;
+:Ingresar correo y contraseña;
+|Frontend|
+if (¿Tab interno?) then (sí)
+  if (¿Correo @unmsm.edu.pe?) then (no)
+    :Mostrar validación local;
+    stop
+  endif
+endif
+|Backend|
+:Buscar usuario y comparar BCrypt;
+if (¿Credenciales válidas?) then (no)
+  :Responder 401;
+  |Usuario|
+  :Mostrar credenciales inválidas;
+  stop
+endif
+if (¿Usuario activo?) then (no)
+  :Responder 401;
+  stop
+endif
+:Resolver roles globales y ámbitos;
+:Emitir JWT y guardar sesión;
+|Usuario|
+:Entrar al Hub;
+stop
+@enduml

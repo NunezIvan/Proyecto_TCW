@@ -1,0 +1,28 @@
+@startuml
+skinparam defaultFontSize 14
+title Katu — carrito y cantidades
+|Usuario|
+start
+:Abrir catálogo o detalle;
+if (¿Agregar?) then (sí)
+  :Elegir cantidad y agregar;
+  |Backend|
+  :Validar ítem, cantidad y precio;
+  :Guardar carrito;
+elseif (¿Editar?)
+  :Cambiar cantidad;
+  |Backend|
+  if (¿Cantidad válida?) then (sí)
+    :Actualizar ítem;
+  else (no)
+    :Responder 400;
+  endif
+elseif (¿Quitar?)
+  :Eliminar ítem;
+else (vaciar)
+  :Vaciar carrito;
+endif
+|Frontend|
+:Actualizar badge y mini-carrito;
+stop
+@enduml

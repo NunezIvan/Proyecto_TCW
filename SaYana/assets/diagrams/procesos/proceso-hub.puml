@@ -1,0 +1,31 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontSize 15
+title Proceso del Hub SaYana — identidad y servicios
+
+|Usuario|
+start
+:Ingresar correo y contraseña;
+:Ver tabs Comunidad UNMSM / Público externo;
+|Backend|
+:Validar credenciales y estado;
+if (¿Credenciales válidas?) then (no)
+  :Responder 401;
+  |Usuario|
+  :Ver error y reintentar;
+  stop
+endif
+:Resolver roles y ámbitos por facultad;
+:Emitir JWT y registrar sesión;
+|Usuario|
+:Ver Hub, notificaciones, wallet y perfil;
+
+|Administrador|
+if (¿Tiene capacidad de gestión?) then (sí)
+  :Gestionar usuarios, catálogos o facultades;
+  :Consultar dashboard y mantenimiento;
+else (no)
+  :Usar solo funciones de su rol;
+endif
+stop
+@enduml

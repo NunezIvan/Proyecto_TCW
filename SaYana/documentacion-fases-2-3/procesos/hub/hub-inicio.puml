@@ -1,0 +1,23 @@
+@startuml
+skinparam defaultFontSize 14
+title Hub — inicio y navegación
+|Usuario|
+start
+:Ingresar al Hub;
+|Frontend|
+:Cargar banner, anuncios y acciones rápidas;
+:Mostrar panel y breadcrumb;
+if (¿Cambia de subsistema?) then (sí)
+  :Reproducir transición y cargar módulo;
+else (no)
+  :Permanecer en Inicio;
+endif
+if (¿Abre cuenta?) then (sí)
+  :Mostrar Mi cuenta, comprobantes o notificaciones;
+endif
+|Backend|
+:Resolver sesión y permisos en cada petición;
+|Usuario|
+:Continuar según su rol y ámbito;
+stop
+@enduml

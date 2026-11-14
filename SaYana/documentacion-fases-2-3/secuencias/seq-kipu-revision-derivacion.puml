@@ -1,0 +1,22 @@
+@startuml
+title Secuencia — revisión, observación y derivación Kipu
+actor "Técnico/Supervisor" as Staff
+participant "Kipu SPA" as FE
+participant "SolicitudKipuService" as KS
+database MySQL as DB
+Staff -> FE : abrir bandeja
+FE -> KS : GET /api/kipu/bandeja
+KS -> DB : solicitudes pagadas de la unidad
+Staff -> FE : revisar requisito
+alt observación
+ FE -> KS : PATCH requisito/revision
+ KS -> DB : requisito OBSERVADO + evento
+else aprobación
+ FE -> KS : PATCH requisito/revision
+ KS -> DB : requisito VISTO
+end
+Staff -> FE : derivar
+FE -> KS : POST /solicitudes/{id}/derivar
+KS -> DB : movimiento FUT + nueva unidad
+KS --> FE : timeline actualizado
+@enduml

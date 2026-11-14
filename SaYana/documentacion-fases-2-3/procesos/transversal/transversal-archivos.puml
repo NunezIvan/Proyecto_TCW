@@ -1,0 +1,20 @@
+@startuml
+skinparam defaultFontSize 14
+title Transversal — archivos, PDF y QR
+|Usuario|
+start
+:Subir archivo o solicitar PDF;
+|Backend|
+if (¿Tipo y tamaño válidos?) then (no)
+  :Responder 400;
+  stop
+endif
+:Guardar en volumen;
+:Registrar metadatos;
+if (¿PDF/QR?) then (sí)
+  :Generar documento y código de verificación;
+endif
+|Usuario|
+:Descargar archivo autorizado;
+stop
+@enduml

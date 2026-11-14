@@ -1,0 +1,13 @@
+@startuml
+title Estados de la solicitud Kipu
+[*] --> REGISTRADO : solicitud creada
+REGISTRADO --> EN_REVISION : staff toma/revisa
+EN_REVISION --> OBSERVADO : requisito observado
+OBSERVADO --> CORREGIDO : solicitante reemplaza requisito
+CORREGIDO --> EN_REVISION : reingresa a revisión
+EN_REVISION --> APROBADO : requisitos conformes
+EN_REVISION --> RECHAZADO : rechazo motivado
+APROBADO --> ATENDIDO : documento emitido
+RECHAZADO --> [*]
+ATENDIDO --> [*]
+@enduml

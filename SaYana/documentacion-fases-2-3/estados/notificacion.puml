@@ -1,0 +1,7 @@
+@startuml
+title Estados de una notificación
+[*] --> NO_LEIDA : evento del módulo
+NO_LEIDA --> LEIDA : usuario marca leída
+LEIDA --> [*] : usuario elimina
+NO_LEIDA --> [*] : usuario elimina
+@enduml

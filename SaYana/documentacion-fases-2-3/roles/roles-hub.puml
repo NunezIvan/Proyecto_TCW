@@ -1,0 +1,15 @@
+@startsalt
+{
+{T
++ Acción | Solicitante | Técnico | Supervisor | Admin acotado | Admin global
+Ver Hub | Sí | Sí | Sí | Sí | Sí
+Notificaciones propias | Sí | Sí | Sí | Sí | Sí
+Wallet propio | Sí | Sí | Sí | Sí | Sí
+Perfil y sesiones | Sí | Sí | Sí | Sí | Sí
+Dashboard | No | No | Facultad | Facultad | Global
+Usuarios | No | No | No | Facultad | Global
+Catálogos/facultades | No | No | No | No | Sí
+Mantenimiento | No | No | Lectura | Según módulo | Total
+}
+}
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+skinparam defaultFontSize 14
+title Kipu — expediente, FUT, asignación y derivación
+|Staff|
+start
+:Consultar unidades y ruta del trámite;
+if (¿Asignar?) then (sí)
+  :Asignar responsable de la unidad;
+endif
+if (¿Derivar?) then (sí)
+  :Elegir siguiente unidad de la ruta;
+  |Backend|
+  :Validar ruta, facultad y permisos;
+  :Registrar movimiento en FUT;
+  :Actualizar unidad actual;
+elseif (¿Devolver?)
+  :Devolver al paso anterior;
+  |Backend|
+  :Registrar devolución y nota;
+else (nota)
+  :Agregar nota interna;
+endif
+|Solicitante|
+:Ver traza pública y unidad actual;
+stop
+@enduml

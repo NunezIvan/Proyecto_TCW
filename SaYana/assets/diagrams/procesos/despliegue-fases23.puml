@@ -1,0 +1,33 @@
+@startuml
+skinparam shadowing false
+title Despliegue Fases II–III — Vercel, Railway y MySQL
+
+node "Vercel" {
+  component "Frontend React + Vite\nSPA estática" as FE
+}
+
+node "Railway" {
+  component "Backend Spring Boot\nJWT + API REST" as BE
+  database "MySQL 8\nFlyway V1–V31" as DB
+  storage "Volumen persistente\n/data/uploads" as VOL
+}
+
+actor "Usuario" as U
+
+U --> FE : HTTPS
+FE --> BE : HTTPS / JSON
+BE --> DB : JDBC / red privada
+BE --> VOL : lectura y escritura
+BE --> FE : CORS permitido
+
+note right of FE
+  Dominio gratuito *.vercel.app
+  Rewrite SPA para rutas profundas
+end note
+
+note right of BE
+  Dominio gratuito *.up.railway.app
+  Variables y secretos en Railway
+end note
+
+@enduml

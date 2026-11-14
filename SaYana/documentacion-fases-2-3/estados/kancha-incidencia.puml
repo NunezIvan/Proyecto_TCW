@@ -1,0 +1,10 @@
+@startuml
+title Estados de incidencia Kancha
+[*] --> REPORTADO : incidencia registrada
+REPORTADO --> ASIGNADO : responsable asignado
+ASIGNADO --> EN_ATENCION : inicia atención
+EN_ATENCION --> RESUELTO : solución registrada
+RESUELTO --> CERRADO : supervisor valida
+RESUELTO --> EN_ATENCION : reabrir
+CERRADO --> [*]
+@enduml

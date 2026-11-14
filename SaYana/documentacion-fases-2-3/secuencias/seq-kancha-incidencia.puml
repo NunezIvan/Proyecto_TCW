@@ -1,0 +1,16 @@
+@startuml
+title Secuencia — incidencia Kancha
+actor Solicitante
+actor "Técnico/Supervisor" as Staff
+participant "Kancha SPA" as FE
+participant "KanchaService" as KS
+database MySQL as DB
+Solicitante -> FE : describir incidencia + foto
+FE -> KS : POST /api/kancha/incidencias
+KS -> KS : validar archivo y datos
+KS -> DB : crear REPORTADO
+Staff -> FE : asignar/atender
+FE -> KS : PATCH /incidencias/{id}/asignar y /estado
+KS -> DB : ASIGNADO/EN_ATENCION/RESUELTO/CERRADO
+KS --> FE : detalle y timeline
+@enduml

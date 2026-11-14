@@ -1,0 +1,13 @@
+@startuml
+title Secuencia — PDF y QR
+actor Usuario
+participant "Módulo SPA" as FE
+participant "Servicio de documentos" as DS
+database "Volumen archivos" as VOL
+Usuario -> FE : solicitar comprobante o constancia
+FE -> DS : GET archivo/PDF
+DS -> VOL : leer/generar archivo
+DS -> DS : OpenPDF + QR
+DS --> FE : application/pdf
+FE --> Usuario : vista previa/descarga
+@enduml

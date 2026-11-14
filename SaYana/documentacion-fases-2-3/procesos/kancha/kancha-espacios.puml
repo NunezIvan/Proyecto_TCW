@@ -1,0 +1,21 @@
+@startuml
+skinparam defaultFontSize 14
+title Kancha — espacios y disponibilidad
+|Usuario|
+start
+:Abrir Kancha;
+|Backend|
+:Listar espacios y categorías activas;
+|Usuario|
+:Buscar espacio y elegir fecha;
+|Backend|
+:Calcular disponibilidad y bloqueos;
+|Frontend|
+:Mostrar horarios libres y capacidad;
+if (¿Hay conflicto?) then (sí)
+  :Marcar horario no disponible;
+else (no)
+  :Permitir reserva;
+endif
+stop
+@enduml

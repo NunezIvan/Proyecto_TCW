@@ -1,0 +1,15 @@
+@startsalt
+{
+{T
++ Acción | Solicitante | Técnico | Supervisor | Admin acotado | Admin global
+Ver espacios | Sí | Sí | Sí | Sí | Sí
+Reservar | Sí | Sí | Sí | Sí | Sí
+Reportar incidencia | Sí | Sí | Sí | Sí | Sí
+Ver propias | Sí | Sí | Sí | Sí | Sí
+Atender bandeja | No | Sí | Sí | Sí | Sí
+Aprobar reservas | No | No | Sí | Sí | Sí
+Asignar/cerrar incidencias | No | Sí | Sí | Sí | Sí
+Mantener espacios | No | No | Lectura | Sí | Sí
+}
+}
+@enduml

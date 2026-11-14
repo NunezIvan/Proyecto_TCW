@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontSize 10
+title ERD tecnicas — todas las tablas y columnas
+entity "correo outbox" as correo_outbox {
+  id : bigint <<PK>>
+  destinatario : varchar(150) <<IDX>>
+  asunto : varchar(200)
+  cuerpo : varchar(600)
+  subsistema : varchar(20)
+  referencia_tipo : varchar(30)
+  referencia_id : bigint
+  creado_en : datetime(6)
+  enviado : tinyint(1) <<IDX>>
+}
+entity "flyway schema history" as flyway_schema_history {
+  installed_rank : int <<PK>>
+  version : varchar(50)
+  description : varchar(200)
+  type : varchar(20)
+  script : varchar(1000)
+  checksum : int
+  installed_by : varchar(100)
+  installed_on : timestamp
+  execution_time : int
+  success : tinyint(1) <<IDX>>
+}
+@enduml

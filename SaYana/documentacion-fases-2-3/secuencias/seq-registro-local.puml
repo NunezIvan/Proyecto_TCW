@@ -1,0 +1,23 @@
+@startuml
+title Secuencia — registro con validación local
+actor Visitante
+participant "React SPA" as FE
+participant "AuthController" as AC
+participant "AuthService" as AS
+participant "DocumentoValidator" as DV
+database MySQL as DB
+Visitante -> FE : datos de registro
+FE -> AC : POST /register/natural o /legal
+AC -> AS : registrar
+AS -> DV : validar DNI/RUC
+DV --> AS : válido o error
+alt duplicado
+ AS -> DB : verificar correo/documento
+ AS --> AC : 409
+else válido
+ AS -> DB : crear persona, organización y usuario
+ AS -> DB : emitir sesión
+ AS --> AC : 201 AuthResponse
+end
+AC --> FE : respuesta
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+skinparam shadowing false
+title Estados de una solicitud Kipu
+
+[*] --> REGISTRADO : registro válido
+REGISTRADO --> OBSERVADO : requisito observado
+OBSERVADO --> CORREGIDO : solicitante corrige
+CORREGIDO --> REGISTRADO : reingresa a revisión
+REGISTRADO --> APROBADO : requisitos conformes
+APROBADO --> [*] : documento emitido
+REGISTRADO --> RECHAZADO : rechazo motivado
+OBSERVADO --> RECHAZADO : rechazo motivado
+RECHAZADO --> [*]
+
+@enduml
