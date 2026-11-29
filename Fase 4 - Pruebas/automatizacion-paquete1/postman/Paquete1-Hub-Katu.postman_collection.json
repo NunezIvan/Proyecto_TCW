@@ -1,0 +1,231 @@
+{
+  "info": {
+    "name": "Paquete1-Hub-Katu-CP-F1-01-08",
+    "_postman_id": "paquete1-hub-katu-joshua",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base", "value": "https://sayana-backend-production.up.railway.app" },
+    { "key": "correoAlumno", "value": "alumno@unmsm.edu.pe" },
+    { "key": "password", "value": "Sayana2026" },
+    { "key": "token", "value": "" },
+    { "key": "dni", "value": "" },
+    { "key": "correoNuevo", "value": "" },
+    { "key": "codigo", "value": "" },
+    { "key": "comprobanteId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "CP-F1-01 Registro natural 201",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var r = Math.floor(Math.random()*900000)+100000;",
+              "pm.collectionVariables.set('dni', '80' + String(r).padStart(6,'0'));",
+              "pm.collectionVariables.set('correoNuevo', 'joshua.test.' + Date.now() + '@correo.com');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('CP-F1-01 status 201', function(){ pm.response.to.have.status(201); });",
+              "pm.test('CP-F1-01 tiene token', function(){ var j = pm.response.json(); pm.expect(j.token).to.be.a('string'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/hub/auth/register/natural",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"dni\":\"{{dni}}\",\"nombres\":\"Joshua\",\"apellidos\":\"Prueba\",\"correo\":\"{{correoNuevo}}\",\"password\":\"Sayana2026\",\"telefono\":\"999111222\"}"
+        }
+      }
+    },
+    {
+      "name": "CP-F1-02 DNI duplicado 409",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('CP-F1-02 status 409 o 400', function(){ pm.expect([409,400]).to.include(pm.response.code); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/hub/auth/register/natural",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"dni\":\"{{dni}}\",\"nombres\":\"Otro\",\"apellidos\":\"Duplicado\",\"correo\":\"otro.{{dni}}@correo.com\",\"password\":\"Sayana2026\"}"
+        }
+      }
+    },
+    {
+      "name": "CP-F1-03 Login institucional 200 + JWT",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('CP-F1-03 status 200', function(){ pm.response.to.have.status(200); });",
+              "var j = pm.response.json();",
+              "pm.test('CP-F1-03 JWT 3 partes', function(){ pm.expect(j.token.split('.').length).to.eql(3); });",
+              "pm.collectionVariables.set('token', j.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/hub/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"correo\":\"{{correoAlumno}}\",\"password\":\"{{password}}\"}" }
+      }
+    },
+    {
+      "name": "CP-F1-04 Catalogo tarifas FISI",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('CP-F1-04 status 200', function(){ pm.response.to.have.status(200); });",
+              "var j = pm.response.json();",
+              "var c = j.contenido || j.content || [];",
+              "pm.test('CP-F1-04 tiene items y precio numerico', function(){ pm.expect(c.length).to.be.above(0); pm.expect(Number(c[0].precio)).to.be.a('number'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/katu/catalogo?tamano=10",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    },
+    {
+      "name": "CP-F1-05a Vaciar carrito",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/api/katu/carrito",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    },
+    {
+      "name": "CP-F1-05b Agregar Constancia servicioId 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('CP-F1-05 agregado ok', function(){ pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/katu/carrito/items",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"servicioId\":1,\"cantidad\":1}" }
+      }
+    },
+    {
+      "name": "CP-F1-06 Ticket PENDIENTE 24h",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('CP-F1-06 status 200', function(){ pm.response.to.have.status(200); });",
+              "var j = pm.response.json();",
+              "pm.test('CP-F1-06 PENDIENTE y codigo unico', function(){ pm.expect(j.estado).to.eql('PENDIENTE'); pm.expect(j.codigo).to.match(/^P[A-Z0-9]{7}-[A-Z0-9]{2}$/); });",
+              "pm.test('CP-F1-06 expiraEn presente', function(){ pm.expect(j.expiraEn).to.be.a('string'); });",
+              "pm.collectionVariables.set('codigo', j.codigo);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/katu/ordenes",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"tipoComprobante\":\"BOLETA\",\"docNumero\":\"70000004\"}" }
+      }
+    },
+    {
+      "name": "CP-F1-07 Pago Yape PAGADO",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('CP-F1-07 status 200', function(){ pm.response.to.have.status(200); });",
+              "var j = pm.response.json();",
+              "pm.test('CP-F1-07 PAGADA con comprobante', function(){ pm.expect(j.estado).to.eql('PAGADA'); pm.expect(j.comprobanteId).to.not.be.null; });",
+              "pm.collectionVariables.set('comprobanteId', j.comprobanteId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/katu/ordenes/{{codigo}}/pagar",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"metodo\":\"YAPE\"}" }
+      }
+    },
+    {
+      "name": "CP-F1-08a Comprobante existe",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('CP-F1-08 comprobante 200', function(){ pm.response.to.have.status(200); });"] }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/katu/comprobantes/{{comprobanteId}}",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    },
+    {
+      "name": "CP-F1-08b PDF comprobante",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('CP-F1-08 PDF 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('CP-F1-08 content-type pdf', function(){ pm.expect(pm.response.headers.get('Content-Type')).to.include('application/pdf'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/katu/comprobantes/{{comprobanteId}}/pdf",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    }
+  ]
+}
