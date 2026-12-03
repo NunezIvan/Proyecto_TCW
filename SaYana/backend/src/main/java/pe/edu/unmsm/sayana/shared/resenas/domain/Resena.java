@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "resena",
     uniqueConstraints = @UniqueConstraint(name = "uq_resena_unica",
-        columnNames = {"modulo", "tipo", "referenciaId", "usuarioId"}))
+        columnNames = {"modulo", "tipo", "referencia_id", "usuario_id"}))
 public class Resena {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,7 +19,7 @@ public class Resena {
     private Long referenciaId;
     @Column(nullable = false)
     private Long usuarioId;
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TINYINT")
     private Integer calificacion;
     @Column(length = 500)
     private String comentario;
