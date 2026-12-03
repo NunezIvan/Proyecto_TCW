@@ -9,6 +9,8 @@ import { Tag } from 'primereact/tag'
 import { useAuth } from '../../lib/auth.jsx'
 import { usePermisos } from '../../lib/permisos.js'
 import { kanchaApi } from '../../lib/kancha.js'
+import Resenas from '../../components/Resenas.jsx'
+import { puedeReseñar } from '../../lib/resenas.js'
 
 const ESTADOS = {
   PENDIENTE: { label: 'Pendiente', severity: 'warning' },
@@ -111,6 +113,10 @@ export default function ReservaDetalle() {
             </div>
             {reserva.estado === 'PENDIENTE' && <Tag value="En revisión" severity="warning" />}
           </div>
+
+          {puedeReseñar('RESERVA', reserva.estado) && (
+            <Resenas modulo="KANCHA" tipo="RESERVA" referenciaId={reserva.id} />
+          )}
 
           <div className="kancha-datos-grid">
             <div className="kancha-dato"><span>Inicio</span><strong>{fecha(reserva.inicio)}</strong></div>

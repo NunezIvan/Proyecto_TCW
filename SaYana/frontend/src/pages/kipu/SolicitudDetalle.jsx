@@ -10,6 +10,8 @@ import { ProgressSpinner } from 'primereact/progressspinner'
 import { Tag } from 'primereact/tag'
 import { useAuth } from '../../lib/auth.jsx'
 import { ESTADOS_KIPU, descargarBlob, fechaDia, kipuApi } from '../../lib/kipu.js'
+import Resenas from '../../components/Resenas.jsx'
+import { puedeReseñar } from '../../lib/resenas.js'
 
 const fecha = (valor) =>
   new Date(valor).toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' })
@@ -605,6 +607,10 @@ export default function SolicitudDetalle() {
                 )}
               </div>
             </div>
+          )}
+
+          {puedeReseñar('SOLICITUD', solicitud.estado) && (
+            <Resenas modulo="KIPU" tipo="SOLICITUD" referenciaId={solicitud.id} />
           )}
 
           <div className="kipu-revision-cabecera">
