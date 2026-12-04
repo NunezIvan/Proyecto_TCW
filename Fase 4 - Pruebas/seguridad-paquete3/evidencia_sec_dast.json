@@ -1,0 +1,74 @@
+{
+  "dast_headers": {
+    "Frontend (Vercel)": {
+      "url": "https://sayana-frontend.vercel.app",
+      "status": 200,
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-content-type-options": "AUSENTE",
+      "x-frame-options": "AUSENTE",
+      "access-control-allow-origin (con Origin malicioso)": "*"
+    },
+    "Backend (Railway)": {
+      "url": "http://localhost:8080/actuator/health",
+      "status": 403,
+      "strict-transport-security": "AUSENTE",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "access-control-allow-origin (con Origin malicioso)": "BLOQUEADO/AUSENTE"
+    }
+  },
+  "control_acceso": [
+    {
+      "id": "SEC-01",
+      "descripcion": "Token JWT manipulado en /api/hub/profile",
+      "http_status": 401,
+      "esperado": [
+        401
+      ],
+      "resultado": "PASS",
+      "detalle": "{\"error\":{\"code\":\"NO_AUTENTICADO\",\"details\":[],\"message\":\"Debe iniciar sesión para continuar\"}}"
+    },
+    {
+      "id": "SEC-02a",
+      "descripcion": "Admin acotado (F0620) intenta PUT /api/katu/admin/servicios/1",
+      "http_status": 403,
+      "esperado": [
+        403
+      ],
+      "resultado": "PASS",
+      "detalle": "{\"error\":{\"code\":\"SIN_PERMISO\",\"details\":[],\"message\":\"No tiene permisos para esta operación\"}}"
+    },
+    {
+      "id": "SEC-02b",
+      "descripcion": "Admin acotado (F0620) intenta modificar tarifa de Medicina (F0601)",
+      "http_status": 403,
+      "esperado": [
+        403
+      ],
+      "resultado": "PASS",
+      "detalle": "{\"error\":{\"code\":\"SIN_PERMISO\",\"details\":[],\"message\":\"No puedes gestionar precios de esa facultad\"}}"
+    },
+    {
+      "id": "SEC-03",
+      "descripcion": "Solicitante intenta acceder a /api/kipu/bandeja",
+      "http_status": 403,
+      "esperado": [
+        403
+      ],
+      "resultado": "PASS",
+      "detalle": "{\"error\":{\"code\":\"SIN_PERMISO\",\"details\":[],\"message\":\"No tiene permisos para esta operación\"}}"
+    },
+    {
+      "id": "SEC-04",
+      "descripcion": "Carga de archivo malicioso (documento.pdf.exe) en solicitud 1006",
+      "http_status": 400,
+      "esperado": [
+        400,
+        422,
+        415
+      ],
+      "resultado": "PASS",
+      "detalle": "{\"error\":{\"code\":\"ARCHIVO_INVALIDO\",\"details\":[],\"message\":\"El contenido del archivo no corresponde al formato indicado\"}}"
+    }
+  ]
+}
