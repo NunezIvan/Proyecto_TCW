@@ -9,6 +9,7 @@ import { Message } from 'primereact/message'
 import { ProgressSpinner } from 'primereact/progressspinner'
 import { Tag } from 'primereact/tag'
 import PaginadorModulo from '../../components/PaginadorModulo.jsx'
+import ResenasBandeja from '../../components/ResenasBandeja.jsx'
 import { useAuth } from '../../lib/auth.jsx'
 import { usePermisos } from '../../lib/permisos.js'
 import { useVista } from '../../lib/vista.jsx'
@@ -154,9 +155,14 @@ export default function BandejaKancha() {
         <div className="wallet-tabs" role="tablist">
           <button type="button" className={`wallet-tab ${tab === 'reservas' ? 'activa' : ''}`} onClick={() => setTab('reservas')}>Reservas</button>
           <button type="button" className={`wallet-tab ${tab === 'incidencias' ? 'activa' : ''}`} onClick={() => setTab('incidencias')}>Incidencias</button>
+          <button type="button" className={`wallet-tab ${tab === 'resenas' ? 'activa' : ''}`} onClick={() => setTab('resenas')}>Reseñas</button>
         </div>
       </section>
 
+      {tab === 'resenas' ? (
+        <ResenasBandeja modulo="KANCHA" facultadCodigo={facultad?.codigo} />
+      ) : (
+        <>
       <div className="kancha-bandeja-filtros">
         <span className="kancha-buscar">
           <i className="pi pi-search" aria-hidden="true" />
@@ -216,6 +222,8 @@ export default function BandejaKancha() {
         </ul>
       )}
       {!cargando && tab === 'incidencias' && <PaginadorModulo pagina={Math.min(paginaIncidencia, Math.max(Math.ceil(incidenciasVisibles.length / 10) - 1, 0))} totalPaginas={Math.ceil(incidenciasVisibles.length / 10)} total={incidenciasVisibles.length} onCambiar={setPaginaIncidencia} variante="kancha" />}
+        </>
+      )}
 
       <Dialog className="kancha-dialog" header={`Rechazar reserva ${rechazo?.codigo || ''}`} visible={rechazo !== null} style={{ width: 'min(500px, 94vw)' }} onHide={() => setRechazo(null)} footer={<div className="flex justify-content-end gap-2"><Button label="Cancelar" text onClick={() => setRechazo(null)} /><Button label="Rechazar" severity="danger" onClick={() => revisarReserva(rechazo, 'RECHAZADA', observacion)} /></div>}>
         <InputTextarea rows={3} className="w-full" value={observacion} onChange={(e) => setObservacion(e.target.value)} placeholder="Motivo del rechazo" />

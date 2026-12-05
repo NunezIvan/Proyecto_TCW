@@ -11,6 +11,7 @@ import { useAuth } from '../../lib/auth.jsx'
 import { ESTADOS_KIPU, descargarBlob, kipuApi } from '../../lib/kipu.js'
 import { useVista } from '../../lib/vista.jsx'
 import PaginadorModulo from '../../components/PaginadorModulo.jsx'
+import ResenasBandeja from '../../components/ResenasBandeja.jsx'
 
 const fecha = (valor) =>
   new Date(valor).toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' })
@@ -44,6 +45,7 @@ export default function Bandeja() {
   const [unidades, setUnidades] = useState([])
   const [unidad, setUnidad] = useState(null)
   const [pagina, setPagina] = useState(0)
+  const [tab, setTab] = useState('solicitudes')
   const [error, setError] = useState(null)
   const [cargando, setCargando] = useState(true)
 
@@ -121,24 +123,55 @@ export default function Bandeja() {
             </p>
           </div>
           <div className="flex align-items-center gap-3 flex-wrap">
-            <div className="flex align-items-center gap-2">
-              <Button label="Exportar CSV" icon="pi pi-download" size="small" text onClick={exportar} />
-              <Checkbox
-                inputId="kipu-solo-observadas"
-                checked={soloObservadas}
-                onChange={(e) => {
-                  setSoloObservadas(e.checked)
-                  setPagina(0)
-                }}
-                data-testid="kipu-solo-observadas"
-              />
-              <label htmlFor="kipu-solo-observadas">Con observaciones</label>
-            </div>
-            <Dropdown value={asignacion} options={ASIGNACION} onChange={(e) => { setAsignacion(e.value); setPagina(0) }} />
-            <Dropdown value={estado} options={ESTADOS} onChange={(e) => setEstado(e.value)} />
+            {tab === 'solicitudes' && (
+              <>
+                <div className="flex align-items-center gap-2">
+                  <Button label="Exportar CSV" icon="pi pi-download" size="small" text onClick={exportar} />
+                  <Checkbox
+                    inputId="kipu-solo-observadas"
+                    checked={soloObservadas}
+                    onChange={(e) => {
+                      setSoloObservadas(e.checked)
+                      setPagina(0)
+                    }}
+                    data-testid="kipu-solo-observadas"
+                  />
+                  <label htmlFor="kipu-solo-observadas">Con observaciones</label>
+                </div>
+                <Dropdown value={asignacion} options={ASIGNACION} onChange={(e) => { setAsignacion(e.value); setPagina(0) }} />
+                <Dropdown value={estado} options={ESTADOS} onChange={(e) => setEstado(e.value)} />
+              </>
+            )}
           </div>
         </div>
 
+        <nav className="wallet-tabs kipu-bandeja-tabs" role="tablist" aria-label="Secciones de la bandeja">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'solicitudes'}
+            className={`wallet-tab ${tab === 'solicitudes' ? 'activa' : ''}`}
+            onClick={() => setTab('solicitudes')}
+          >
+            Solicitudes
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'resenas'}
+            className={`wallet-tab ${tab === 'resenas' ? 'activa' : ''}`}
+            onClick={() => setTab('resenas')}
+          >
+            Reseñas
+          </button>
+        </nav>
+
+        {tab === 'resenas' && (
+          <ResenasBandeja modulo="KIPU" facultadCodigo={facultad?.codigo} />
+        )}
+
+        {tab === 'solicitudes' && (
+          <>
         {error && <Message severity="error" text={error} className="w-full mb-3" />}
         {cargando && (
           <div className="flex justify-content-center py-5">
@@ -188,6 +221,8 @@ export default function Bandeja() {
           onCambiar={setPagina}
           variante="kipu"
         />
+          </>
+        )}
       </section>
     </div>
   )

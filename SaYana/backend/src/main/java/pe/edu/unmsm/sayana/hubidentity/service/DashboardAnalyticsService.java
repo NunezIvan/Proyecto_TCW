@@ -54,6 +54,8 @@ import pe.edu.unmsm.sayana.kipu.domain.KipuSolicitud;
 import pe.edu.unmsm.sayana.kipu.domain.KipuTramite;
 import pe.edu.unmsm.sayana.kipu.repository.KipuSolicitudRepository;
 import pe.edu.unmsm.sayana.kipu.repository.KipuTramiteRepository;
+import pe.edu.unmsm.sayana.shared.resenas.domain.Resena;
+import pe.edu.unmsm.sayana.shared.resenas.repository.ResenaRepository;
 import pe.edu.unmsm.sayana.shared.security.PermisoService;
 
 @Service
@@ -80,6 +82,7 @@ public class DashboardAnalyticsService {
     private final KanchaReservaRepository reservaRepository;
     private final KanchaIncidenciaRepository incidenciaRepository;
     private final KanchaCategoriaIncidenciaRepository categoriaRepository;
+    private final ResenaRepository resenaRepository;
     private final PermisoService permisoService;
 
     @Transactional(readOnly = true)
@@ -254,8 +257,11 @@ public class DashboardAnalyticsService {
         }
         List<SerieDia> serie = dias.stream().map(d -> new SerieDia(d, porDia.getOrDefault(d, 0L))).toList();
 
+        List<Resena> resenasKipu = resenasDe("KIPU", facultad, inicio, fin);
         return new Kipu(solicitudes.size(), pendientes, observadas, aprobadas, rechazadas, vencidas,
-                redondear(promedio / 1440.0), tasaAprobacion, sla, pagos, porEstado, topTramites, serie);
+                redondear(promedio / 1440.0), tasaAprobacion, sla, pagos,
+                resenasKipu.size(), promedioResenas(resenasKipu), distribucionResenas(resenasKipu),
+                porEstado, topTramites, serie);
     }
 
     private Kancha kancha(String facultad, LocalDateTime inicio, LocalDateTime fin) {
@@ -342,11 +348,50 @@ public class DashboardAnalyticsService {
         List<SerieDia> serieReservas = dias.stream().map(d -> new SerieDia(d, reservasDia.getOrDefault(d, 0L))).toList();
         List<SerieDia> serieIncidencias = dias.stream().map(d -> new SerieDia(d, incidenciasDia.getOrDefault(d, 0L))).toList();
 
+        List<Resena> resenasKancha = resenasDe("KANCHA", facultad, inicio, fin);
         return new Kancha(espacios.size(), espacios.stream().filter(KanchaEspacio::isActivo).count(),
                 reservas.size(), pendientes, aprobadas, rechazadas, canceladas, incidencias.size(),
                 abiertas, resueltas, vencidas, redondear(promedio / 1440.0), sla, horas, ingresos,
-                ocupacion, reservasPorEstado, incidenciasPorEstado, topEspacios, categoriasTop,
-                serieReservas, serieIncidencias);
+                ocupacion, resenasKancha.size(), promedioResenas(resenasKancha),
+                distribucionResenas(resenasKancha), reservasPorEstado, incidenciasPorEstado, topEspacios,
+                categoriasTop, serieReservas, serieIncidencias);
+    }
+
+    private List<Resena> resenasDe(String modulo, String facultad, LocalDateTime inicio, LocalDateTime fin) {
+        List<Resena> lista = resenaRepository
+                .findByModuloAndCreadoEnBetweenOrderByCreadoEnDesc(modulo, inicio, fin);
+        if (facultad == null) {
+            return lista;
+        }
+        return lista.stream().filter(r -> facultad.equals(facultadReferencia(r))).toList();
+    }
+
+    private String facultadReferencia(Resena resena) {
+        return switch (resena.getTipo()) {
+            case "SOLICITUD" -> solicitudRepository.findById(resena.getReferenciaId())
+                    .map(KipuSolicitud::getFacultadCodigo).orElse(null);
+            case "RESERVA" -> reservaRepository.findById(resena.getReferenciaId())
+                    .map(KanchaReserva::getFacultadCodigo).orElse(null);
+            case "INCIDENCIA" -> incidenciaRepository.findById(resena.getReferenciaId())
+                    .map(KanchaIncidencia::getFacultadCodigo).orElse(null);
+            default -> null;
+        };
+    }
+
+    private double promedioResenas(List<Resena> resenas) {
+        return resenas.isEmpty() ? 0
+                : redondear(resenas.stream().mapToInt(Resena::getCalificacion).average().orElse(0));
+    }
+
+    private Map<Integer, Long> distribucionResenas(List<Resena> resenas) {
+        Map<Integer, Long> distribucion = new LinkedHashMap<>();
+        for (int i = 1; i <= 5; i++) {
+            distribucion.put(i, 0L);
+        }
+        for (Resena resena : resenas) {
+            distribucion.merge(resena.getCalificacion(), 1L, Long::sum);
+        }
+        return distribucion;
     }
 
     private <T> Map<String, Long> contar(List<T> items, Function<T, String> estado) {

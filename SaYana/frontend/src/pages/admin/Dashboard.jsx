@@ -90,6 +90,11 @@ const formato = (fecha) => {
 
 const serieCantidad = (items = []) => items.map((item) => ({ fecha: item.fecha, valor: Number(item.cantidad) || 0 }))
 const serieMonto = (items = []) => items.map((item) => ({ fecha: item.fecha, valor: Number(item.monto) || 0 }))
+const distribucionResenas = (mapa = {}) =>
+  [5, 4, 3, 2, 1].map((nota) => ({
+    label: `${nota} ★`,
+    cantidad: Number(mapa[nota] || 0),
+  }))
 const etiquetas = (mapa = {}, diccionario = {}) => Object.fromEntries(
   Object.entries(mapa).map(([clave, valor]) => [diccionario[clave] || clave.replaceAll('_', ' '), valor]),
 )
@@ -164,6 +169,13 @@ function Resumen({ data }) {
           tono="#4338CA"
           icono="pi-calendar"
         />
+        <Kpi
+          titulo="Reseñas"
+          valor={fmtEntero(p.resenas + c.resenas)}
+          detalle={`Kipu ${fmtNumero(p.resenaPromedio)}/5 · Kancha ${fmtNumero(c.resenaPromedio)}/5`}
+          tono="#C59B3F"
+          icono="pi-star"
+        />
       </div>
 
       <div className="dash-paneles">
@@ -222,6 +234,7 @@ function KipuPanel({ data }) {
         <Kpi titulo="Observadas" valor={fmtEntero(p.observadas)} detalle={`${fmtEntero(p.rechazadas)} rechazadas`} tono="#1D70D6" icono="pi-exclamation-circle" />
         <Kpi titulo="Vencidas" valor={fmtEntero(p.vencidas)} detalle={`SLA de atención: ${fmtPorcentaje(p.slaCumplimiento)}`} tono="#1D70D6" icono="pi-clock" />
         <Kpi titulo="Tiempo de atención" valor={`${fmtNumero(p.promedioAtencionDias)} d`} detalle="Promedio de solicitudes cerradas" tono="#1D70D6" icono="pi-hourglass" />
+        <Kpi titulo="Satisfacción" valor={`${fmtNumero(p.resenaPromedio)} / 5`} detalle={`${fmtEntero(p.resenas)} reseñas de usuarios`} tono="#1D70D6" icono="pi-star" />
       </div>
       <div className="dash-paneles">
         <Panel titulo="Solicitudes por día" subtitulo="Expedientes creados en el rango." ancho>
@@ -232,6 +245,9 @@ function KipuPanel({ data }) {
         </Panel>
         <Panel titulo="Trámites más solicitados" subtitulo="Ranking por cantidad de expedientes.">
           <Barras items={p.topTramites} color="#1D70D6" />
+        </Panel>
+        <Panel titulo="Satisfacción de usuarios" subtitulo="Distribución de reseñas de solicitudes cerradas.">
+          <Barras items={distribucionResenas(p.resenasPorCalificacion)} color="#1D70D6" formato={fmtEntero} />
         </Panel>
       </div>
     </>
@@ -247,6 +263,7 @@ function KanchaPanel({ data }) {
         <Kpi titulo="Incidencias abiertas" valor={fmtEntero(c.incidenciasAbiertas)} detalle={`${fmtEntero(c.incidenciasResueltas)} resueltas · ${fmtEntero(c.incidenciasVencidas)} vencidas`} tono="#4338CA" icono="pi-exclamation-triangle" />
         <Kpi titulo="Ocupación estimada" valor={fmtPorcentaje(c.ocupacionEstimada)} detalle={`${fmtEntero(c.horasReservadas)} h reservadas · ${fmtEntero(c.espaciosActivos)} espacios`} tono="#4338CA" icono="pi-chart-pie" />
         <Kpi titulo="Resolución de incidencias" valor={`${fmtNumero(c.promedioResolucionDias)} d`} detalle={`SLA: ${fmtPorcentaje(c.slaIncidencias)}`} tono="#4338CA" icono="pi-hourglass" />
+        <Kpi titulo="Satisfacción" valor={`${fmtNumero(c.resenaPromedio)} / 5`} detalle={`${fmtEntero(c.resenas)} reseñas de usuarios`} tono="#4338CA" icono="pi-star" />
         <Kpi titulo="Ingresos por reservas" valor={fmtMoneda(c.ingresosReservas)} detalle={`${fmtEntero(c.espacios)} espacios registrados`} tono="#4338CA" icono="pi-wallet" />
       </div>
       <div className="dash-paneles">
@@ -267,6 +284,9 @@ function KanchaPanel({ data }) {
         </Panel>
         <Panel titulo="Incidencias por categoría" subtitulo="Tipos de problemas reportados.">
           <Barras items={c.incidenciasPorCategoria} color="#7A1C24" />
+        </Panel>
+        <Panel titulo="Satisfacción de usuarios" subtitulo="Distribución de reseñas de reservas e incidencias cerradas.">
+          <Barras items={distribucionResenas(c.resenasPorCalificacion)} color="#4338CA" formato={fmtEntero} />
         </Panel>
       </div>
     </>
