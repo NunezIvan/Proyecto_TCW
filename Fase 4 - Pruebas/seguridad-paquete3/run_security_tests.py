@@ -1,7 +1,7 @@
 import json
 import requests
 
-# BACKEND_URL = "https://sayana-backend-production.up.railway.app"
+# BACKEND_URL = "https://backend-production-ef5e96c5.up.railway.app"
 BACKEND_URL = "http://localhost:8080"
 FRONTEND_URL = "https://sayana-frontend.vercel.app"
 PASSWORD_DEMO = "Sayana2026"

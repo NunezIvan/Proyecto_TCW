@@ -5,7 +5,7 @@
 - **Documento base:** `PLAN_DE_PRUEBAS_FASE4_SAYANA.docx` sección 4, herramientas Postman / Newman + Navegador Web
 - **Entornos:**
   - Frontend: https://sayana-frontend.vercel.app (200)
-  - Backend: https://sayana-backend-production.up.railway.app (200, `/actuator/health` UP)
+  - Backend: https://backend-production-ef5e96c5.up.railway.app (200, `/actuator/health` UP)
   - Cuenta: `alumno@unmsm.edu.pe` / `Sayana2026`
 
 ## 1. Resumen de ejecución (ya realizada)

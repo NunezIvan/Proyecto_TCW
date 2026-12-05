@@ -8,7 +8,7 @@ Segun documento Fase IV seccion 4: herramientas **Postman / Newman, Navegador We
 
 ## Entornos
 - Frontend: https://sayana-frontend.vercel.app
-- Backend: https://sayana-backend-production.up.railway.app
+- Backend: https://backend-production-ef5e96c5.up.railway.app
 - Cuenta: `alumno@unmsm.edu.pe` / `Sayana2026`
 
 ## Ejecutar (herramientas del documento)

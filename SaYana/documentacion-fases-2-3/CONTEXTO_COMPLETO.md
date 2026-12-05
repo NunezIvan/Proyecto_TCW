@@ -21,8 +21,8 @@ Este documento reúne el contexto funcional, técnico, de datos, de roles y de o
 | Servicio | URL |
 |---|---|
 | Frontend | https://sayana-frontend.vercel.app |
-| Backend | https://sayana-backend-production.up.railway.app |
-| Health | https://sayana-backend-production.up.railway.app/actuator/health |
+| Backend | https://backend-production-ef5e96c5.up.railway.app |
+| Health | https://backend-production-ef5e96c5.up.railway.app/actuator/health |
 | Base de datos | MySQL en Railway, red privada |
 | Archivos | Volumen Railway `/data/uploads` |
 
@@ -471,7 +471,7 @@ VITE_API_URL
 
 ## 16. API REST
 
-Base de producción: `https://sayana-backend-production.up.railway.app`  
+Base de producción: `https://backend-production-ef5e96c5.up.railway.app`
 Autenticación: `Authorization: Bearer <JWT>` excepto login, registro y catálogo público de Kipu.
 
 ### 16.1 Convenciones
@@ -485,7 +485,7 @@ Autenticación: `Authorization: Bearer <JWT>` excepto login, registro y catálog
 
 ##### Catálogo completo de la API
 
-Base de producción: `https://sayana-backend-production.up.railway.app`  
+Base de producción: `https://backend-production-ef5e96c5.up.railway.app`
 Autenticación: `Authorization: Bearer <JWT>` excepto landing, login, registro y consulta pública de Kipu.
 
 #### Convenciones

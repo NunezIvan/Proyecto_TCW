@@ -391,9 +391,11 @@ Usuarios del prototipo (password `12345678`): estudiante@tcw.edu · tecnico@tcw.
 ## Demo y despliegue
 
 - Frontend: https://sayana-frontend.vercel.app
-- Backend/MySQL: **pendiente de migración**; el trial de Railway finalizó y el servicio quedó suspendido.
-- Alternativas en evaluación: Oracle Cloud Always Free + Docker, Cloudflare Tunnel temporal o Render/TiDB Cloud Starter.
-- La verificación de esta rama se realizó en local con MySQL 8.4, backend `:8080` y frontend `:5173`.
+- Backend: https://backend-production-ef5e96c5.up.railway.app
+- Health: https://backend-production-ef5e96c5.up.railway.app/actuator/health
+- MySQL: Railway MySQL 8.4 con volumen persistente; migraciones Flyway V1–V33.
+- Uploads: volumen Railway `/app/uploads` con los archivos migrados.
+- Los datos locales actuales (61 usuarios, 201 solicitudes) fueron migrados a Railway; login, salud, descarga de documentos, reseñas y dashboard verificados en producción.
 
 ## Entregables
 
@@ -402,14 +404,14 @@ Usuarios del prototipo (password `12345678`): estudiante@tcw.edu · tecnico@tcw.
 - `SaYana/informes/PROPUESTA_PROYECTO_TALLER.pdf` — propuesta del proyecto (local).
 - Informe de Fases II y III: `informes/fuentes/informe-fases-2-3.md` y `informes/ENTREGABLE_FASES_2_3_GRUPO4_FINAL.pdf`.
 - Contexto completo, procesos y diagramas: `documentacion-fases-2-3/CONTEXTO_COMPLETO.md`.
-- Change SDD de reseñas: `openspec/changes/resenas/`.
+- Change SDD de reseñas: archivado en `openspec/changes/archive/2026-12-05-resenas/`; especificación activa en `openspec/specs/resenas/spec.md`.
 - Documentación de apoyo: `api-fase2.md`, `modelo-datos-fase2.md`, `manual-usuario-fase2.md`, `manual-tecnico-fase2.md`, `seguridad-fase2.md` y `demo-fase2.md`.
 
 ## Seguridad y notas
 
 - Secretos por variables de entorno (`SAYANA_DB_URL`, `SAYANA_DB_USER`, `SAYANA_DB_PASS`, `SAYANA_JWT_SECRET`); en desarrollo hay valores por defecto solo para local.
 - `docker compose up` está verificado en este entorno con Docker Desktop; el arranque local (`SaYana/infra/dev.sh`) sigue siendo el flujo de desarrollo diario.
-- **CI**: `.github/workflows/ci.yml` construye backend, frontend e imágenes Docker. El frontend sigue en Vercel; backend/MySQL requiere migrar a una alternativa gratuita (Oracle Cloud Always Free, Cloudflare Tunnel temporal o Render/TiDB Cloud Starter).
+- **CI**: `.github/workflows/ci.yml` construye backend, frontend e imágenes Docker. El despliegue actual usa Railway (backend + MySQL + volumen de uploads) y Vercel (frontend).
 
 ## Verificación local
 

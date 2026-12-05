@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-const BACKEND = 'https://sayana-backend-production.up.railway.app';
+const BACKEND = 'https://backend-production-ef5e96c5.up.railway.app';
 const ALUMNO = { correo: 'alumno@unmsm.edu.pe', password: 'Sayana2026' };
 
 async function loginAPI(request, correo = ALUMNO.correo, password = ALUMNO.password) {

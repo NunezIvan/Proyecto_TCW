@@ -6,7 +6,7 @@
 - **Documento base:** `PLAN_DE_PRUEBAS_FASE4_SAYANA.pdf` sección 6, herramientas Semgrep CLI, OWASP ZAP 2.17.1 y Script Python de Seguridad (`run_security_tests.py`)
 - **Entornos evaluados:**
   - Frontend SPA: `https://sayana-frontend.vercel.app` (HTTP 200)
-  - Backend REST API: `http://localhost:8080` (contenedor Docker local equivalente; el despliegue en `https://sayana-backend-production.up.railway.app` retornó HTTP 404 `x-railway-fallback: true` por suspensión temporal del servicio cloud)
+  - Backend REST API: `http://localhost:8080` (contenedor Docker local equivalente; el despliegue en `https://backend-production-ef5e96c5.up.railway.app` retornó HTTP 404 `x-railway-fallback: true` por suspensión temporal del servicio cloud)
   - Cuentas de prueba: `alumno@unmsm.edu.pe` (Solicitante F0620), `admin.fisi@unmsm.edu.pe` (Administrador Acotado F0620) / `Sayana2026`
 
 ## 1. Resumen de Ejecución

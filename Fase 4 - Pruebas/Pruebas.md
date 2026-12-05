@@ -21,9 +21,9 @@ Las pruebas se ejecutarán sobre los ambientes desplegados en la nube correspond
 | Componente | Plataforma | URL / Endpoint |
 |---|---|---|
 | **Frontend SPA** | Vercel Edge | `https://sayana-frontend.vercel.app` |
-| **Backend REST API** | Railway (Docker OpenJDK 21) | `https://sayana-backend-production.up.railway.app` |
-| **Health Check** | Spring Boot Actuator | `https://sayana-backend-production.up.railway.app/actuator/health` |
-| **Métricas** | Spring Boot Actuator | `https://sayana-backend-production.up.railway.app/actuator/metrics` |
+| **Backend REST API** | Railway (Docker OpenJDK 21) | `https://backend-production-ef5e96c5.up.railway.app` |
+| **Health Check** | Spring Boot Actuator | `https://backend-production-ef5e96c5.up.railway.app/actuator/health` |
+| **Métricas** | Spring Boot Actuator | `https://backend-production-ef5e96c5.up.railway.app/actuator/metrics` |
 | **Base de Datos** | MySQL 8.x en red privada Railway | Gestionada con migraciones Flyway |
 | **Almacenamiento** | Volumen persistente Railway | `/data/uploads` |
 

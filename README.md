@@ -11,8 +11,7 @@ SaYana/infra/dev.sh all
 ```
 
 - Frontend: https://sayana-frontend.vercel.app
-- Backend/MySQL: despliegue suspendido por fin del trial de Railway; ver alternativas en `SaYana/README.md`.
-- Local: http://localhost:5173 · http://localhost:8080
+- Backend/MySQL: https://backend-production-ef5e96c5.up.railway.app · health: `/actuator/health`.
 - Local: http://localhost:5173 · http://localhost:8080
 - Usuarios de prueba (password `Sayana2026`): `admin@unmsm.edu.pe`, `supervisor@unmsm.edu.pe`, `tecnico@unmsm.edu.pe`, `alumno@unmsm.edu.pe`
 

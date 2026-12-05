@@ -4,7 +4,7 @@
 - [x] 1.1 Registrar proposal, design y spec del cambio.
 - [x] 1.2 Vincular requisitos de Kipu, Kancha y dashboard.
 - [x] 1.3 Validar con `openspec validate --all`.
-- [ ] 1.4 Archivar/sincronizar la spec tras verificación local.
+- [x] 1.4 Archivar/sincronizar la spec tras verificación local.
 
 ## 2. Backend
 - [x] 2.1 Migración V33 y entidad `Resena`.
@@ -28,4 +28,4 @@
 - [x] 4.2 Probar API, permisos, estados y dashboard en local.
 - [x] 4.3 Probar Docker/entorno local (build, stack, health, login y reseña en Docker).
 - [x] 4.4 Actualizar README y registro de IA.
-- [ ] 4.5 Desplegar en la alternativa elegida y verificar health/login/datos.
+- [x] 4.5 Desplegar en la alternativa elegida y verificar health/login/datos.
