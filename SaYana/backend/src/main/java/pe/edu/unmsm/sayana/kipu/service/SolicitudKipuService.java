@@ -234,6 +234,7 @@ public class SolicitudKipuService {
                 facultad == null ? solicitud.getFacultadCodigo() : facultad.getNombre(),
                 solicitud.getEstado(), solicitud.getObservacion(), solicitud.getCelular(), solicitud.getCorreo(),
                 solicitud.getCreadoEn(), solicitud.getActualizadoEn(),
+                propia,
                 requisitos, eventos, puedeCorregir, puedeRevisar, puedePagar, requierePago,
                 solicitud.getPagoEstado(), ordenCodigo, ordenExpiraEn, solicitud.getComprobanteId(),
                 pagoVigenteHasta, pagoUsadoEn, pagoReembolsadoEn, documentos,
@@ -336,9 +337,10 @@ public class SolicitudKipuService {
                     .filter(item -> "OBSERVADO".equals(item.getEstado()))
                     .toList();
             if (observados.isEmpty()) {
-                throw bad("Observa al menos un documento antes de observar la solicitud");
-            }
-            if (observacion == null || observacion.isBlank()) {
+                if (observacion == null || observacion.isBlank()) {
+                    throw bad("Indica la observación: por ejemplo, que no se adjuntó ningún documento");
+                }
+            } else if (observacion == null || observacion.isBlank()) {
                 observacion = consolidado(observados);
             }
         }
@@ -527,7 +529,7 @@ public class SolicitudKipuService {
         if ("OBSERVADO".equals(estado) && (observacion == null || observacion.isBlank())) {
             throw bad("Indica la observación del documento");
         }
-        if (item.isAdmiteArchivo() && item.getArchivo() == null) {
+        if ("VISTO".equals(estado) && item.isAdmiteArchivo() && item.getArchivo() == null) {
             throw bad("El documento no tiene archivo adjunto");
         }
         item.setEstado(estado);

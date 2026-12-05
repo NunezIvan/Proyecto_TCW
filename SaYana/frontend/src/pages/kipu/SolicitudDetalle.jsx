@@ -370,6 +370,21 @@ export default function SolicitudDetalle() {
   }
 
   const enviarRevision = async () => {
+    if (!revision?.estado) {
+      setAccionError('Selecciona un resultado')
+      return
+    }
+    if (
+      (revision.estado === 'OBSERVADO' || revision.estado === 'RECHAZADO') &&
+      !(revision.observacion || '').trim()
+    ) {
+      setAccionError(
+        revision.estado === 'OBSERVADO'
+          ? 'Escribe la observación (por ejemplo, que no se adjuntó ningún documento)'
+          : 'Indica el motivo del rechazo',
+      )
+      return
+    }
     setGuardando(true)
     setAccionError(null)
     try {
@@ -406,9 +421,8 @@ export default function SolicitudDetalle() {
   const opcionesRevision = REVISIONES.map((opcion) => ({
     ...opcion,
     disabled:
-      (opcion.value === 'APROBADO' &&
-        (!todosVistos || faltaResultado || (solicitud.requierePago && solicitud.pagoEstado !== 'PAGADO'))) ||
-      (opcion.value === 'OBSERVADO' && observados === 0),
+      opcion.value === 'APROBADO' &&
+      (!todosVistos || faltaResultado || (solicitud.requierePago && solicitud.pagoEstado !== 'PAGADO')),
   }))
 
   return (
@@ -610,7 +624,12 @@ export default function SolicitudDetalle() {
           )}
 
           {puedeReseñar('SOLICITUD', solicitud.estado) && (
-            <Resenas modulo="KIPU" tipo="SOLICITUD" referenciaId={solicitud.id} />
+            <Resenas
+              modulo="KIPU"
+              tipo="SOLICITUD"
+              referenciaId={solicitud.id}
+              puedeEscribir={solicitud.propia}
+            />
           )}
 
           <div className="kipu-revision-cabecera">
@@ -679,6 +698,8 @@ export default function SolicitudDetalle() {
                           size="small"
                           outlined
                           loading={guardando}
+                          disabled={!requisito.tieneArchivo}
+                          title={!requisito.tieneArchivo ? 'Sin archivo adjunto: no se puede marcar visto' : undefined}
                           onClick={() => revisarDocumento(requisito, 'VISTO')}
                           data-testid={`kipu-visto-${requisito.id}`}
                         />
@@ -965,7 +986,8 @@ export default function SolicitudDetalle() {
           )}
           {observados === 0 && (
             <small style={{ color: 'var(--text-color-secondary)' }}>
-              No hay documentos observados: para observar la solicitud, marca al menos uno.
+              Sin documentos observados: si observas la solicitud, escribe el motivo (por ejemplo, que no se
+              adjuntó ningún documento).
             </small>
           )}
           <label htmlFor="revision-observacion">Observación</label>
