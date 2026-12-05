@@ -17,3 +17,8 @@ SaYana/infra/dev.sh all
 Documentación completa, API, evidencia y comandos: **[SaYana/README.md](SaYana/README.md)**.  
 Informe de Fases II y III: **[SaYana/informes/ENTREGABLE_FASES_2_3_GRUPO4_FINAL.pdf](SaYana/informes/ENTREGABLE_FASES_2_3_GRUPO4_FINAL.pdf)**.  
 Contexto completo y diagramas: **[SaYana/documentacion-fases-2-3/CONTEXTO_COMPLETO.md](SaYana/documentacion-fases-2-3/CONTEXTO_COMPLETO.md)**.
+
+---
+
+**Universidad Nacional Mayor de San Marcos** 🇵🇪  
+*Decana de América*
