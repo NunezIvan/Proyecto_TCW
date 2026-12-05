@@ -20,6 +20,7 @@ public record SolicitudDetalleResponse(
         String correo,
         LocalDateTime creadoEn,
         LocalDateTime actualizadoEn,
+        boolean propia,
         List<SolicitudRequisitoResponse> requisitos,
         List<EventoResponse> eventos,
         boolean puedeCorregir,

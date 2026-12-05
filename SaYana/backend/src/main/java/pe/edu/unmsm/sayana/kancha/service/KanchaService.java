@@ -542,7 +542,8 @@ public class KanchaService {
                         nombre(evento.getActorId()), evento.getCreadoEn()))
                 .toList();
         return new KanchaIncidenciaResponse(incidencia.getId(), incidencia.getCodigo(),
-                incidencia.getEspacioId(), espacio == null ? null : espacio.getNombre(),
+                incidencia.getUsuarioId(), incidencia.getEspacioId(),
+                espacio == null ? null : espacio.getNombre(),
                 incidencia.getFacultadCodigo(), facultad == null ? incidencia.getFacultadCodigo() : facultad.getNombre(),
                 categoria == null ? null : categoria.getNombre(), categoria == null ? null : categoria.getIcono(),
                 incidencia.getPrioridad(), incidencia.getDescripcion(), incidencia.getUbicacion(),

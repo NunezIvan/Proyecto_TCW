@@ -7,6 +7,7 @@ import java.util.List;
 public record KanchaIncidenciaResponse(
         Long id,
         String codigo,
+        Long usuarioId,
         Long espacioId,
         String espacioNombre,
         String facultadCodigo,

@@ -7,6 +7,8 @@ import { Tag } from 'primereact/tag'
 import { useAuth } from '../../lib/auth.jsx'
 import { usePermisos } from '../../lib/permisos.js'
 import { fotoIncidencia, kanchaApi } from '../../lib/kancha.js'
+import Resenas from '../../components/Resenas.jsx'
+import { puedeReseñar } from '../../lib/resenas.js'
 
 const ESTADOS = {
   REPORTADO: { label: 'Reportado', severity: 'warning' },
@@ -83,6 +85,7 @@ export default function IncidenciaDetalle() {
   }
 
   const estado = ESTADOS[incidencia.estado] || { label: incidencia.estado, severity: 'info' }
+  const esSolicitante = incidencia.usuarioId === session.usuario.id
   const esMio = incidencia.asignadoA === session.usuario.id
   const puedeGestionar = puedeMantenerKancha
   const vencida = incidencia.fechaLimite && new Date(`${incidencia.fechaLimite}T23:59:59`) < new Date() && !['RESUELTO', 'CERRADO'].includes(incidencia.estado)
@@ -117,6 +120,15 @@ export default function IncidenciaDetalle() {
             </div>
             <Tag value={incidencia.prioridad} severity={incidencia.prioridad === 'ALTA' ? 'danger' : 'info'} />
           </div>
+
+          {puedeReseñar('INCIDENCIA', incidencia.estado) && (
+            <Resenas
+              modulo="KANCHA"
+              tipo="INCIDENCIA"
+              referenciaId={incidencia.id}
+              puedeEscribir={esSolicitante}
+            />
+          )}
 
           <div className="kancha-datos-grid">
             <div className="kancha-dato"><span>Prioridad</span><strong>{incidencia.prioridad}</strong></div>
