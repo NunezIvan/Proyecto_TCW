@@ -102,6 +102,8 @@ Acceso: el login ofrece los tabs **Comunidad UNMSM** (correo `@unmsm.edu.pe`) y 
 | `GET /api/hub/auth/me` | Perfil del usuario autenticado |
 | `GET /api/hub/notifications` · `POST /{id}/read` · `POST /simular-evento` | Bandeja, contador y evento simulado |
 | `GET /api/hub/wallet` · `GET /{id}/descargar` | Comprobantes y descarga |
+| `GET /api/resenas` · `POST /api/resenas` | Resumen y registro de reseñas de Kipu/Kancha |
+| `GET /api/resenas/bandeja` | Bandeja consolidada de reseñas para staff |
 | `CRUD /api/hub/admin/users` · `PATCH /{id}/estado` | Usuarios (ADMIN global o acotado a su facultad) |
 | `CRUD /api/hub/admin/catalogs/{tipo-documento\|rol\|parametro}` | Catálogos con regla de no eliminación en uso |
 | `GET /api/hub/dashboard/summary?desde&hasta&facultad` | Indicadores (SUPERVISOR/ADMIN; filtrados por facultad) |
@@ -232,9 +234,10 @@ Módulo de atención de trámites inspirado en el MAT de la UNMSM, adaptado al d
 - **Expediente y FUT**: dependencias por facultad (**Mesa de Partes → Grados → Decanato**), ruta configurable por trámite, derivación/devolución, asignación y notas internas. El solicitante ve la traza pública y la unidad actual.
 - **SLA**: plazo por paso en días hábiles (feriados configurables), fecha límite, semáforo y alertas al responsable/supervisor.
 - **Bandeja por unidad**: selector de unidad, paginación de 10, búsqueda por código/asunto/trámite, filtros por estado, observaciones y asignación (**Disponibles / Mis asignadas / Todas**). El botón **Tomar** es una asignación manual; el técnico revisa, el supervisor/admin asigna y deriva.
-- **Dashboard**: indicadores de solicitudes Kipu (pendientes, observadas, aprobadas, rechazadas y tiempo medio).
+- **Dashboard**: indicadores de solicitudes Kipu (pendientes, observadas, aprobadas, rechazadas, tiempo medio y satisfacción).
 - **Pago de la tasa**: la solicitud genera una **orden en Katu** con referencia, muestra el estado **Pendiente/Pagado**, regenera la orden si vence, vuelve a Kipu tras pagar y bloquea la aprobación hasta confirmar el pago. Al generar la solicitud desde el wizard, si el trámite tiene tasa se crea la orden y se abre **directamente Katu** para pagar; el detalle incluye **“Ver ticket”** con icono para consultar la orden en cualquier estado. El pago tiene **30 días de vigencia**; al aprobar queda **Usado** y no se reutiliza. Un rechazo o vencimiento deja **Reembolso pendiente**, que el administrador registra en la pestaña **Pagos**; el ticket de Katu se muestra en modo lectura y **no permite volver a pagar**. La confirmación enlaza el comprobante, el timeline y las notificaciones.
 - **Documento final**: al aprobar se emite una **constancia PDF con QR y código de verificación**, descargable desde la solicitud y verificable en la **página pública** `/kipu/verificar/:codigo` sin iniciar sesión.
+- **Reseñas**: al cerrar una solicitud, solo el solicitante puede calificar de 1 a 5 estrellas con comentario; el staff puede leerlas en modo solo lectura y en la pestaña **Reseñas** de la bandeja. La validación de autoría y estado terminal se aplica en backend.
 - **Documentos resultantes**: algunos trámites pueden configurarse como **“Requiere documento resultante”** (por ejemplo, **Carta de presentación** en `CAR-PRE` y `CAR-PRAC`). El staff autorizado adjunta uno o varios PDF/JPG/PNG ≤2 MB desde el detalle de la solicitud; si el trámite lo exige, la aprobación queda bloqueada hasta cargarlo. El solicitante los descarga cuando la solicitud está **APROBADA/ATENDIDA** y cada carga/eliminación deja evento y notificación.
 - **TUPA público** (`/kipu/tupa`): catálogo abierto por facultad, búsqueda, requisitos, cronograma y plantillas descargables sin sesión.
 - **Versiones de documentos**: cada reemplazo conserva el historial descargable del requisito.
@@ -242,7 +245,7 @@ Módulo de atención de trámites inspirado en el MAT de la UNMSM, adaptado al d
 - **Requisitos condicionales**: cada requisito puede limitarse a un perfil institucional (estudiante, docente, investigador o administrativo) y se omite en la solicitud cuando no aplica.
 - **Endurecimiento de archivos**: validación de firma PDF/JPG/PNG además de MIME y tamaño; **enlace “Saltar al contenido”** para accesibilidad.
 - **Notificaciones al staff**: la mesa de partes recibe aviso cuando una solicitud sin tasa se registra, cuando se confirma el pago de una tasa o cuando el solicitante corrige; las solicitudes impagas no entran a la cola operativa. Cada notificación deja un **correo simulado en outbox**.
-- **Revisión documental por requisito** (mesa de partes): cada documento se marca **Pendiente / Visto / Observado**, con **revisor y fecha**, **vista previa** de PDF/imágenes y **observación por documento**. La solicitud solo se **aprueba** si todos los documentos están vistos; para **observar** se exige al menos un documento observado y el resumen se consolida automáticamente. La corrección queda bloqueada hasta reemplazar los documentos observados. La bandeja muestra el avance (`x/y vistos · obs.`) y permite filtrar **Con observaciones**.
+- **Revisión documental por requisito** (mesa de partes): cada documento se marca **Pendiente / Visto / Observado**, con **revisor y fecha**, **vista previa** de PDF/imágenes y **observación por documento**. La solicitud solo se **aprueba** si todos los documentos están vistos; para **observar** se exige al menos un documento observado y el resumen se consolida automáticamente. Si la solicitud no tiene adjuntos, puede observarse o rechazarse con el texto/motivo; **Visto** sigue exigiendo archivo. La corrección queda bloqueada hasta reemplazar los documentos observados. La bandeja muestra el avance (`x/y vistos · obs.`) y permite filtrar **Con observaciones**.
 - **Catálogo ampliado**: 48 ítems en Katu (46 trámites y 2 servicios) y 46 trámites Kipu (datos tipo San Market/MAT, migración V18); revisión documental en V20/V21.
 - **Plantillas y demo**: 10 trámites con formato PDF descargable (generado de forma idempotente) y 8 solicitudes de ejemplo en REGISTRADO, OBSERVADO, CORREGIDO, APROBADO y RECHAZADO con requisitos, archivos y timeline (migración V19).
 
@@ -267,6 +270,7 @@ Primera versión funcional del módulo de espacios: reservas de aulas, laborator
 - **Bandeja**: cada fila abre el detalle completo; incluye búsqueda, filtros por estado y paginación. Técnico atiende incidencias; supervisor/admin aprueba reservas, asigna y cierra.
 - **Mantenimiento Kancha**: espacios y categorías de incidencia (ADMIN global o acotado).
 - **Inicio**: Kancha disponible en el hub, con acciones rápidas y color índigo.
+- **Reseñas**: al finalizar una reserva o incidencia, el solicitante puede calificar de 1 a 5 estrellas; el staff accede a la pestaña **Reseñas** de la bandeja en modo lectura.
 
 | Inicio Kancha | Reserva creada |
 |---|---|
@@ -286,6 +290,7 @@ Dashboard del hub con datos reales y secciones por subsistema (Resumen, Katu, Ki
 - **Katu**: órdenes, ingresos, ticket promedio, tasa de pago, estados, métodos de pago, servicios más vendidos e ingresos por día.
 - **Kipu**: solicitudes, aprobadas, observadas, vencidas, SLA, tiempo de atención, estados y trámites más solicitados.
 - **Kancha**: reservas, incidencias abiertas/resueltas, ocupación estimada, SLA, horas reservadas, ingresos, estados, espacios y categorías.
+- **Satisfacción**: KPI de reseñas y distribución de 1–5 estrellas por módulo, con filtros de fecha y facultad.
 - **Gráficos**: series temporales, barras de ranking y donas de distribución construidas con SVG/CSS, sin dependencias adicionales.
 - API: `GET /api/hub/dashboard/analytics?desde&hasta&facultad`.
 
@@ -383,11 +388,12 @@ Usuarios del prototipo (password `12345678`): estudiante@tcw.edu · tecnico@tcw.
 | Catálogos | Usuarios y roles |
 | ![Catálogos](assets/evidence/08-catalogos-admin.png) | ![Usuarios](assets/evidence/09-usuarios-admin.png) |
 
-## Demo desplegada
+## Demo y despliegue
 
 - Frontend: https://sayana-frontend.vercel.app
-- Backend: https://sayana-backend-production.up.railway.app
-- Health: https://sayana-backend-production.up.railway.app/actuator/health
+- Backend/MySQL: **pendiente de migración**; el trial de Railway finalizó y el servicio quedó suspendido.
+- Alternativas en evaluación: Oracle Cloud Always Free + Docker, Cloudflare Tunnel temporal o Render/TiDB Cloud Starter.
+- La verificación de esta rama se realizó en local con MySQL 8.4, backend `:8080` y frontend `:5173`.
 
 ## Entregables
 
@@ -396,10 +402,19 @@ Usuarios del prototipo (password `12345678`): estudiante@tcw.edu · tecnico@tcw.
 - `SaYana/informes/PROPUESTA_PROYECTO_TALLER.pdf` — propuesta del proyecto (local).
 - Informe de Fases II y III: `informes/fuentes/informe-fases-2-3.md` y `informes/ENTREGABLE_FASES_2_3_GRUPO4_FINAL.pdf`.
 - Contexto completo, procesos y diagramas: `documentacion-fases-2-3/CONTEXTO_COMPLETO.md`.
+- Change SDD de reseñas: `openspec/changes/resenas/`.
 - Documentación de apoyo: `api-fase2.md`, `modelo-datos-fase2.md`, `manual-usuario-fase2.md`, `manual-tecnico-fase2.md`, `seguridad-fase2.md` y `demo-fase2.md`.
 
 ## Seguridad y notas
 
 - Secretos por variables de entorno (`SAYANA_DB_URL`, `SAYANA_DB_USER`, `SAYANA_DB_PASS`, `SAYANA_JWT_SECRET`); en desarrollo hay valores por defecto solo para local.
 - `docker compose up` está verificado en este entorno con Docker Desktop; el arranque local (`SaYana/infra/dev.sh`) sigue siendo el flujo de desarrollo diario.
-- **CI**: `.github/workflows/ci.yml` construye backend, frontend e imágenes Docker. El despliegue usa Railway y Vercel.
+- **CI**: `.github/workflows/ci.yml` construye backend, frontend e imágenes Docker. El frontend sigue en Vercel; backend/MySQL requiere migrar a una alternativa gratuita (Oracle Cloud Always Free, Cloudflare Tunnel temporal o Render/TiDB Cloud Starter).
+
+## Verificación local
+
+- Backend: **100/100 pruebas** con MySQL local.
+- E2E: **297/297 comprobaciones** en 23 scripts.
+- OpenSpec: **32/32 validaciones estructurales**; advertencias RFC 2119 por specs en español.
+- Reseñas y dashboard: verificación funcional en navegador local.
+- Docker: build, stack completo, health, login y reseña verificados con Docker Desktop; frontend en `:8081` y MySQL en `:3307`.

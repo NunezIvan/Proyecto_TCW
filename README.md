@@ -10,7 +10,9 @@ Todo el proyecto vive en **[SaYana/](SaYana/README.md)**: frontend React, backen
 SaYana/infra/dev.sh all
 ```
 
-- Demo: https://sayana-frontend.vercel.app · API: https://sayana-backend-production.up.railway.app · Health: https://sayana-backend-production.up.railway.app/actuator/health
+- Frontend: https://sayana-frontend.vercel.app
+- Backend/MySQL: despliegue suspendido por fin del trial de Railway; ver alternativas en `SaYana/README.md`.
+- Local: http://localhost:5173 · http://localhost:8080
 - Local: http://localhost:5173 · http://localhost:8080
 - Usuarios de prueba (password `Sayana2026`): `admin@unmsm.edu.pe`, `supervisor@unmsm.edu.pe`, `tecnico@unmsm.edu.pe`, `alumno@unmsm.edu.pe`
 

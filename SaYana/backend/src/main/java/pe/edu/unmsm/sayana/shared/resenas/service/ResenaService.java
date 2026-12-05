@@ -56,6 +56,9 @@ public class ResenaService {
     @Transactional(readOnly = true)
     public ResenaResumenResponse resumen(String modulo, String tipo, Long referenciaId, Long usuarioId) {
         validarDestino(modulo, tipo, referenciaId);
+        if (!puedeVer(usuarioId, modulo, tipo, referenciaId)) {
+            throw sinPermiso();
+        }
         List<Resena> todas = resenas.findByModuloAndTipoAndReferenciaIdOrderByCreadoEnDesc(modulo, tipo, referenciaId);
         double promedio = todas.stream().mapToInt(Resena::getCalificacion).average().orElse(0.0);
         ResenaResponse mia = todas.stream().filter(r -> r.getUsuarioId().equals(usuarioId)).findFirst().map(this::aResponse).orElse(null);
@@ -143,7 +146,24 @@ public class ResenaService {
     }
 
     private void validarSolicitante(Long usuarioId, String tipo, Long referenciaId) {
-        Long propietario = switch (tipo) {
+        Long propietario = propietario(tipo, referenciaId);
+        if (propietario == null || !propietario.equals(usuarioId)) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "SIN_PERMISO",
+                "Solo quien registró el trámite puede dejar una reseña");
+        }
+    }
+
+    private boolean puedeVer(Long usuarioId, String modulo, String tipo, Long referenciaId) {
+        Long propietario = propietario(tipo, referenciaId);
+        if (propietario != null && propietario.equals(usuarioId)) {
+            return true;
+        }
+        String facultad = facultadReferencia(tipo, referenciaId);
+        return facultad != null && puedeAtender(usuarioId, modulo, facultad);
+    }
+
+    private Long propietario(String tipo, Long referenciaId) {
+        return switch (tipo) {
             case "SOLICITUD" -> solicitudes.findById(referenciaId)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "NO_ENCONTRADO", "Solicitud no encontrada")).getUsuarioId();
             case "RESERVA" -> reservas.findById(referenciaId)
@@ -152,10 +172,18 @@ public class ResenaService {
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "NO_ENCONTRADO", "Incidencia no encontrada")).getUsuarioId();
             default -> throw new ApiException(HttpStatus.BAD_REQUEST, "DESTINO_INVALIDO", "Tipo inválido");
         };
-        if (propietario == null || !propietario.equals(usuarioId)) {
-            throw new ApiException(HttpStatus.FORBIDDEN, "SIN_PERMISO",
-                "Solo quien registró el trámite puede dejar una reseña");
-        }
+    }
+
+    private String facultadReferencia(String tipo, Long referenciaId) {
+        return switch (tipo) {
+            case "SOLICITUD" -> solicitudes.findById(referenciaId)
+                .map(KipuSolicitud::getFacultadCodigo).orElse(null);
+            case "RESERVA" -> reservas.findById(referenciaId)
+                .map(KanchaReserva::getFacultadCodigo).orElse(null);
+            case "INCIDENCIA" -> incidencias.findById(referenciaId)
+                .map(KanchaIncidencia::getFacultadCodigo).orElse(null);
+            default -> null;
+        };
     }
 
     private void validarTerminal(String modulo, String tipo, Long referenciaId) {

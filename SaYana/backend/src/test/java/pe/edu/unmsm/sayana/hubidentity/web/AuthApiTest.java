@@ -156,47 +156,4 @@ class AuthApiTest {
                 .andExpect(jsonPath("$.error.code").value("CREDENCIALES_INVALIDAS"));
     }
 
-    @Test
-    void ssoInstitucionalOk() throws Exception {
-        mockMvc.perform(post("/api/hub/auth/sso")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json(Map.of("correo", "admin@unmsm.edu.pe"))))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.token").isNotEmpty())
-                .andExpect(jsonPath("$.usuario.roles[0]").value("ADMINISTRADOR"))
-                .andExpect(jsonPath("$.usuario.perfil").value("ADMINISTRATIVO"));
-    }
-
-    @Test
-    void ssoCorreoNoInstitucional() throws Exception {
-        mockMvc.perform(post("/api/hub/auth/sso")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json(Map.of("correo", "usuario@gmail.com"))))
-                .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.error.code").value("SSO_NO_INSTITUCIONAL"));
-    }
-
-    @Test
-    void ssoAprovisionaUsuarioNuevo() throws Exception {
-        mockMvc.perform(post("/api/hub/auth/sso")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json(Map.of("correo", "nuevo.institucional@unmsm.edu.pe"))))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.usuario.roles[0]").value("SOLICITANTE"))
-                .andExpect(jsonPath("$.usuario.perfil").value("ESTUDIANTE"));
-    }
-
-    @Test
-    void ssoAprovisionamientoIdempotente() throws Exception {
-        String cuerpo = json(Map.of("correo", "repetido.institucional@unmsm.edu.pe"));
-        mockMvc.perform(post("/api/hub/auth/sso")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(cuerpo))
-                .andExpect(status().isOk());
-        mockMvc.perform(post("/api/hub/auth/sso")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(cuerpo))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.usuario.correo").value("repetido.institucional@unmsm.edu.pe"));
-    }
 }

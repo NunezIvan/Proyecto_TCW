@@ -85,6 +85,64 @@ class ResenaApiTest {
     }
 
     @Test
+    void solicitanteResenaSuSolicitudTerminada() throws Exception {
+        String alumno = token("alumno@unmsm.edu.pe");
+        String cuerpo = objectMapper.writeValueAsString(Map.of(
+                "modulo", "KIPU", "tipo", "SOLICITUD", "referenciaId", 1001,
+                "calificacion", 5, "comentario", "Atención clara y rápida"));
+        mockMvc.perform(post("/api/resenas")
+                        .header("Authorization", "Bearer " + alumno)
+                        .contentType(MediaType.APPLICATION_JSON).content(cuerpo))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.calificacion").value(5));
+        mockMvc.perform(get("/api/resenas")
+                        .param("modulo", "KIPU").param("tipo", "SOLICITUD").param("referenciaId", "1001")
+                        .header("Authorization", "Bearer " + alumno))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.miResena.calificacion").value(5));
+    }
+
+    @Test
+    void staffPuedeVerResumenYUsuarioAjenoNo() throws Exception {
+        String admin = token("admin@unmsm.edu.pe");
+        String empresa = token("empresa@proveedor.demo");
+        mockMvc.perform(get("/api/resenas")
+                        .param("modulo", "KIPU").param("tipo", "SOLICITUD").param("referenciaId", "1001")
+                        .header("Authorization", "Bearer " + admin))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/api/resenas")
+                        .param("modulo", "KIPU").param("tipo", "SOLICITUD").param("referenciaId", "1001")
+                        .header("Authorization", "Bearer " + empresa))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error.code").value("SIN_PERMISO"));
+    }
+
+    @Test
+    void actualizarResenaExistenteNoDuplica() throws Exception {
+        String alumno = token("alumno@unmsm.edu.pe");
+        String cuerpo = objectMapper.writeValueAsString(Map.of(
+                "modulo", "KIPU", "tipo", "SOLICITUD", "referenciaId", 1001,
+                "calificacion", 4, "comentario", "Primera"));
+        mockMvc.perform(post("/api/resenas")
+                        .header("Authorization", "Bearer " + alumno)
+                        .contentType(MediaType.APPLICATION_JSON).content(cuerpo))
+                .andExpect(status().isOk());
+        cuerpo = objectMapper.writeValueAsString(Map.of(
+                "modulo", "KIPU", "tipo", "SOLICITUD", "referenciaId", 1001,
+                "calificacion", 5, "comentario", "Actualizada"));
+        mockMvc.perform(post("/api/resenas")
+                        .header("Authorization", "Bearer " + alumno)
+                        .contentType(MediaType.APPLICATION_JSON).content(cuerpo))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.calificacion").value(5));
+        mockMvc.perform(get("/api/resenas")
+                        .param("modulo", "KIPU").param("tipo", "SOLICITUD").param("referenciaId", "1001")
+                        .header("Authorization", "Bearer " + alumno))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(1));
+    }
+
+    @Test
     void tecnicoPuedeLeerLaBandejaDeResenasDeSuFacultad() throws Exception {
         String tecnico = token("tecnico@unmsm.edu.pe");
         mockMvc.perform(get("/api/resenas/bandeja")

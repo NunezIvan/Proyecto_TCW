@@ -297,6 +297,31 @@ class KipuApiTest {
     }
 
     @Test
+    void solicitudSinAdjuntosPuedeObservarsePeroNoMarcarVisto() throws Exception {
+        String alumno = token("alumno@unmsm.edu.pe");
+        String tecnico = token("tecnico@unmsm.edu.pe");
+        long id = crearSolicitud(alumno);
+        pagarSolicitud(alumno, id);
+
+        String detalle = mockMvc.perform(get("/api/kipu/solicitudes/{id}", id)
+                        .header("Authorization", "Bearer " + alumno))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        Number requisito = JsonPath.read(detalle, "$.requisitos[0].id");
+        mockMvc.perform(patch("/api/kipu/solicitudes/{id}/requisitos/{rid}/revision", id, requisito.longValue())
+                        .header("Authorization", "Bearer " + tecnico)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"estado\":\"VISTO\"}"))
+                .andExpect(status().isBadRequest());
+        mockMvc.perform(patch("/api/kipu/solicitudes/{id}/estado", id)
+                        .header("Authorization", "Bearer " + tecnico)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"estado\":\"OBSERVADO\",\"observacion\":\"No se adjuntó ningún documento.\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.estado").value("OBSERVADO"));
+    }
+
+    @Test
     void aprobacionBloqueadaHastaMarcarTodosLosDocumentos() throws Exception {
         String alumno = token("alumno@unmsm.edu.pe");
         String tecnico = token("tecnico@unmsm.edu.pe");
