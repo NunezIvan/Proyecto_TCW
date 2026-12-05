@@ -57,4 +57,52 @@ class ResenaApiTest {
                         .contentType(MediaType.APPLICATION_JSON).content(cuerpo))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void soloElSolicitantePuedeResenar() throws Exception {
+        String tecnico = token("tecnico@unmsm.edu.pe");
+        String cuerpo = objectMapper.writeValueAsString(Map.of(
+                "modulo", "KANCHA", "tipo", "RESERVA", "referenciaId", 1,
+                "calificacion", 5, "comentario", "Reseña de alguien ajeno"));
+        mockMvc.perform(post("/api/resenas")
+                        .header("Authorization", "Bearer " + tecnico)
+                        .contentType(MediaType.APPLICATION_JSON).content(cuerpo))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error.code").value("SIN_PERMISO"));
+    }
+
+    @Test
+    void solicitanteValidaFlujoAntesDeResenar() throws Exception {
+        String alumno = token("alumno@unmsm.edu.pe");
+        String cuerpo = objectMapper.writeValueAsString(Map.of(
+                "modulo", "KANCHA", "tipo", "RESERVA", "referenciaId", 1,
+                "calificacion", 4, "comentario", "Proceso aún pendiente"));
+        mockMvc.perform(post("/api/resenas")
+                        .header("Authorization", "Bearer " + alumno)
+                        .contentType(MediaType.APPLICATION_JSON).content(cuerpo))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error.code").value("FLUJO_NO_TERMINADO"));
+    }
+
+    @Test
+    void tecnicoPuedeLeerLaBandejaDeResenasDeSuFacultad() throws Exception {
+        String tecnico = token("tecnico@unmsm.edu.pe");
+        mockMvc.perform(get("/api/resenas/bandeja")
+                        .param("modulo", "KIPU")
+                        .param("facultad", "F0620")
+                        .header("Authorization", "Bearer " + tecnico))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.modulo").value("KIPU"))
+                .andExpect(jsonPath("$.distribucion").exists());
+    }
+
+    @Test
+    void solicitanteNoAccedeALaBandejaDeResenas() throws Exception {
+        String alumno = token("alumno@unmsm.edu.pe");
+        mockMvc.perform(get("/api/resenas/bandeja")
+                        .param("modulo", "KIPU")
+                        .param("facultad", "F0620")
+                        .header("Authorization", "Bearer " + alumno))
+                .andExpect(status().isForbidden());
+    }
 }

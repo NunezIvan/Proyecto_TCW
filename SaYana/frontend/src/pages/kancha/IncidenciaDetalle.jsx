@@ -85,6 +85,7 @@ export default function IncidenciaDetalle() {
   }
 
   const estado = ESTADOS[incidencia.estado] || { label: incidencia.estado, severity: 'info' }
+  const esSolicitante = incidencia.usuarioId === session.usuario.id
   const esMio = incidencia.asignadoA === session.usuario.id
   const puedeGestionar = puedeMantenerKancha
   const vencida = incidencia.fechaLimite && new Date(`${incidencia.fechaLimite}T23:59:59`) < new Date() && !['RESUELTO', 'CERRADO'].includes(incidencia.estado)
@@ -121,7 +122,12 @@ export default function IncidenciaDetalle() {
           </div>
 
           {puedeReseñar('INCIDENCIA', incidencia.estado) && (
-            <Resenas modulo="KANCHA" tipo="INCIDENCIA" referenciaId={incidencia.id} />
+            <Resenas
+              modulo="KANCHA"
+              tipo="INCIDENCIA"
+              referenciaId={incidencia.id}
+              puedeEscribir={esSolicitante}
+            />
           )}
 
           <div className="kancha-datos-grid">

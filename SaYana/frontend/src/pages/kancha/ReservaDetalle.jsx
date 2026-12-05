@@ -115,7 +115,12 @@ export default function ReservaDetalle() {
           </div>
 
           {puedeReseñar('RESERVA', reserva.estado) && (
-            <Resenas modulo="KANCHA" tipo="RESERVA" referenciaId={reserva.id} />
+            <Resenas
+              modulo="KANCHA"
+              tipo="RESERVA"
+              referenciaId={reserva.id}
+              puedeEscribir={propio}
+            />
           )}
 
           <div className="kancha-datos-grid">
